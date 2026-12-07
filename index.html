@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italiano con ChiaroScuro – Einsteigerkurs Italienisch</title>
+<style>
+:root{
+  --paper:#f4eee2; --card:#fffaf0; --ink:#1d1814; --ink2:#5a4e42; --wine:#7b2230; --gold:#b5852b;
+  --line:#e1d6c0; --ok:#2f7d4f; --okbg:#e3f3e8; --bad:#b3362f; --badbg:#fbe6e3; --dark:#17130f; --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.2px}
+h2{font-size:1.45rem;margin:0 0 .4rem}
+h3{font-size:1.15rem;margin:1.2rem 0 .3rem}
+p{margin:.4rem 0}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+.muted{color:var(--ink2);font-size:.93rem}
+button{font:inherit;cursor:pointer}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(23,19,15,.97);color:#f4eee2;border-bottom:2px solid var(--gold)}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-top:8px;padding-bottom:8px}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;color:#f4eee2;text-decoration:none;margin-right:auto}
+.brand b{color:var(--gold)}
+.topbar a.nav{color:#d9cfbd;text-decoration:none;font-size:.92rem}
+.topbar a.nav:hover{color:#fff}
+.ctl{display:flex;gap:6px;align-items:center;font-size:.85rem}
+.ctl select,.ctl button{background:#2a231c;color:#f4eee2;border:1px solid #5a4b38;border-radius:8px;padding:4px 8px;font-size:.85rem;max-width:170px}
+.ctl button.on{background:var(--gold);color:#1d1814;border-color:var(--gold);font-weight:600}
+#voiceWarn{display:none;background:#fff1cf;border:1px solid #e2c36b;color:#5b4410;border-radius:10px;padding:10px 14px;margin:14px 0;font-size:.93rem}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:190px;margin-bottom:6px}
+.hero .half{display:flex;align-items:center;padding:20px 8px;font-family:Georgia,serif;font-size:clamp(2.2rem,8vw,4.2rem);font-weight:700}
+.hero .chiaro{background:#efe3cb;color:#1d1814;justify-content:flex-end}
+.hero .scuro{background:var(--dark);color:#efe3cb;justify-content:flex-start;font-style:italic}
+.hero-sub{background:var(--dark);color:#d9cfbd;text-align:center;padding:10px 16px 14px;font-size:.98rem}
+.hero-sub b{color:var(--gold)}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:18px 0;box-shadow:0 6px 18px rgba(60,40,10,.06)}
+.card.dark{background:var(--dark);color:#efe3cb;border-color:#3a3027}
+.card.dark .muted{color:#b8ac98}
+.tag{display:inline-block;background:var(--wine);color:#fff;border-radius:999px;font-size:.75rem;padding:2px 10px;letter-spacing:.4px;text-transform:uppercase}
+.tag.soon{background:#8d8271}
+.btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 14px;color:var(--ink)}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--wine);border-color:var(--wine);color:#fff;font-weight:600}
+.btn[disabled]{opacity:.45;cursor:default}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+
+/* Kursplan */
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.lcard .n{font-family:Georgia,serif;color:var(--gold);font-size:1.6rem;line-height:1}
+.lcard .t{font-weight:700}
+.lcard.live{border-color:var(--wine);box-shadow:0 0 0 2px rgba(123,34,48,.12)}
+.lcard .g{font-size:.86rem;color:var(--ink2)}
+.lcard .go{margin-top:auto;padding-top:8px}
+
+/* Lektion */
+.lhead h1{margin:.2rem 0;font-size:1.9rem}
+.goals{margin:.4rem 0 0;padding-left:1.2rem}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.subnav a{font-size:.9rem;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.subnav a:hover{border-color:var(--gold)}
+.setting{font-style:italic;color:var(--ink2)}
+
+.dialog{margin-top:10px}
+.line{display:flex;gap:10px;margin:10px 0;cursor:pointer}
+.av{flex:0 0 38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-family:Georgia,serif}
+.line.angelo .av{background:#2b3f55}
+.line.cosmo .av{background:var(--gold);color:#1d1814}
+.bub{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+.line:hover .bub{border-color:var(--gold)}
+.line.speaking .bub,.sent.speaking{background:#fff1cf;outline:2px solid var(--wine)}
+.who{font-size:.74rem;text-transform:uppercase;letter-spacing:.6px;color:var(--ink2)}
+.it{font-size:1.12rem;font-weight:600}
+.de{display:none;color:var(--ink2);font-size:.93rem}
+body.de-on .de{display:block}
+body.de-on span.de{display:inline}
+
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
+.v{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-align:left;display:flex;flex-direction:column}
+.v:hover{border-color:var(--gold)}
+.v .w{font-weight:700}
+.v .tr{color:var(--ink2);font-size:.92rem}
+.v .w::before{content:"▶ ";color:var(--wine);font-size:.7rem}
+
+table.gt{border-collapse:collapse;width:100%;margin:10px 0;background:#fff}
+.gt th,.gt td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.gt th{background:#efe3cb;font-family:Georgia,serif}
+.gt td.f{font-weight:700;color:var(--wine)}
+.gt tr[data-say]{cursor:pointer}
+.gt tr[data-say]:hover td{background:#fff6e0}
+.tip{background:#f1ead9;border-left:4px solid var(--gold);padding:8px 12px;border-radius:0 10px 10px 0;margin:10px 0;font-size:.97rem}
+
+.reading{font-size:1.15rem;line-height:1.8}
+.sent{cursor:pointer;border-radius:6px;padding:1px 3px}
+.sent:hover{background:#fff1cf}
+.trans{margin-top:10px}
+
+.pron{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.pron button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-align:left}
+.pron button:hover{border-color:var(--gold)}
+.pron .w{font-weight:700;font-family:Georgia,serif;font-size:1.1rem}
+.pron .r{display:block;font-size:.88rem;color:var(--ink2)}
+
+/* Übungen */
+.ex{border-top:1px dashed var(--line);padding-top:6px;margin-top:18px}
+.ex:first-of-type{border-top:0;margin-top:6px}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.q{font-size:1.1rem;margin-bottom:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.play{width:42px;height:42px;border-radius:50%;border:0;background:var(--wine);color:#fff;font-size:1rem;flex:0 0 auto}
+.play:hover{background:#5d1823}
+.slot{display:inline-block;min-width:80px;border-bottom:2px solid var(--ink);text-align:center;font-weight:700;color:var(--wine)}
+.opts,.pool,.answer{display:flex;flex-wrap:wrap;gap:8px}
+.opt,.chip{background:#fbf6ea;border:1px solid #cdbf9f;border-radius:999px;padding:6px 16px}
+.opt:hover:not([disabled]),.chip:hover{border-color:var(--wine)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:#1d5a37;font-weight:700}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt[disabled]{cursor:default}
+.answer{min-height:46px;border:2px dashed #cdbf9f;border-radius:12px;padding:6px;margin:6px 0;background:#fffdf7}
+.answer.ok{border-color:var(--ok);background:var(--okbg)}
+.pool{min-height:44px;margin-bottom:8px}
+.fb{min-height:1.3em;font-size:.93rem;margin-top:6px}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+.sum{margin-top:8px;padding:10px 14px;border-radius:10px;background:var(--okbg);border:1px solid var(--ok);display:none}
+.sum.show{display:block}
+.shake{animation:sh .25s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.try input{font:inherit;padding:7px 10px;border:1px solid #cdbf9f;border-radius:8px;margin:2px 4px 2px 0;max-width:100%}
+.try .out{font-size:1.15rem;font-weight:600;margin-top:8px}
+.can label{display:block;margin:4px 0}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:24px 0 40px}
+footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 16px 40px}
+@media (max-width:560px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero .half{padding:14px 16px;justify-content:center !important}
+}
+</style>
+</head>
+<body class="de-on">
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#/" data-nav>Italiano con <b>ChiaroScuro</b></a>
+    <a class="nav" href="#/" data-nav>Kursplan</a>
+    <a class="nav" href="#/lesson/1" data-nav>Lektion 1</a>
+    <div class="ctl">
+      <select id="voiceSel" title="Stimme" aria-label="Stimme"></select>
+      <button id="slowBtn" title="Langsamer sprechen" aria-pressed="false">🐢 Langsam</button>
+      <button id="deBtn" class="on" title="Deutsche Übersetzung ein/aus" aria-pressed="true">DE</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap"><div id="voiceWarn"></div></div>
+<main id="app"></main>
+
+<footer>
+  Ein privates Lernprojekt. Die Texte sind eigens für Anfänger geschrieben und keine Dialoge aus der Serie.<br>
+  „ChiaroScuro“ ist eine Netflix-Serie (Lux Vide); dieser Kurs steht in keiner Verbindung zu den Produzenten.
+</footer>
+
+<script>
+/* =====================================================================
+   ITALIANO CON CHIAROSCURO – Aufbau
+   - COURSE   : Kursplan (alle 10 Lektionen, nur Metadaten)
+   - LESSONS  : fertige Lektionen. Neue Lektion = LESSONS[n] = {...} ergänzen.
+   Format einer Lektion (siehe LESSONS[1] unten):
+     title, subtitle, goals[], dialog{title,setting,lines[{who,it,de}]},
+     vocab[[it,de]], grammar{title,head[],rows[[pron,form,beispielIT]],tips[html]},
+     text{title,sentences[{it,de}]}, pron[[wort,regel]],
+     exercises[{id,type:'choice'|'order',title,intro,fixed?,items[]}],
+     can[]
+   choice-Item : {q, options[], answer, audio?, why?}   (q darf ___ enthalten)
+   order-Item  : {de, words[], answer}
+   ===================================================================== */
+
+const COURSE=[
+ {n:1, it:"Piacere!", de:"Sich vorstellen und begrüßen", grammar:"essere (sein), mi chiamo, Fragen und Verneinung", scene:"Angelo und Cosmo treffen sich am Tatort"},
+ {n:2, it:"Che numero è?", de:"Zahlen, Alphabet, Alter", grammar:"Zahlen 0–20, avere (haben), buchstabieren", scene:"Personalien auf der Questura"},
+ {n:3, it:"Una scena del crimine", de:"Dinge und Orte benennen", grammar:"Artikel il/la/un/una, Plural, c'è / ci sono", scene:"Am Ufer des Tiber und im Museum"},
+ {n:4, it:"La famiglia Tiberi", de:"Familie und Besitz", grammar:"mio/tuo/suo, Adjektive auf -o/-a, avere vertieft", scene:"Sonntag bei Angelos großer Familie"},
+ {n:5, it:"Il loft di Cosmo", de:"Wohnen und Orte", grammar:"Präpositionen (a, in, su, vicino a), Verben auf -are", scene:"Cosmos Loft mit Blick auf den Circo Massimo"},
+ {n:6, it:"Un caffè, per favore", de:"Bestellen und höflich sein", grammar:"-ere/-ire-Verben, volere/vorrei, du und Lei, Preise", scene:"Im Bar-Café neben der Questura"},
+ {n:7, it:"L'arte e i colori", de:"Farben und Bilder beschreiben", grammar:"Adjektive und Angleichung, chiaro/scuro", scene:"In der Galleria Nazionale"},
+ {n:8, it:"Una giornata a Roma", de:"Tagesablauf und Uhrzeit", grammar:"Uhrzeit, Wochentage, andare, fare, reflexive Verben", scene:"Ein langer Tag der Ermittlung"},
+ {n:9, it:"Opposti", de:"Gegensätze und Meinungen", grammar:"più … di, mi piace / non mi piace", scene:"Angelo und Cosmo streiten freundschaftlich"},
+ {n:10,it:"Cos'è successo?", de:"Vergangenes erzählen, Wiederholung", grammar:"passato prossimo (Einführung), Abschlusstest", scene:"Der Fall wird zusammengefasst"}
+];
+
+const LESSONS={};
+
+LESSONS[1]={
+ title:"Piacere!",
+ subtitle:"Sich vorstellen und begrüßen",
+ goals:[
+  "Dich und andere auf Italienisch vorstellen (Mi chiamo … / Sono …)",
+  "Das wichtigste Verb kennen: essere (sein)",
+  "Einfache Fragen stellen und verneinen (Sei di Roma? – Non sono di Roma.)",
+  "Typisch italienische Laute hören und nachsprechen"
+ ],
+ dialog:{
+  title:"Szene: Sulla scena del crimine",
+  setting:"Roma, mattina. Ein Fall, ein Inspektor, ein sehr merkwürdiger Kunstexperte. Klicke auf eine Zeile, um sie zu hören.",
+  lines:[
+   {who:"Angelo", it:"Buongiorno! Chi sei?", de:"Guten Morgen! Wer bist du?"},
+   {who:"Cosmo",  it:"Buongiorno! Mi chiamo Cosmo. Cosmo Speranza.", de:"Guten Morgen! Ich heiße Cosmo. Cosmo Speranza."},
+   {who:"Angelo", it:"Piacere. Io sono Angelo Tiberi. Sono un ispettore.", de:"Freut mich. Ich bin Angelo Tiberi. Ich bin Inspektor."},
+   {who:"Cosmo",  it:"Piacere mio! Io sono un esperto d'arte.", de:"Freut mich auch! Ich bin Kunstexperte."},
+   {who:"Angelo", it:"Sei di Roma?", de:"Bist du aus Rom?"},
+   {who:"Cosmo",  it:"Sì, sono di Roma. E tu?", de:"Ja, ich bin aus Rom. Und du?"},
+   {who:"Angelo", it:"Anch'io sono di Roma.", de:"Ich auch (ich bin auch aus Rom)."},
+   {who:"Cosmo",  it:"Allora siamo romani!", de:"Dann sind wir also Römer!"},
+   {who:"Angelo", it:"Sì, ma io sono serio e tu sei strano.", de:"Ja, aber ich bin ernst und du bist seltsam."},
+   {who:"Cosmo",  it:"Ciao, Angelo! A presto!", de:"Tschüss, Angelo! Bis bald!"}
+  ]
+ },
+ vocab:[
+  ["Buongiorno","Guten Tag / Guten Morgen"],["Ciao","Hallo / Tschüss"],["Piacere","Freut mich"],
+  ["Mi chiamo …","Ich heiße …"],["Come ti chiami?","Wie heißt du?"],["Chi sei?","Wer bist du?"],
+  ["io / tu","ich / du"],["lui / lei","er / sie"],["noi / voi / loro","wir / ihr / sie"],
+  ["Sì / No","Ja / Nein"],["e","und"],["ma","aber"],
+  ["anche","auch"],["allora","also / dann"],["A presto!","Bis bald!"],
+  ["Arrivederci","Auf Wiedersehen"],["di Roma","aus Rom"],["romano","römisch / Römer"],
+  ["l'ispettore","der Inspektor"],["il poliziotto","der Polizist"],["l'esperto d'arte","der Kunstexperte"],["la squadra","das Team"],
+  ["serio","ernst"],["strano","seltsam"],["simpatico","sympathisch"],["elegante","elegant"],
+  ["preciso","genau, präzise"],["calmo","ruhig"],["diverso","verschieden"],["insieme","zusammen"],["molto","sehr"]
+ ],
+ grammar:{
+  title:"Grammatik: essere (sein)",
+  head:["Person","essere","Beispiel"],
+  rows:[
+   ["io","sono","Io sono Angelo."],
+   ["tu","sei","Tu sei di Roma?"],
+   ["lui / lei","è","Cosmo è un esperto."],
+   ["noi","siamo","Noi siamo romani."],
+   ["voi","siete","Voi siete poliziotti?"],
+   ["loro","sono","Angelo e Cosmo sono diversi."]
+  ],
+  tips:[
+   "<b>Pronomen weglassen:</b> Im Italienischen sagt man oft nur <i>Sono Angelo.</i> statt <i>Io sono Angelo.</i> Das Pronomen kommt nur zur Betonung: <i>Io sono serio, tu sei strano.</i>",
+   "<b>Frage:</b> Der Satz bleibt gleich, nur die Stimme geht am Ende nach oben: <i>Sei di Roma?</i> (Ohne Fragezeichen wäre es: <i>Sei di Roma.</i> – Du bist aus Rom.)",
+   "<b>Verneinung:</b> Vor das Verb kommt <i>non</i>: <i>Angelo non è strano.</i> – <i>Non sono di Napoli.</i>",
+   "<b>Sich vorstellen:</b> <i>Mi chiamo Cosmo.</i> (ich heiße) · <i>Ti chiami Angelo.</i> (du heißt). Hier sprechen wir alle mit <i>tu</i> (du). Die Höflichkeitsform <i>Lei</i> lernst du in Lektion 6."
+  ]
+ },
+ text:{
+  title:"Lesetext: Due uomini, due mondi",
+  sentences:[
+   {it:"Angelo Tiberi è un ispettore di polizia.", de:"Angelo Tiberi ist Polizeiinspektor."},
+   {it:"È di Roma.", de:"Er ist aus Rom."},
+   {it:"Angelo è serio e preciso.", de:"Angelo ist ernst und genau."},
+   {it:"Cosmo Speranza è un esperto d'arte.", de:"Cosmo Speranza ist Kunstexperte."},
+   {it:"Anche Cosmo è di Roma, ma è molto strano.", de:"Auch Cosmo ist aus Rom, aber er ist sehr seltsam."},
+   {it:"È elegante e simpatico.", de:"Er ist elegant und sympathisch."},
+   {it:"Angelo e Cosmo sono diversi.", de:"Angelo und Cosmo sind verschieden."},
+   {it:"Ma insieme sono una bella squadra!", de:"Aber zusammen sind sie ein tolles Team!"}
+  ]
+ },
+ pron:[
+  ["chiaro","ch vor i/e klingt wie k: „kjaro“ (= hell)"],
+  ["scuro","sc vor u/a/o klingt wie sk: „skuro“ (= dunkel)"],
+  ["scena","sc vor e/i klingt wie sch: „schena“"],
+  ["piacere","c vor e/i klingt wie tsch: „pjatschere“"],
+  ["buongiorno","g vor i/e klingt wie dsch: „buondschorno“"],
+  ["Speranza","z klingt hier wie ts: „sperantsa“"],
+  ["Cosmo, Speranza, ispettore","Betonung meist auf der vorletzten Silbe: Cós-mo, Spe-rán-za, ispet-tó-re"]
+ ],
+ exercises:[
+  {id:"hoeren", type:"choice", title:"Übung 1 · Was hörst du?", intro:"Drücke auf ▶ und wähle den Satz, den du gehört hast. Du kannst so oft hören, wie du willst.",
+   items:[
+    {q:"Was hörst du?", audio:"Mi chiamo Cosmo.", options:["Mi chiamo Cosmo.","Mi chiamo Angelo.","Ti chiami Cosmo."], answer:"Mi chiamo Cosmo.", why:"Mi chiamo Cosmo = Ich heiße Cosmo."},
+    {q:"Was hörst du?", audio:"Sei di Roma?", options:["Sono di Roma.","Sei di Roma?","Siamo di Roma."], answer:"Sei di Roma?", why:"sei = du bist."},
+    {q:"Was hörst du?", audio:"Angelo è un ispettore.", options:["Angelo è un ispettore.","Angelo è un esperto.","Angelo è di Roma."], answer:"Angelo è un ispettore.", why:"ispettore = Inspektor."},
+    {q:"Was hörst du?", audio:"Noi siamo romani.", options:["Io sono romano.","Noi siamo romani.","Loro sono romani."], answer:"Noi siamo romani.", why:"siamo = wir sind."},
+    {q:"Was hörst du?", audio:"Piacere mio!", options:["Buongiorno!","A presto!","Piacere mio!"], answer:"Piacere mio!", why:"Piacere mio = Freut mich auch."}
+   ]},
+  {id:"essere", type:"choice", title:"Übung 2 · essere: Lücken füllen", intro:"Wähle die richtige Form von essere. Bei richtiger Antwort wird der Satz vorgelesen.",
+   items:[
+    {q:"Io ___ Angelo.", options:["sono","sei","è"], answer:"sono", why:"io → sono"},
+    {q:"Tu ___ di Roma?", options:["sono","sei","è"], answer:"sei", why:"tu → sei"},
+    {q:"Cosmo ___ un esperto d'arte.", options:["sono","sei","è"], answer:"è", why:"lui/lei → è"},
+    {q:"Noi ___ romani.", options:["siamo","siete","sono"], answer:"siamo", why:"noi → siamo"},
+    {q:"Voi ___ poliziotti?", options:["siamo","siete","sono"], answer:"siete", why:"voi → siete"},
+    {q:"Angelo e Cosmo ___ diversi.", options:["è","siamo","sono"], answer:"sono", why:"loro → sono (zwei Personen)"},
+    {q:"Angelo ___ strano. Lui è serio!", options:["è","non è","sono"], answer:"non è", why:"non vor das Verb: Angelo non è strano."}
+   ]},
+  {id:"ordnen", type:"order", title:"Übung 3 · Sätze bauen", intro:"Tippe die Wörter in der richtigen Reihenfolge an. Tippe auf ein gesetztes Wort, um es zurückzulegen.",
+   items:[
+    {de:"Ich heiße Cosmo.", words:["Mi","chiamo","Cosmo."], answer:"Mi chiamo Cosmo."},
+    {de:"Ich bin aus Rom.", words:["Io","sono","di","Roma."], answer:"Io sono di Roma."},
+    {de:"Angelo ist Inspektor.", words:["Angelo","è","un","ispettore."], answer:"Angelo è un ispettore."},
+    {de:"Du bist nicht ernst.", words:["Tu","non","sei","serio."], answer:"Tu non sei serio."},
+    {de:"Cosmo ist sehr sympathisch.", words:["Cosmo","è","molto","simpatico."], answer:"Cosmo è molto simpatico."}
+   ]},
+  {id:"vf", type:"choice", fixed:true, title:"Übung 4 · Richtig oder falsch?", intro:"Lies den Text „Due uomini, due mondi“ und höre den Satz an. Stimmt er?",
+   items:[
+    {q:"Angelo è un ispettore.", audio:"Angelo è un ispettore.", options:["Richtig","Falsch"], answer:"Richtig", why:"Angelo Tiberi è un ispettore di polizia."},
+    {q:"Cosmo è di Napoli.", audio:"Cosmo è di Napoli.", options:["Richtig","Falsch"], answer:"Falsch", why:"Cosmo è di Roma."},
+    {q:"Angelo è serio e preciso.", audio:"Angelo è serio e preciso.", options:["Richtig","Falsch"], answer:"Richtig", why:"Genau so steht es im Text."},
+    {q:"Cosmo è un poliziotto.", audio:"Cosmo è un poliziotto.", options:["Richtig","Falsch"], answer:"Falsch", why:"Cosmo è un esperto d'arte."},
+    {q:"Angelo e Cosmo sono una bella squadra.", audio:"Angelo e Cosmo sono una bella squadra.", options:["Richtig","Falsch"], answer:"Richtig", why:"Insieme sono una bella squadra!"}
+   ]},
+  {id:"qa", type:"choice", title:"Übung 5 · Frage und Antwort", intro:"Welche Antwort passt?",
+   items:[
+    {q:"Come ti chiami?", audio:"Come ti chiami?", options:["Mi chiamo Cosmo.","Sono di Roma.","Piacere mio!"], answer:"Mi chiamo Cosmo.", why:"Come ti chiami? – Mi chiamo …"},
+    {q:"Sei di Roma?", audio:"Sei di Roma?", options:["Sì, sono di Roma.","Sì, sei di Roma.","Mi chiamo Roma."], answer:"Sì, sono di Roma.", why:"Auf „sei?“ antwortest du mit „sono“."},
+    {q:"Chi sei?", audio:"Chi sei?", options:["Ciao!","Sono Angelo. Sono un ispettore.","Sì, grazie."], answer:"Sono Angelo. Sono un ispettore.", why:"Chi = wer."},
+    {q:"Piacere!", audio:"Piacere!", options:["Piacere mio!","A presto!","Non sono strano."], answer:"Piacere mio!", why:"Standardantwort: Piacere mio!"},
+    {q:"A presto!", audio:"A presto!", options:["Piacere!","Ciao!","Sei serio?"], answer:"Ciao!", why:"Ciao! oder Arrivederci!"}
+   ]}
+ ],
+ can:[
+  "Ich kann mich auf Italienisch vorstellen.",
+  "Ich kann essere in allen Personen sagen.",
+  "Ich kann eine einfache Ja/Nein-Frage stellen und verneinen.",
+  "Ich kann den Dialog anhören und verstehen."
+ ]
+};
+
+/* ---------------- Hilfsfunktionen ---------------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sayAttr=(t,who)=>`data-say="${esc(t)}"${who?` data-who="${esc(who)}"`:''}`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------------- Speicher (nur leichte Komfortdaten) ---------------- */
+const store={
+  get(){try{return JSON.parse(localStorage.getItem('itChiaro.v1'))||{};}catch(e){return {};}},
+  set(o){try{localStorage.setItem('itChiaro.v1',JSON.stringify(o));}catch(e){}}
+};
+let state=Object.assign({settings:{slow:false,de:true,voice:''},scores:{},can:{}},store.get());
+state.settings=Object.assign({slow:false,de:true,voice:''},state.settings||{});
+const save=()=>store.set(state);
+
+/* ---------------- Sprachausgabe ---------------- */
+const TTS={voice:null,voices:[]};
+const PITCH={Angelo:0.85,Cosmo:1.12};
+let playToken=0,timer=null,pendingFin=null;
+
+function initVoices(){
+  if(!('speechSynthesis' in window)) return;
+  const all=speechSynthesis.getVoices();
+  TTS.voices=all.filter(v=>/^it([-_]|$)/i.test(v.lang));
+  const sel=$('#voiceSel');
+  sel.innerHTML='';
+  if(!TTS.voices.length){
+    sel.innerHTML='<option>(Standardstimme)</option>';
+    TTS.voice=null;
+    return;
+  }
+  TTS.voices.forEach((v,i)=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name;sel.appendChild(o);});
+  const saved=TTS.voices.find(v=>v.name===state.settings.voice);
+  TTS.voice=saved||TTS.voices.find(v=>v.localService)||TTS.voices[0];
+  sel.value=TTS.voice.name;
+  $('#voiceWarn').style.display='none';
+}
+function checkVoiceWarn(){
+  const w=$('#voiceWarn');
+  if(!('speechSynthesis' in window)){
+    w.textContent='Dieser Browser unterstützt keine Sprachausgabe. Bitte Chrome, Edge oder Safari verwenden.';
+    w.style.display='block';return;
+  }
+  if(!TTS.voices.length){
+    w.textContent='Keine italienische Stimme gefunden. Die Sprachausgabe versucht es trotzdem mit Italienisch (it-IT). Falls es deutsch klingt: In den Systemeinstellungen unter „Sprachausgabe“ bzw. „Sprachen“ eine italienische Stimme installieren (z. B. Alice oder Luca) und die Seite neu laden.';
+    w.style.display='block';
+  }
+}
+function stopSpeech(){
+  playToken++;
+  clearTimeout(timer);
+  if(pendingFin){const f=pendingFin;pendingFin=null;f();}
+  try{speechSynthesis.cancel();}catch(e){}
+}
+function speak(text,who){
+  return new Promise(res=>{
+    if(!('speechSynthesis' in window)){res();return;}
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='it-IT';
+    if(TTS.voice) u.voice=TTS.voice;
+    u.rate=state.settings.slow?0.62:0.9;
+    u.pitch=PITCH[who]||1;
+    let finished=false;
+    const fin=()=>{if(!finished){finished=true;res();}};
+    u.onend=fin;u.onerror=fin;
+    pendingFin=fin;
+    timer=setTimeout(()=>{try{speechSynthesis.speak(u);}catch(e){fin();}},40);
+  });
+}
+async function sayNow(text,who,node){
+  stopSpeech();
+  if(node) node.classList.add('speaking');
+  await speak(text,who);
+  if(node) node.classList.remove('speaking');
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-say]');
+  if(t) sayNow(t.dataset.say,t.dataset.who,(t.classList.contains('line')||t.classList.contains('sent'))?t:null);
+});
+
+/* ---------------- Steuerung oben ---------------- */
+function applySettings(){
+  document.body.classList.toggle('de-on',!!state.settings.de);
+  $('#deBtn').classList.toggle('on',!!state.settings.de);
+  $('#deBtn').setAttribute('aria-pressed',!!state.settings.de);
+  $('#slowBtn').classList.toggle('on',!!state.settings.slow);
+  $('#slowBtn').setAttribute('aria-pressed',!!state.settings.slow);
+}
+$('#deBtn').onclick=()=>{state.settings.de=!state.settings.de;save();applySettings();};
+$('#slowBtn').onclick=()=>{state.settings.slow=!state.settings.slow;save();applySettings();sayNow('Buongiorno!');};
+$('#voiceSel').onchange=e=>{
+  const v=TTS.voices.find(x=>x.name===e.target.value);
+  if(v){TTS.voice=v;state.settings.voice=v.name;save();sayNow('Buongiorno! Mi chiamo '+v.name.split(' ')[0]+'.');}
+};
+if('speechSynthesis' in window){
+  initVoices();
+  speechSynthesis.onvoiceschanged=initVoices;
+}
+setTimeout(checkVoiceWarn,1800);
+applySettings();
+
+/* ---------------- Fortschritt ---------------- */
+function doneCount(n){
+  const L=LESSONS[n]; if(!L) return [0,0];
+  return [L.exercises.filter(ex=>state.scores['L'+n+'.'+ex.id]!==undefined).length,L.exercises.length];
+}
+function updateProg(n){
+  const el=$('#prog'); if(!el) return;
+  const [d,t]=doneCount(n);
+  el.textContent=`Übungen geschafft: ${d} von ${t}`;
+}
+
+/* ---------------- Seiten ---------------- */
+const app=$('#app');
+
+function renderOverview(){
+  const cards=COURSE.map(c=>{
+    const live=!!LESSONS[c.n];
+    let prog='';
+    if(live){const [d,t]=doneCount(c.n);prog=` · ${d}/${t} Übungen`;}
+    return `<div class="lcard ${live?'live':''}">
+      <div class="n">${String(c.n).padStart(2,'0')}</div>
+      <div class="t serif">${esc(c.it)}</div>
+      <div>${esc(c.de)}</div>
+      <div class="g">${esc(c.grammar)}</div>
+      <div class="g"><i>${esc(c.scene)}</i></div>
+      <div class="go">${live?`<a class="btn primary" style="text-decoration:none;display:inline-block" href="#/lesson/${c.n}">Starten</a><span class="muted">${prog}</span>`:`<span class="tag soon">folgt</span>`}</div>
+    </div>`;}).join('');
+  app.innerHTML=`
+  <header>
+    <div class="hero"><div class="half chiaro">Chiaro</div><div class="half scuro">scuro</div></div>
+    <div class="hero-sub"><b>Italiano con ChiaroScuro</b> · Einsteigerkurs Italienisch (A1) mit Sprachausgabe</div>
+  </header>
+  <div class="wrap">
+    <section class="card">
+      <h2>Willkommen!</h2>
+      <p>Du lernst Italienisch anhand zweier ungleicher Ermittler aus der Netflix-Serie <i>ChiaroScuro</i>: <b>Angelo Tiberi</b>, ernster Inspektor der Squadra Mobile in Rom, und <b>Cosmo Speranza</b>, eleganter Kunstberater, der Fälschungen schon an kleinsten Details erkennt. Die Texte sind einfach gehalten, jeder Satz lässt sich anklicken und wird vorgelesen.</p>
+      <div class="tip"><b>So funktioniert es:</b> Klicke auf jede italienische Zeile oder jedes Wort mit ▶, um es zu hören. Mit „🐢 Langsam“ oben sprichst du das Tempo herunter, mit „DE“ blendest du die Übersetzung ein oder aus.</div>
+      <p class="muted"><b>Zum Namen:</b> „Chiaroscuro“ heißt wörtlich <i>hell-dunkel</i> (<i>chiaro</i> = hell, <i>scuro</i> = dunkel) und ist eine Maltechnik, bekannt von Caravaggio. In der Serie wird der Kunstberater „Cosmo“ geschrieben.</p>
+    </section>
+    <section>
+      <h2 style="margin-top:24px">Kursplan</h2>
+      <p class="muted">Zehn Lektionen, jede mit Szene, Wortschatz, einer Grammatikstruktur und Übungen. Lektion 1 ist fertig, die weiteren folgen.</p>
+      <div class="plan">${cards}</div>
+    </section>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+function dialogHtml(d){
+  return `<section class="card" id="szene">
+    <h2>${esc(d.title)}</h2>
+    <p class="setting">${esc(d.setting)}</p>
+    <div class="bar"><button class="btn primary" id="playAll">▶ Ganzen Dialog anhören</button><button class="btn" id="stopAll">■ Stopp</button></div>
+    <div class="dialog">${d.lines.map(l=>`
+      <div class="line ${esc(l.who.toLowerCase())}" ${sayAttr(l.it,l.who)}>
+        <div class="av">${esc(l.who[0])}</div>
+        <div class="bub"><div class="who">${esc(l.who)}</div><div class="it">${esc(l.it)}</div><div class="de">${esc(l.de)}</div></div>
+      </div>`).join('')}</div>
+  </section>`;
+}
+function vocabHtml(v){
+  return `<section class="card" id="wortschatz"><h2>Wortschatz</h2><p class="muted">Klicke auf ein Wort, um es zu hören.</p>
+  <div class="vocab">${v.map(([it,de])=>`<button class="v" ${sayAttr(it.replace(/ …/,''))}><span class="w">${esc(it)}</span><span class="tr">${esc(de)}</span></button>`).join('')}</div></section>`;
+}
+function grammarHtml(g){
+  return `<section class="card" id="grammatik"><h2>${esc(g.title)}</h2>
+  <table class="gt"><thead><tr>${g.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead>
+  <tbody>${g.rows.map(r=>`<tr ${sayAttr(r[2])}><td>${esc(r[0])}</td><td class="f">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>
+  <p class="muted">Klicke auf eine Zeile, um das Beispiel zu hören.</p>
+  ${g.tips.map(t=>`<div class="tip">${t}</div>`).join('')}</section>`;
+}
+function textHtml(t){
+  return `<section class="card" id="text"><h2>${esc(t.title)}</h2>
+  <div class="bar"><button class="btn primary" id="playText">▶ Text anhören</button><button class="btn" id="stopText">■ Stopp</button></div>
+  <p class="reading">${t.sentences.map(s=>`<span class="sent" ${sayAttr(s.it)}>${esc(s.it)}</span>`).join(' ')}</p>
+  <div class="de trans"><b>Übersetzung:</b> ${t.sentences.map(s=>esc(s.de)).join(' ')}</div></section>`;
+}
+function pronHtml(p){
+  return `<section class="card" id="aussprache"><h2>Aussprache</h2><p class="muted">Italienisch spricht man fast so, wie man es schreibt. Diese Laute sind neu:</p>
+  <div class="pron">${p.map(([w,r])=>`<button ${sayAttr(w)}><span class="w">▶ ${esc(w)}</span><span class="r">${esc(r)}</span></button>`).join('')}</div></section>`;
+}
+
+/* ---------------- Übungs-Engine ---------------- */
+function choiceItem(it,ex,onDone){
+  const d=document.createElement('div'); d.className='item';
+  const qHtml=esc(it.q).replace('___','<span class="slot">&nbsp;</span>');
+  d.innerHTML=`<div class="q">${it.audio?`<button class="play" ${sayAttr(it.audio)} title="Anhören" aria-label="Anhören">▶</button>`:''}<span>${qHtml}</span></div><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+  const opts=$('.opts',d), fb=$('.fb',d), slot=$('.slot',d);
+  let tries=0, done=false;
+  (ex.fixed?it.options:shuffle(it.options)).forEach(o=>{
+    const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+    b.onclick=()=>{
+      if(done) return;
+      tries++;
+      if(o===it.answer){
+        done=true; b.classList.add('ok');
+        $$('.opt',opts).forEach(x=>x.disabled=true);
+        fb.className='fb ok'; fb.textContent='✓ '+(it.why||'Richtig!');
+        if(slot){slot.textContent=o; sayNow(it.q.replace('___',o));}
+        onDone(tries===1);
+      }else{
+        b.classList.add('bad'); b.disabled=true;
+        d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake');
+        fb.className='fb bad'; fb.textContent='✗ Noch nicht. Versuch es nochmal.';
+      }
+    };
+    opts.appendChild(b);
+  });
+  return d;
+}
+
+function orderItem(it,ex,onDone){
+  const d=document.createElement('div'); d.className='item';
+  d.innerHTML=`<div class="q"><span class="muted">Ordne:</span> <b>${esc(it.de)}</b></div>
+    <div class="answer" aria-label="Dein Satz"></div><div class="pool" aria-label="Wörter"></div>
+    <div class="bar"><button class="btn primary chk">Prüfen</button><button class="btn rst">Zurücksetzen</button></div><div class="fb" aria-live="polite"></div>`;
+  const ansEl=$('.answer',d), poolEl=$('.pool',d), fb=$('.fb',d);
+  let pool,ans,tries=0,done=false;
+  function reset(){
+    pool=it.words.map((w,i)=>({w,i}));
+    let s;
+    do{ s=shuffle(pool); }while(it.words.length>1 && s.map(x=>x.w).join(' ')===it.answer);
+    pool=s; ans=[]; draw();
+  }
+  function chip(o,from){
+    const b=document.createElement('button'); b.className='chip'; b.textContent=o.w;
+    b.onclick=()=>{
+      if(done) return;
+      if(from==='pool'){pool=pool.filter(x=>x!==o);ans.push(o);}
+      else{ans=ans.filter(x=>x!==o);pool.push(o);}
+      draw();
+    };
+    return b;
+  }
+  function draw(){
+    ansEl.innerHTML='';poolEl.innerHTML='';
+    ans.forEach(o=>ansEl.appendChild(chip(o,'ans')));
+    pool.forEach(o=>poolEl.appendChild(chip(o,'pool')));
+  }
+  $('.rst',d).onclick=()=>{if(!done){fb.textContent='';reset();}};
+  $('.chk',d).onclick=()=>{
+    if(done) return;
+    if(ans.length<it.words.length){fb.className='fb bad';fb.textContent='Setze erst alle Wörter.';return;}
+    tries++;
+    if(ans.map(x=>x.w).join(' ')===it.answer){
+      done=true; ansEl.classList.add('ok');
+      $$('.chip',d).forEach(x=>x.disabled=true);
+      fb.className='fb ok'; fb.textContent='✓ '+it.answer;
+      sayNow(it.answer);
+      onDone(tries===1);
+    }else{
+      d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake');
+      fb.className='fb bad'; fb.textContent='✗ Noch nicht ganz. Achte auf die Wortstellung.';
+    }
+  };
+  reset();
+  return d;
+}
+
+function mountExercise(host,ex,lid){
+  const key='L'+lid+'.'+ex.id;
+  let solved=0, first=0;
+  host.innerHTML=`<h3>${esc(ex.title)}</h3><p class="muted">${esc(ex.intro||'')}</p><div class="items"></div><div class="sum" role="status"></div>`;
+  const list=$('.items',host), sum=$('.sum',host);
+  const onDone=ok=>{
+    solved++; if(ok) first++;
+    if(solved===ex.items.length){
+      sum.innerHTML=`<b>Geschafft!</b> ${first} von ${ex.items.length} gleich beim ersten Versuch. <button class="btn" style="margin-left:8px">Nochmal üben</button>`;
+      sum.classList.add('show');
+      $('button',sum).onclick=()=>mountExercise(host,ex,lid);
+      state.scores[key]=Math.max(state.scores[key]||0,first); save(); updateProg(lid);
+    }
+  };
+  ex.items.forEach(it=>list.appendChild((ex.type==='order'?orderItem:choiceItem)(it,ex,onDone)));
+}
+
+/* ---------------- Lektionsseite ---------------- */
+function renderLesson(n){
+  const meta=COURSE.find(c=>c.n===n);
+  const L=LESSONS[n];
+  if(!meta){location.hash='#/';return;}
+  if(!L){
+    app.innerHTML=`<div class="wrap"><section class="card"><span class="tag soon">folgt</span><h2 style="margin-top:8px">Lektion ${n}: ${esc(meta.it)}</h2>
+      <p>${esc(meta.de)} – diese Lektion ist noch in Arbeit.</p><p class="muted">Grammatik: ${esc(meta.grammar)}</p>
+      <p><a class="btn" style="text-decoration:none" href="#/">← Zum Kursplan</a></p></section></div>`;
+    return;
+  }
+  const prev=COURSE.find(c=>c.n===n-1), next=COURSE.find(c=>c.n===n+1);
+  app.innerHTML=`<div class="wrap">
+    <section class="card dark lhead">
+      <span class="tag">Lektion ${n}</span>
+      <h1>${esc(L.title)}</h1>
+      <div class="serif">${esc(L.subtitle)}</div>
+      <ul class="goals">${L.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
+      <div class="muted" style="margin-top:8px" id="prog"></div>
+      <nav class="subnav"><a href="#szene" data-anchor>Szene</a><a href="#wortschatz" data-anchor>Wortschatz</a><a href="#grammatik" data-anchor>Grammatik</a><a href="#text" data-anchor>Lesetext</a><a href="#aussprache" data-anchor>Aussprache</a><a href="#uebungen" data-anchor>Übungen</a></nav>
+    </section>
+    ${dialogHtml(L.dialog)}
+    ${vocabHtml(L.vocab)}
+    ${grammarHtml(L.grammar)}
+    ${textHtml(L.text)}
+    ${pronHtml(L.pron)}
+    <section class="card" id="uebungen"><h2>Übungen</h2><div id="exhost"></div></section>
+    <section class="card try" id="selbst"><h2>Probier es selbst</h2>
+      <p class="muted">Stell dich vor. Der Satz wird dir vorgelesen.</p>
+      <input id="tName" placeholder="Dein Name" maxlength="30" aria-label="Dein Name">
+      <input id="tCity" placeholder="Deine Stadt" maxlength="30" aria-label="Deine Stadt">
+      <button class="btn primary" id="tGo">▶ Vorlesen</button>
+      <div class="out" id="tOut"></div></section>
+    <section class="card can"><h2>Das kann ich jetzt</h2>
+      ${L.can.map((c,i)=>`<label><input type="checkbox" data-can="L${n}.${i}" ${state.can['L'+n+'.'+i]?'checked':''}> ${esc(c)}</label>`).join('')}</section>
+    <div class="pager">
+      <a class="btn" style="text-decoration:none" href="#/">← Kursplan</a>
+      ${next?`<a class="btn ${LESSONS[next.n]?'primary':''}" style="text-decoration:none" href="#/lesson/${next.n}">Lektion ${next.n} →</a>`:''}
+    </div></div>`;
+
+  const exhost=$('#exhost');
+  L.exercises.forEach(ex=>{const h=document.createElement('div');h.className='ex';exhost.appendChild(h);mountExercise(h,ex,n);});
+  updateProg(n);
+
+  $('#playAll').onclick=async()=>{
+    stopSpeech(); const tok=playToken;
+    for(const ln of $$('.line')){
+      if(tok!==playToken) break;
+      ln.classList.add('speaking');
+      ln.scrollIntoView({block:'center',behavior:'smooth'});
+      await speak(ln.dataset.say,ln.dataset.who);
+      ln.classList.remove('speaking');
+      if(tok!==playToken) break;
+      await wait(350);
+    }
+    $$('.line.speaking').forEach(x=>x.classList.remove('speaking'));
+  };
+  $('#stopAll').onclick=()=>{stopSpeech();$$('.speaking').forEach(x=>x.classList.remove('speaking'));};
+  $('#playText').onclick=async()=>{
+    stopSpeech(); const tok=playToken;
+    for(const s of $$('.sent')){
+      if(tok!==playToken) break;
+      s.classList.add('speaking');
+      await speak(s.dataset.say);
+      s.classList.remove('speaking');
+      if(tok!==playToken) break;
+      await wait(250);
+    }
+    $$('.sent.speaking').forEach(x=>x.classList.remove('speaking'));
+  };
+  $('#stopText').onclick=()=>{stopSpeech();$$('.speaking').forEach(x=>x.classList.remove('speaking'));};
+
+  $('#tGo').onclick=()=>{
+    const name=$('#tName').value.trim()||'Cosmo', city=$('#tCity').value.trim()||'Roma';
+    const txt=`Buongiorno! Mi chiamo ${name}. Sono di ${city}. Piacere!`;
+    $('#tOut').textContent=txt; sayNow(txt);
+  };
+  $$('[data-can]').forEach(cb=>cb.onchange=()=>{state.can[cb.dataset.can]=cb.checked;save();});
+  $$('[data-anchor]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=$(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
+  window.scrollTo(0,0);
+}
+
+/* ---------------- Router ---------------- */
+function route(){
+  stopSpeech();
+  const m=location.hash.match(/^#\/lesson\/(\d+)/);
+  if(m) renderLesson(parseInt(m[1],10)); else renderOverview();
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
