@@ -134,6 +134,30 @@ table.gt{border-collapse:collapse;width:100%;margin:10px 0;background:#fff}
 .rate button:hover{background:#fff6e0}
 .reveal{width:100%;margin:14px 0}
 
+/* Karte von Rom */
+.mapwrap svg.rome{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#efe3cb}
+.rome .hit{fill:transparent;stroke:transparent;stroke-width:2.5}
+.rome .hs{cursor:pointer;outline:none}
+.rome .hs:hover .hit,.rome .hs:focus-visible .hit,.rome .hs.sel .hit{fill:rgba(181,133,43,.18);stroke:#b5852b;stroke-dasharray:6 4}
+.rome .hs.hl .hit{stroke:#b5852b;stroke-dasharray:6 4;animation:pulse 1.8s ease-in-out infinite}
+.rome .hs.ok .hit{fill:rgba(47,125,79,.35);stroke:#2f7d4f}
+.rome .hs.no .hit{fill:rgba(179,54,47,.3);stroke:#b3362f}
+@keyframes pulse{50%{fill:rgba(181,133,43,.28)}}
+.rome .pill rect{fill:#fffaf0;stroke:#b5852b;stroke-width:1.5}
+.rome .hs.live .pill rect{fill:#fff0c8}
+.rome .pill text{font:600 15px system-ui,-apple-system,sans-serif;fill:#1d1814}
+.rome.game .pill{display:none}
+.ppanel .pp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px}
+.ppanel .pn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:1.15rem}
+.ppanel .pn .play{width:34px;height:34px;font-size:.8rem}
+.ppanel p.it{margin:.4rem 0 0;cursor:pointer}
+.ppanel .plist{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:.92rem}
+.ppanel .plist .btn{text-decoration:none;padding:3px 10px}
+details.where{margin:10px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+details.where summary{cursor:pointer}
+details.where[open] summary{margin-bottom:8px}
+@media (max-width:640px){.rome .pill{display:none}}
+
 /* Raster (Zahlen, Alphabet) */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:10px}
 .grid button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;line-height:1.2}
@@ -228,6 +252,10 @@ const COURSE=[
  {n:9, it:"Opposti", de:"Gegensätze und Meinungen", grammar:"più … di, mi piace / non mi piace", scene:"Angelo und Cosmo streiten freundschaftlich"},
  {n:10,it:"Cos'è successo?", de:"Vergangenes erzählen, Wiederholung", grammar:"passato prossimo (Einführung), Abschlusstest", scene:"Der Fall wird zusammengefasst"}
 ];
+
+/* Schauplatz je Lektion (Ort auf der Karte von Rom, siehe PLACES weiter unten) */
+const PLACE_OF={1:'tevere',2:'questura',3:'tevere',4:'quartiere',5:'loft',6:'bar',7:'galleria',8:'colosseo',9:'pantheon',10:'pantheon'};
+COURSE.forEach(c=>c.place=PLACE_OF[c.n]);
 
 const LESSONS={};
 
@@ -648,6 +676,11 @@ function renderOverview(){
       <div class="tip"><b>So funktioniert es:</b> Klicke auf jede italienische Zeile oder jedes Wort mit ▶, um es zu hören. Mit „🐢 Langsam“ oben sprichst du das Tempo herunter, mit „DE“ blendest du die Übersetzung ein oder aus.</div>
       <p class="muted"><b>Zum Namen:</b> „Chiaroscuro“ heißt wörtlich <i>hell-dunkel</i> (<i>chiaro</i> = hell, <i>scuro</i> = dunkel) und ist eine Maltechnik, bekannt von Caravaggio. In der Serie wird der Kunstberater „Cosmo“ geschrieben.</p>
     </section>
+    <section class="card" id="karte">
+      <h2>La mappa: Roma</h2>
+      <p class="muted">Jede Lektion spielt an einem Ort in Rom. Klicke auf einen Ort, um ihn zu hören, einen Beispielsatz zu lesen und die passenden Lektionen zu sehen. Oder teste dein Hörverstehen im Hörspiel.</p>
+      <div id="omap"></div>
+    </section>
     <section class="card">
       <h2>Vokabeltrainer</h2>
       <p>Karteikarten mit Wiederholung in wachsenden Abständen: Alle Wörter aus den fertigen Lektionen landen automatisch im Trainer, damit sie dauerhaft hängen bleiben.</p>
@@ -659,13 +692,14 @@ function renderOverview(){
       <div class="plan">${cards}</div>
     </section>
   </div>`;
+  mountMap($('#omap'),{game:true});
   window.scrollTo(0,0);
 }
 
-function dialogHtml(d){
+function dialogHtml(d,extra=''){
   return `<section class="card" id="szene">
     <h2>${esc(d.title)}</h2>
-    <p class="setting">${esc(d.setting)}</p>
+    <p class="setting">${esc(d.setting)}</p>${extra}
     <div class="bar"><button class="btn primary" id="playAll">▶ Ganzen Dialog anhören</button><button class="btn" id="stopAll">■ Stopp</button></div>
     <div class="dialog">${d.lines.map(l=>`
       <div class="line ${esc(l.who.toLowerCase())}" ${sayAttr(l.it,l.who)}>
@@ -817,7 +851,7 @@ function renderLesson(n){
       <div class="muted" style="margin-top:8px" id="prog"></div>
       <nav class="subnav">${[['szene','Szene'],['wortschatz','Wortschatz'],...(L.grids||[]).map(g=>[g.id,g.title.split(' ')[0]==='Zahlen'?'Zahlen':g.title.replace(/^Das italienische /,'')]),['grammatik','Grammatik'],['text','Lesetext'],['aussprache','Aussprache'],['uebungen','Übungen']].map(([id,l])=>`<a href="#${id}" data-anchor>${esc(l)}</a>`).join('')}</nav>
     </section>
-    ${dialogHtml(L.dialog)}
+    ${dialogHtml(L.dialog,`<details class="where"><summary>📍 Schauplatz: <b>${esc(PLACES.find(p=>p.id===meta.place).it)}</b> · Karte öffnen</summary><div id="lmap"></div></details>`)}
     ${vocabHtml(L.vocab)}
     ${gridsHtml(L.grids)}
     ${grammarHtml(L.grammar)}
@@ -837,6 +871,7 @@ function renderLesson(n){
       ${next?`<a class="btn ${LESSONS[next.n]?'primary':''}" style="text-decoration:none" href="#/lesson/${next.n}">Lektion ${next.n} →</a>`:''}
     </div></div>`;
 
+  mountMap($('#lmap'),{highlight:meta.place});
   const exhost=$('#exhost');
   L.exercises.forEach(ex=>{const h=document.createElement('div');h.className='ex';exhost.appendChild(h);mountExercise(h,ex,n);});
   updateProg(n);
@@ -877,6 +912,132 @@ function renderLesson(n){
   $$('[data-can]').forEach(cb=>cb.onchange=()=>{state.can[cb.dataset.can]=cb.checked;save();});
   $$('[data-anchor]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=$(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
   window.scrollTo(0,0);
+}
+
+/* ---------------- Karte von Rom (eigene Illustration, Hell-Dunkel-Stil) ----------------
+   Die Szene wird einmal als Silhouette definiert und zweimal gezeichnet:
+   links dunkel auf hell, rechts hell auf dunkel (Chiaroscuro). Orte stehen in PLACES. */
+const PLACES=[
+ {id:'quartiere',it:'il quartiere',de:'das Viertel',cx:85,hit:[12,192,146,146],sent:'Questo è un quartiere di Roma.',sentDe:'Das ist ein Viertel von Rom.'},
+ {id:'questura',it:'la questura',de:'das Polizeipräsidium',cx:235,hit:[160,184,150,152],sent:'Questa è la questura di Roma.',sentDe:'Das ist das Polizeipräsidium von Rom.'},
+ {id:'bar',it:'il bar',de:'das Café',cx:350,hit:[312,216,86,118],sent:'Un caffè, per favore!',sentDe:'Einen Kaffee, bitte!'},
+ {id:'galleria',it:'la galleria',de:'die Kunstgalerie',cx:470,hit:[400,206,144,128],sent:"Questa è una galleria d'arte.",sentDe:'Das ist eine Kunstgalerie.'},
+ {id:'loft',it:'il loft',de:'das Loft',cx:600,hit:[552,248,104,100],sent:'Il loft è vicino al Circo Massimo.',sentDe:'Das Loft ist in der Nähe des Circo Massimo.'},
+ {id:'colosseo',it:'il Colosseo',de:'das Kolosseum',cx:737,hit:[666,240,140,96],sent:'Il Colosseo è a Roma.',sentDe:'Das Kolosseum ist in Rom.'},
+ {id:'pantheon',it:'il Pantheon',de:'das Pantheon',cx:849,hit:[808,216,88,120],sent:'Il Pantheon è un tempio romano.',sentDe:'Das Pantheon ist ein römischer Tempel.'},
+ {id:'tevere',it:'il Tevere',de:'der Tiber',cx:450,py:440,hit:[0,378,900,142],sent:'Il Tevere è un fiume di Roma.',sentDe:'Der Tiber ist ein Fluss in Rom.'}
+];
+
+function sceneMarkup(){
+  const F='style="fill:var(--fg)"', B='style="fill:var(--bg)"';
+  const stroke=w=>`style="fill:none;stroke:var(--fg);stroke-width:${w}"`;
+  const win=(x,y,cols,rows,w,h,gx,gy)=>{let s='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)s+=`<rect ${B} x="${x+c*gx}" y="${y+r*gy}" width="${w}" height="${h}"/>`;return s;};
+  const arch=(x,y,w,h)=>{const r=w/2;return `<path ${B} d="M${x} ${y+h}V${y+r}a${r} ${r} 0 0 1 ${w} 0V${y+h}z"/>`;};
+  let s=`<rect ${F} x="0" y="330" width="900" height="6"/>`;
+  // Quartiere: Wohnblöcke
+  s+=`<rect ${F} x="20" y="230" width="50" height="100"/><rect ${F} x="72" y="200" width="42" height="130"/><rect ${F} x="116" y="250" width="36" height="80"/>`;
+  s+=win(30,242,2,4,10,12,18,24)+win(80,214,2,5,10,12,16,24)+win(124,262,2,3,10,12,14,24);
+  s+=`<rect ${F} x="40" y="218" width="6" height="12"/><rect ${F} x="94" y="190" width="4" height="10"/>`;
+  // Questura
+  s+=`<rect ${F} x="170" y="250" width="130" height="80"/><rect ${F} x="164" y="243" width="142" height="9"/><rect ${F} x="233" y="190" width="2.5" height="54"/><rect ${F} x="235.5" y="190" width="24" height="14"/>`;
+  s+=win(182,262,5,1,12,14,24,0)+win(182,292,2,1,12,14,24,0)+win(256,292,2,1,12,14,24,0)+arch(228,298,14,32);
+  // Bar
+  s+=`<rect ${F} x="315" y="277" width="70" height="53"/><polygon ${F} points="305,275 395,275 385,256 315,256"/>`;
+  s+=`<rect ${B} x="326" y="258" width="4" height="15"/><rect ${B} x="346" y="258" width="4" height="15"/><rect ${B} x="366" y="258" width="4" height="15"/>`;
+  s+=`<rect ${B} x="325" y="288" width="28" height="24"/><rect ${F} x="338" y="288" width="2" height="24"/><rect ${B} x="362" y="296" width="14" height="34"/>`;
+  s+=`<rect ${F} x="341" y="240" width="16" height="11" rx="2"/><rect ${F} x="337" y="251" width="24" height="2"/><path ${stroke(2)} d="M357 242h3a3.5 3.5 0 0 1 0 7h-3"/><path ${stroke(1.5)} d="M345 236q-3-4 0-8M352 236q-3-4 0-8"/>`;
+  // Galleria Nazionale: Säulenfassade
+  s+=`<rect ${F} x="400" y="318" width="144" height="12"/><rect ${F} x="404" y="250" width="136" height="12"/><polygon ${F} points="404,250 472,210 540,250"/><circle ${B} cx="472" cy="238" r="5"/>`;
+  for(let i=0;i<6;i++) s+=`<rect ${F} x="${412+i*24}" y="262" width="9" height="56"/>`;
+  // Loft am Circo Massimo
+  s+=`<rect ${F} x="560" y="262" width="76" height="56"/><rect ${F} x="553" y="254" width="90" height="9"/><rect ${B} x="568" y="272" width="46" height="38"/><rect ${F} x="590" y="272" width="2.5" height="38"/><rect ${F} x="568" y="290" width="46" height="2.5"/><rect ${B} x="620" y="282" width="8" height="36"/>`;
+  s+=`<ellipse cx="600" cy="341" rx="72" ry="6" ${stroke(3)}/><ellipse cx="600" cy="341" rx="54" ry="3" ${stroke(1.5)}/>`;
+  s+=`<rect ${F} x="647" y="296" width="3" height="34"/><ellipse ${F} cx="648.5" cy="292" rx="14" ry="7"/>`;
+  s+=`<rect ${F} x="539" y="304" width="3" height="26"/><ellipse ${F} cx="540.5" cy="301" rx="0" ry="0"/>`;
+  // Colosseo
+  s+=`<polygon ${F} points="672,330 672,264 692,248 752,248 776,262 802,262 802,330"/>`;
+  for(let i=0;i<9;i++){const x=676+i*14;s+=arch(x,268,9,14)+arch(x,288,9,16)+arch(x,308,9,22);}
+  // Pantheon
+  s+=`<path ${F} d="M822 250A28 28 0 0 1 878 250Z"/><rect ${F} x="822" y="250" width="56" height="18"/><circle ${B} cx="850" cy="233" r="3"/>`;
+  s+=`<polygon ${F} points="814,268 850,246 886,268" style="fill:var(--fg);stroke:var(--bg);stroke-width:2"/><rect ${F} x="814" y="268" width="72" height="9"/>`;
+  for(let i=0;i<5;i++) s+=`<rect ${F} x="${818+i*15}" y="277" width="6" height="45"/>`;
+  s+=`<rect ${F} x="812" y="322" width="76" height="8"/>`;
+  // Brücke und Tevere
+  s+=`<rect ${F} x="0" y="384" width="900" height="8"/><rect ${F} x="0" y="392" width="900" height="30"/>`;
+  for(let i=0;i<4;i++){const cx=112+225*i;s+=`<path ${B} d="M${cx-70} 422V414a70 16 0 0 1 140 0V422z"/>`;}
+  const wave=(y,off)=>{let d=`M${off} ${y}q10 -5 20 0`;for(let k=0;k<46;k++) d+='t20 0';return `<path ${stroke(2)} d="${d}" style="fill:none;stroke:var(--fg);stroke-width:2;opacity:.7"/>`;};
+  s+=wave(442,-10)+wave(464,0)+wave(486,-14)+wave(508,-4);
+  return s;
+}
+
+function romeMap(hl){
+  const hs=PLACES.map(p=>{
+    const live=COURSE.some(c=>c.place===p.id&&LESSONS[c.n]);
+    const w=Math.round(16+p.it.length*7.9), py=p.py||349, [x,y,hw,hh]=p.hit;
+    return `<g class="hs ${live?'live':'soon'} ${hl===p.id?'hl':''}" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.it)}">
+      <rect class="hit" x="${x}" y="${y}" width="${hw}" height="${hh}" rx="8"/>
+      <g class="pill"><rect x="${p.cx-w/2}" y="${py}" width="${w}" height="22" rx="11"/><text x="${p.cx}" y="${py+16}" text-anchor="middle">${esc(p.it)}</text></g></g>`;
+  }).join('');
+  const stars=[[640,40],[705,92],[770,48],[832,96],[884,36],[742,150],[818,170],[690,30],[862,140]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#efe3cb"/>`).join('');
+  return `<svg class="rome" viewBox="0 0 900 520" role="img" aria-label="Illustrierte Karte von Rom in Hell-Dunkel-Optik mit Wohnviertel, Questura, Café, Galerie, Loft am Circo Massimo, Kolosseum, Pantheon und dem Tiber">
+   <defs><g id="scene">${sceneMarkup()}</g>
+    <clipPath id="clipL"><polygon points="0,0 560,0 300,520 0,520"/></clipPath>
+    <clipPath id="clipD"><polygon points="560,0 900,0 900,520 300,520"/></clipPath></defs>
+   <rect width="900" height="520" fill="#efe3cb"/>
+   <use href="#scene" clip-path="url(#clipL)" style="--fg:#1d1814;--bg:#efe3cb"/>
+   <polygon points="560,0 900,0 900,520 300,520" fill="#17130f"/>
+   <use href="#scene" clip-path="url(#clipD)" style="--fg:#efe3cb;--bg:#17130f"/>
+   ${stars}
+   <circle cx="520" cy="104" r="58" fill="none" stroke="#b5852b" stroke-width="1.5" opacity=".7"/>
+   <circle cx="520" cy="104" r="46" fill="#b5852b"/>
+   <text x="28" y="56" font-family="Georgia,serif" font-size="38" font-weight="700" fill="#1d1814">Chiaro</text>
+   <text x="874" y="56" text-anchor="end" font-family="Georgia,serif" font-size="38" font-weight="700" font-style="italic" fill="#efe3cb">scuro</text>
+   ${hs}</svg>`;
+}
+
+function placePanel(p){
+  const ls=COURSE.filter(c=>c.place===p.id);
+  return `<div class="pp"><div class="pn"><button class="play" ${sayAttr(p.it)} aria-label="Anhören">▶</button><b class="serif">${esc(p.it)}</b><span class="muted">${esc(p.de)}</span></div>
+    <p class="it" ${sayAttr(p.sent)}>▶ ${esc(p.sent)}</p><div class="de">${esc(p.sentDe)}</div>
+    <div class="plist"><span class="muted">Schauplatz in:</span> ${ls.map(c=>LESSONS[c.n]?`<a class="btn" href="#/lesson/${c.n}">Lektion ${c.n}: ${esc(c.it)}</a>`:`<span class="tag soon">Lektion ${c.n} folgt</span>`).join(' ')}</div></div>`;
+}
+
+function mountMap(host,opts={}){
+  host.innerHTML=`${opts.game?`<div class="bar"><button class="btn primary" data-g="start">🎧 Hörspiel: Welchen Ort hörst du?</button><button class="btn" data-g="again" style="display:none">▶ Nochmal hören</button></div><p class="muted" data-g="info" style="margin:0 0 8px"></p>`:''}<div class="mapwrap">${romeMap(opts.highlight)}</div><div class="ppanel"></div>`;
+  const svg=$('svg',host), panel=$('.ppanel',host), info=$('[data-g=info]',host), again=$('[data-g=again]',host), start=$('[data-g=start]',host);
+  let game=null;
+  if(opts.highlight) panel.innerHTML=placePanel(PLACES.find(p=>p.id===opts.highlight));
+  const flash=(id,cls)=>{const h=$(`.hs[data-id="${id}"]`,svg);h.classList.add(cls);setTimeout(()=>h.classList.remove(cls),650);};
+  const nextRound=()=>{
+    const t=PLACES.find(p=>p.id===game.rounds[game.i]);
+    info.textContent=`Runde ${game.i+1} von ${game.rounds.length}: Klicke auf den Ort, den du hörst.`;
+    sayNow(t.it);
+  };
+  function pick(id){
+    if(game){
+      if(id===game.rounds[game.i]){
+        flash(id,'ok'); if(game.tries===0) game.first++; game.tries=0; game.i++;
+        if(game.i>=game.rounds.length){
+          info.textContent=`Geschafft! ${game.first} von ${game.rounds.length} gleich beim ersten Versuch.`;
+          svg.classList.remove('game'); again.style.display='none'; start.textContent='🎧 Nochmal spielen'; game=null;
+        }else setTimeout(nextRound,800);
+      }else{flash(id,'no'); game.tries++; info.textContent='Nicht ganz, hör noch einmal hin.'; sayNow(PLACES.find(p=>p.id===game.rounds[game.i]).it);}
+      return;
+    }
+    const p=PLACES.find(x=>x.id===id);
+    $$('.hs',svg).forEach(h=>h.classList.toggle('sel',h.dataset.id===id));
+    panel.innerHTML=placePanel(p); sayNow(p.it);
+  }
+  svg.addEventListener('click',e=>{const h=e.target.closest('.hs');if(h)pick(h.dataset.id);});
+  svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const h=e.target.closest('.hs');if(h){e.preventDefault();pick(h.dataset.id);}}});
+  if(start){
+    start.onclick=()=>{
+      game={rounds:shuffle(PLACES.map(p=>p.id)).slice(0,5),i:0,tries:0,first:0};
+      svg.classList.add('game'); panel.innerHTML=''; $$('.hs.sel',svg).forEach(h=>h.classList.remove('sel'));
+      again.style.display='inline-block'; nextRound();
+    };
+    again.onclick=()=>{if(game) sayNow(PLACES.find(p=>p.id===game.rounds[game.i]).it);};
+  }
 }
 
 /* ---------------- Vokabeltrainer (Spaced Repetition, Leitner-System) ----------------
