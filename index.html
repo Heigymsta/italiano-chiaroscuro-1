@@ -648,6 +648,11 @@ function renderOverview(){
       <div class="tip"><b>So funktioniert es:</b> Klicke auf jede italienische Zeile oder jedes Wort mit ▶, um es zu hören. Mit „🐢 Langsam“ oben sprichst du das Tempo herunter, mit „DE“ blendest du die Übersetzung ein oder aus.</div>
       <p class="muted"><b>Zum Namen:</b> „Chiaroscuro“ heißt wörtlich <i>hell-dunkel</i> (<i>chiaro</i> = hell, <i>scuro</i> = dunkel) und ist eine Maltechnik, bekannt von Caravaggio. In der Serie wird der Kunstberater „Cosmo“ geschrieben.</p>
     </section>
+    <section class="card">
+      <h2>Vokabeltrainer</h2>
+      <p>Karteikarten mit Wiederholung in wachsenden Abständen: Alle Wörter aus den fertigen Lektionen landen automatisch im Trainer, damit sie dauerhaft hängen bleiben.</p>
+      <p><a class="btn primary" style="text-decoration:none;display:inline-block" href="#/review">Vokabeln üben</a> <span class="muted" id="ovDue"></span></p>
+    </section>
     <section>
       <h2 style="margin-top:24px">Kursplan</h2>
       <p class="muted">Zehn Lektionen, jede mit Szene, Wortschatz, einer Grammatikstruktur und Übungen. Die fertigen Lektionen sind verlinkt, die weiteren folgen.</p>
@@ -671,7 +676,8 @@ function dialogHtml(d){
 }
 function vocabHtml(v){
   return `<section class="card" id="wortschatz"><h2>Wortschatz</h2><p class="muted">Klicke auf ein Wort, um es zu hören.</p>
-  <div class="vocab">${v.map(([it,de])=>`<button class="v" ${sayAttr(it.replace(/ …/,''))}><span class="w">${esc(it)}</span><span class="tr">${esc(de)}</span></button>`).join('')}</div></section>`;
+  <div class="vocab">${v.map(([it,de])=>`<button class="v" ${sayAttr(it.replace(/ …/,''))}><span class="w">${esc(it)}</span><span class="tr">${esc(de)}</span></button>`).join('')}</div>
+  <p style="margin-top:12px"><a class="btn" style="text-decoration:none" href="#/review">Diese Wörter im Vokabeltrainer üben →</a></p></section>`;
 }
 function gridsHtml(gs){
   return (gs||[]).map(g=>`<section class="card" id="${esc(g.id)}"><h2>${esc(g.title)}</h2><p class="muted">${esc(g.intro||'')}</p>
@@ -873,11 +879,176 @@ function renderLesson(n){
   window.scrollTo(0,0);
 }
 
+/* ---------------- Vokabeltrainer (Spaced Repetition, Leitner-System) ----------------
+   Karten entstehen automatisch aus LESSONS[n].vocab und aus Raster-Abschnitten mit srs:true.
+   Boxen 0–5, Intervalle in Tagen: 0 · 1 · 3 · 7 · 16 · 35.
+   Nochmal → Box 0 (heute erneut) · Gut → eine Box weiter · Leicht → zwei Boxen weiter. */
+const INTERVALS=[0,1,3,7,16,35];
+const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000);};
+const speakable=t=>t.replace(/\s*…\s*/g,' ').trim();
+let sess=null;
+
+function allCards(){
+  const cs=[];
+  Object.keys(LESSONS).map(Number).sort((a,b)=>a-b).forEach(n=>{
+    const L=LESSONS[n];
+    L.vocab.forEach(([it,de])=>cs.push({id:'L'+n+':'+it,it,de,n}));
+    (L.grids||[]).filter(g=>g.srs).forEach(g=>g.cells.forEach(([big,sm])=>cs.push({id:'L'+n+':#'+sm,it:sm,de:big,n})));
+  });
+  return cs;
+}
+const scopedCards=()=>allCards().filter(c=>state.srsCfg.scope==='all'||String(c.n)===state.srsCfg.scope);
+function newSlots(){
+  const t=today(); const used=state.srsDay.day===t?state.srsDay.newDone:0;
+  return Math.max(0,state.srsCfg.newPerDay-used);
+}
+function srsStats(cards){
+  const t=today(), st={total:cards.length,fresh:0,learn:0,solid:0,due:0,box:[0,0,0,0,0,0],next:null};
+  cards.forEach(c=>{
+    const s=state.srs[c.id];
+    if(!s){st.fresh++;return;}
+    st.box[s.box]++; if(s.box>=3) st.solid++; else st.learn++;
+    if(s.due<=t) st.due++; else if(st.next===null||s.due<st.next) st.next=s.due;
+  });
+  return st;
+}
+function buildQueue(){
+  const t=today(), cards=scopedCards();
+  if(state.srsDay.day!==t) state.srsDay={day:t,newDone:0};
+  const due=shuffle(cards.filter(c=>state.srs[c.id]&&state.srs[c.id].due<=t));
+  const news=cards.filter(c=>!state.srs[c.id]).slice(0,newSlots());
+  return [...due,...news];
+}
+function updateBadge(){
+  const t=today(), cs=allCards();
+  const due=cs.filter(c=>state.srs[c.id]&&state.srs[c.id].due<=t).length;
+  const fresh=cs.filter(c=>!state.srs[c.id]).length;
+  const used=state.srsDay.day===t?state.srsDay.newDone:0;
+  const n=due+Math.min(fresh,Math.max(0,state.srsCfg.newPerDay-used));
+  const b=$('#dueBadge'); b.textContent=n; b.style.display=n?'inline-block':'none';
+  const ov=$('#ovDue'); if(ov) ov.textContent=n?`Heute stehen ${n} Karten an.`:'Heute ist alles geschafft.';
+}
+const dayLabel=d=>d===0?'gleich nochmal':d===1?'morgen':`in ${d} Tagen`;
+const nextBox=(s,r)=>r==='again'?0:Math.min(5,(s?s.box:0)+(r==='easy'?2:1));
+
+function renderReview(){
+  if(sess){renderCard();return;}
+  const cards=scopedCards(), st=srsStats(cards), q=buildQueue(), t=today();
+  const nLessons=Object.keys(LESSONS).map(Number).sort((a,b)=>a-b);
+  const colors=['#d8cdb4','#e0b4a8','#e3c27a','#b5d29a','#6fb27c','#2f7d4f'];
+  const bar=st.total?st.box.map((n,i)=>`<i style="width:${n/st.total*100}%;background:${colors[i]}" title="Box ${i}: ${n}"></i>`).join(''):'';
+  let info;
+  if(q.length) info=`<p>Heute stehen <b>${q.length}</b> Karten an (${q.length-q.filter(c=>!state.srs[c.id]).length} Wiederholungen, ${q.filter(c=>!state.srs[c.id]).length} neue).</p>`;
+  else if(st.next!==null) info=`<p>🎉 Für heute ist alles geschafft. Die nächsten Karten sind ${dayLabel(st.next-t)} fällig.</p>`;
+  else info=`<p>🎉 Du hast alle Karten gelernt, die es bisher gibt. Neue Lektionen bringen neue Karten.</p>`;
+  app.innerHTML=`<div class="wrap">
+    <section class="card dark"><span class="tag">Vokabeltrainer</span><h1 style="margin:.2rem 0">Vokabeln wiederholen</h1>
+      <p class="muted">Karteikarten mit Wiederholung in wachsenden Abständen (1, 3, 7, 16, 35 Tage). Was du sicher weißt, kommt seltener, was schwerfällt, öfter. Ein paar Minuten am Tag reichen.</p></section>
+    <section class="card"><h2>Heute</h2>${info}
+      <div class="bar"><button class="btn primary" id="srsStart" ${q.length?'':'disabled'}>▶ Üben starten</button></div>
+      <div class="stats">
+        <div class="stat"><b>${st.due}</b><span>fällig</span></div>
+        <div class="stat"><b>${st.fresh}</b><span>noch neu</span></div>
+        <div class="stat"><b>${st.learn}</b><span>in Arbeit</span></div>
+        <div class="stat"><b>${st.solid}</b><span>gefestigt</span></div>
+      </div>
+      <div class="boxbar" aria-hidden="true">${bar}</div>
+      <p class="muted">Boxen 0 bis 5: je weiter rechts und grüner, desto sicherer sitzt das Wort. Gefestigt heißt Box 3 oder höher.</p>
+      <div class="set">
+        <label>Lektion <select id="sScope"><option value="all">alle</option>${nLessons.map(n=>`<option value="${n}" ${state.srsCfg.scope===String(n)?'selected':''}>Lektion ${n}</option>`).join('')}</select></label>
+        <label>Neue Karten pro Tag <select id="sNew">${[5,10,15,20,30].map(n=>`<option ${state.srsCfg.newPerDay===n?'selected':''}>${n}</option>`).join('')}</select></label>
+        <label>Richtung <select id="sDir">
+          <option value="mixed" ${state.srsCfg.dir==='mixed'?'selected':''}>gemischt (später Deutsch → Italienisch)</option>
+          <option value="it-de" ${state.srsCfg.dir==='it-de'?'selected':''}>Italienisch → Deutsch</option>
+          <option value="de-it" ${state.srsCfg.dir==='de-it'?'selected':''}>Deutsch → Italienisch</option></select></label>
+      </div>
+      <p class="muted" style="margin-top:14px">Dein Fortschritt wird in diesem Browser gespeichert. <button class="btn" id="sReset" style="padding:2px 10px;font-size:.85rem">Zurücksetzen</button></p>
+    </section>
+    <div class="pager"><a class="btn" style="text-decoration:none" href="#/">← Kursplan</a></div></div>`;
+  $('#srsStart').onclick=()=>{
+    const queue=buildQueue(); if(!queue.length) return;
+    sess={queue,total:queue.length,done:0,again:0,revealed:false}; renderCard();
+  };
+  $('#sScope').onchange=e=>{state.srsCfg.scope=e.target.value;save();renderReview();};
+  $('#sNew').onchange=e=>{state.srsCfg.newPerDay=parseInt(e.target.value,10);save();renderReview();updateBadge();};
+  $('#sDir').onchange=e=>{state.srsCfg.dir=e.target.value;save();};
+  $('#sReset').onclick=()=>{if(confirm('Den gesamten Vokabel-Fortschritt wirklich zurücksetzen?')){state.srs={};state.srsDay={day:0,newDone:0};save();renderReview();updateBadge();}};
+  window.scrollTo(0,0);
+}
+
+function renderCard(){
+  if(!sess.queue.length){
+    const s=sess; sess=null;
+    app.innerHTML=`<div class="wrap"><section class="card" style="text-align:center"><h2>Geschafft! 🎉</h2>
+      <p>${s.done} Karten gelernt oder wiederholt, ${s.again}× „Nochmal“.</p>
+      <p class="muted">Komm morgen wieder: Die Wiederholungen kommen von selbst.</p>
+      <div class="bar" style="justify-content:center"><a class="btn primary" style="text-decoration:none" href="#/review">Zur Übersicht</a></div></section></div>`;
+    updateBadge(); window.scrollTo(0,0); return;
+  }
+  const c=sess.queue[0], s=state.srs[c.id], cfg=state.srsCfg;
+  const dir=cfg.dir==='mixed'?((s&&s.box>=2)?'de-it':'it-de'):cfg.dir;
+  sess.dir=dir; sess.revealed=false;
+  const front=dir==='it-de'?c.it:c.de, back=dir==='it-de'?c.de:c.it;
+  const left=sess.queue.length;
+  app.innerHTML=`<div class="wrap">
+    <div class="fcbar"><a class="btn" href="#/review" id="sAbort" style="text-decoration:none;padding:4px 10px">✕</a>
+      <progress max="${sess.total}" value="${sess.done}"></progress><span class="muted">noch ${left}</span></div>
+    <div class="fc" aria-live="polite">
+      <div class="lab">${dir==='it-de'?'Italienisch':'Deutsch'} ${s?'':'· neu'}</div>
+      <div class="word">${esc(front)}</div>
+      ${dir==='it-de'?`<button class="play" id="sPlay" title="Anhören" aria-label="Anhören">▶</button>`:''}
+      <div class="ans" id="sAns" style="display:none">${esc(back)}${dir==='de-it'?` <button class="play" id="sPlay2" style="width:34px;height:34px;font-size:.85rem" aria-label="Anhören">▶</button>`:''}</div>
+    </div>
+    <button class="btn primary reveal" id="sReveal">Antwort zeigen <span class="muted" style="color:#f1d9dd">(Leertaste)</span></button>
+    <div class="rate" id="sRate" style="display:none">
+      <button class="again" data-r="again">Nochmal<small>${dayLabel(INTERVALS[nextBox(s,'again')])} · 1</small></button>
+      <button class="good" data-r="good">Gut<small>${dayLabel(INTERVALS[nextBox(s,'good')])} · 2</small></button>
+      <button class="easy" data-r="easy">Leicht<small>${dayLabel(INTERVALS[nextBox(s,'easy')])} · 3</small></button>
+    </div></div>`;
+  const say1=()=>sayNow(speakable(c.it));
+  if($('#sPlay')) $('#sPlay').onclick=say1;
+  if($('#sPlay2')) $('#sPlay2').onclick=say1;
+  $('#sAbort').onclick=()=>{sess=null;stopSpeech();};
+  $('#sReveal').onclick=revealCard;
+  $$('#sRate button').forEach(b=>b.onclick=()=>rateCard(b.dataset.r));
+  if(dir==='it-de') say1();
+  window.scrollTo(0,0);
+}
+function revealCard(){
+  if(!sess||sess.revealed||!$('#sAns')) return;
+  sess.revealed=true;
+  $('#sAns').style.display='block'; $('#sReveal').style.display='none'; $('#sRate').style.display='grid';
+  if(sess.dir==='de-it') sayNow(speakable(sess.queue[0].it));
+}
+function rateCard(r){
+  if(!sess||!sess.revealed) return;
+  const t=today(), c=sess.queue.shift();
+  if(state.srsDay.day!==t) state.srsDay={day:t,newDone:0};
+  let s=state.srs[c.id];
+  if(!s){s={box:0,due:t,reps:0,lapses:0};state.srsDay.newDone++;}
+  const nb=nextBox(s,r);
+  if(r==='again'){s.lapses++;sess.again++;sess.queue.splice(Math.min(3,sess.queue.length),0,c);}
+  else sess.done++;
+  s.box=nb; s.due=t+INTERVALS[nb]; s.reps++;
+  state.srs[c.id]=s; save(); updateBadge(); renderCard();
+}
+document.addEventListener('keydown',e=>{
+  if(!sess||location.hash!=='#/review') return;
+  if(['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)) return;
+  if(!sess.revealed&&(e.key===' '||e.key==='Enter')){e.preventDefault();revealCard();}
+  else if(sess.revealed&&e.key==='1') rateCard('again');
+  else if(sess.revealed&&e.key==='2') rateCard('good');
+  else if(sess.revealed&&e.key==='3') rateCard('easy');
+});
+
 /* ---------------- Router ---------------- */
 function route(){
   stopSpeech();
   const m=location.hash.match(/^#\/lesson\/(\d+)/);
-  if(m) renderLesson(parseInt(m[1],10)); else renderOverview();
+  if(m) renderLesson(parseInt(m[1],10));
+  else if(location.hash==='#/review') renderReview();
+  else renderOverview();
+  updateBadge();
 }
 window.addEventListener('hashchange',route);
 route();
