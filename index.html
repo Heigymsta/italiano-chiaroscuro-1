@@ -109,6 +109,13 @@ table.gt{border-collapse:collapse;width:100%;margin:10px 0;background:#fff}
 .pron .w{font-weight:700;font-family:Georgia,serif;font-size:1.1rem}
 .pron .r{display:block;font-size:.88rem;color:var(--ink2)}
 
+/* Raster (Zahlen, Alphabet) */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:10px}
+.grid button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.grid button:hover{border-color:var(--gold);background:#fff6e0}
+.grid .big{font-family:Georgia,serif;font-size:1.5rem;font-weight:700;color:var(--wine)}
+.grid .sm{font-size:.85rem;color:var(--ink2)}
+
 /* Übungen */
 .ex{border-top:1px dashed var(--line);padding-top:6px;margin-top:18px}
 .ex:first-of-type{border-top:0;margin-top:6px}
@@ -151,6 +158,7 @@ footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 16px 40
     <a class="brand" href="#/" data-nav>Italiano con <b>ChiaroScuro</b></a>
     <a class="nav" href="#/" data-nav>Kursplan</a>
     <a class="nav" href="#/lesson/1" data-nav>Lektion 1</a>
+    <a class="nav" href="#/lesson/2" data-nav>Lektion 2</a>
     <div class="ctl">
       <select id="voiceSel" title="Stimme" aria-label="Stimme"></select>
       <button id="slowBtn" title="Langsamer sprechen" aria-pressed="false">🐢 Langsam</button>
@@ -325,6 +333,150 @@ LESSONS[1]={
  ]
 };
 
+LESSONS[2]={
+ title:"Che numero è?",
+ subtitle:"Zahlen, Alphabet, Alter",
+ goals:[
+  "Die Zahlen von 0 bis 20 hören und sagen",
+  "Namen buchstabieren (das italienische Alphabet)",
+  "Alter und Telefonnummer nennen: Ho venti anni. / Il numero è …",
+  "Das zweite wichtige Verb kennen: avere (haben)"
+ ],
+ dialog:{
+  title:"Szene: Alla questura",
+  setting:"Roma, in der Questura (Polizeipräsidium). Angelo nimmt Cosmos Daten auf. Klicke auf eine Zeile, um sie zu hören.",
+  lines:[
+   {who:"Angelo", it:"Allora, Cosmo. Il cognome, per favore.", de:"Also, Cosmo. Den Nachnamen, bitte."},
+   {who:"Cosmo",  it:"Speranza. Esse, pi, e, erre, a, enne, zeta, a.", de:"Speranza. (S, P, E, R, A, N, Z, A)"},
+   {who:"Angelo", it:"Quanti anni hai?", de:"Wie alt bist du?"},
+   {who:"Cosmo",  it:"Ho venti anni.", de:"Ich bin 20 Jahre alt. (wörtlich: Ich habe 20 Jahre.)"},
+   {who:"Angelo", it:"Non è vero!", de:"Das stimmt nicht!"},
+   {who:"Cosmo",  it:"Va bene, va bene. Ho molti anni!", de:"Na gut, na gut. Ich habe viele Jahre!"},
+   {who:"Angelo", it:"Il numero di telefono, per favore.", de:"Die Telefonnummer, bitte."},
+   {who:"Cosmo",  it:"Zero, sei, uno, quattro, nove, tre, due, otto.", de:"0 6 1 4 9 3 2 8"},
+   {who:"Angelo", it:"Perfetto. Grazie, Cosmo.", de:"Perfekt. Danke, Cosmo."},
+   {who:"Cosmo",  it:"Prego! Hai un caffè, Angelo?", de:"Gern geschehen! Hast du einen Kaffee, Angelo?"}
+  ]
+ },
+ vocab:[
+  ["il nome","der Vorname"],["il cognome","der Nachname"],["l'età","das Alter"],
+  ["l'anno / gli anni","das Jahr / die Jahre"],["Quanti anni hai?","Wie alt bist du?"],["Ho … anni.","Ich bin … Jahre alt."],
+  ["il telefono","das Telefon"],["il numero di telefono","die Telefonnummer"],["il numero","die Zahl / Nummer"],
+  ["la lettera","der Buchstabe"],["Come si scrive?","Wie schreibt man das?"],["la scheda","die Karteikarte / das Formular"],
+  ["la domanda","die Frage"],["il caso","der Fall"],["il caffè","der Kaffee"],
+  ["Questa è …","Das ist … (weiblich)"],["per favore","bitte"],["grazie","danke"],
+  ["prego","gern geschehen / bitte sehr"],["perfetto","perfekt"],["va bene","in Ordnung"],
+  ["Non è vero!","Das stimmt nicht!"],["molti / molte","viele"],["allora","also"]
+ ],
+ grids:[
+  {id:"zahlen", title:"Zahlen von 0 bis 20", intro:"Klicke auf eine Zahl, um sie zu hören.",
+   cells:[["0","zero"],["1","uno"],["2","due"],["3","tre"],["4","quattro"],["5","cinque"],["6","sei"],["7","sette"],["8","otto"],["9","nove"],["10","dieci"],
+          ["11","undici"],["12","dodici"],["13","tredici"],["14","quattordici"],["15","quindici"],["16","sedici"],["17","diciassette"],["18","diciotto"],["19","diciannove"],["20","venti"]]},
+  {id:"alphabet", title:"Das italienische Alphabet", intro:"Nur 21 Buchstaben! J, K, W, X, Y gibt es nur in Fremdwörtern. Der Buchstabenname steht unter dem Buchstaben.",
+   cells:[["A","a"],["B","bi"],["C","ci"],["D","di"],["E","e"],["F","effe"],["G","gi"],["H","acca"],["I","i"],["L","elle"],["M","emme"],
+          ["N","enne"],["O","o"],["P","pi"],["Q","cu"],["R","erre"],["S","esse"],["T","ti"],["U","u"],["V","vu"],["Z","zeta"]]}
+ ],
+ grammar:{
+  title:"Grammatik: avere (haben)",
+  head:["Person","avere","Beispiel"],
+  rows:[
+   ["io","ho","Ho venti anni."],
+   ["tu","hai","Hai un telefono?"],
+   ["lui / lei","ha","Cosmo ha una domanda."],
+   ["noi","abbiamo","Abbiamo un caso."],
+   ["voi","avete","Avete un caffè?"],
+   ["loro","hanno","Angelo e Cosmo hanno una squadra."]
+  ],
+  tips:[
+   "<b>Alter mit avere:</b> Im Italienischen „hat“ man Jahre: <i>Ho venti anni.</i> (nicht <i>sono venti anni</i>). Frage: <i>Quanti anni hai?</i>",
+   "<b>Das h ist stumm:</b> <i>ho, hai, ha, hanno</i> sprichst du „o, ai, a, anno“. Darum klingen <i>hanno</i> (sie haben) und <i>anno</i> (Jahr) gleich.",
+   "<b>Verneinung:</b> wieder <i>non</i> vor dem Verb: <i>Non ho un telefono.</i> – <i>Cosmo non ha venti anni.</i>",
+   "<b>Telefonnummern</b> sagt man Ziffer für Ziffer: <i>zero, sei, uno, quattro …</i> (06 ist die Vorwahl von Rom).",
+   "<b>Merke:</b> <i>un anno</i> (ein Jahr), aber <i>due anni</i> (zwei Jahre). Mehr zur Mehrzahl in Lektion 3."
+  ]
+ },
+ text:{
+  title:"Lesetext: La scheda di Cosmo",
+  sentences:[
+   {it:"Questa è la scheda di Cosmo.", de:"Das ist Cosmos Karteikarte."},
+   {it:"Il nome è Cosmo e il cognome è Speranza.", de:"Der Vorname ist Cosmo und der Nachname ist Speranza."},
+   {it:"Cosmo non ha venti anni: ha molti anni!", de:"Cosmo ist nicht 20 Jahre alt: Er hat viele Jahre!"},
+   {it:"Ha un numero di telefono: zero, sei, uno, quattro, nove, tre, due, otto.", de:"Er hat eine Telefonnummer: 0 6 1 4 9 3 2 8."},
+   {it:"Angelo ha molte domande.", de:"Angelo hat viele Fragen."},
+   {it:"Angelo e Cosmo hanno un caso.", de:"Angelo und Cosmo haben einen Fall."},
+   {it:"Ma hanno anche una bella squadra!", de:"Aber sie haben auch ein tolles Team!"}
+  ]
+ },
+ pron:[
+  ["Che numero è?","che klingt wie ke: „ke numero è“ (ch/che = k)"],
+  ["ho, hai, ha","h ist immer stumm: „o, ai, a“"],
+  ["dodici","c vor i klingt wie tsch: „dodítschi“"],
+  ["cinque","ci = tschi, que = kwe: „tschinkwe“"],
+  ["quattro","qu = kw, und tt wird länger gesprochen: „kwattro“"],
+  ["otto, sette","Doppelte Konsonanten hört man als kurze Pause: ot-to, set-te"],
+  ["tre, erre","Das r wird mit der Zungenspitze gerollt"]
+ ],
+ exercises:[
+  {id:"zahlenhoeren", type:"choice", title:"Übung 1 · Zahlen hören", intro:"Drücke auf ▶ und wähle die Zahl, die du gehört hast.",
+   items:[
+    {q:"Welche Zahl hörst du?", audio:"sette", options:["7","6","8"], answer:"7", why:"sette = 7"},
+    {q:"Welche Zahl hörst du?", audio:"quindici", options:["5","15","14"], answer:"15", why:"quindici = 15"},
+    {q:"Welche Zahl hörst du?", audio:"dodici", options:["10","11","12"], answer:"12", why:"dodici = 12"},
+    {q:"Welche Zahl hörst du?", audio:"diciotto", options:["17","18","19"], answer:"18", why:"diciotto = 18"},
+    {q:"Welche Zahl hörst du?", audio:"tre", options:["3","13","6"], answer:"3", why:"tre = 3, tredici = 13"}
+   ]},
+  {id:"zahlenschreiben", type:"choice", title:"Übung 2 · Zahlen benennen", intro:"Wie heißt die Zahl auf Italienisch? Bei richtiger Antwort wird sie vorgelesen.",
+   items:[
+    {q:"Wie heißt „9“ auf Italienisch?", options:["nove","otto","dieci"], answer:"nove", say:"nove", why:"9 = nove"},
+    {q:"Wie heißt „11“ auf Italienisch?", options:["undici","dodici","dieci"], answer:"undici", say:"undici", why:"11 = undici"},
+    {q:"Wie heißt „14“ auf Italienisch?", options:["quattro","quattordici","quindici"], answer:"quattordici", say:"quattordici", why:"14 = quattordici"},
+    {q:"Wie heißt „16“ auf Italienisch?", options:["sedici","sei","sette"], answer:"sedici", say:"sedici", why:"16 = sedici"},
+    {q:"Wie heißt „20“ auf Italienisch?", options:["due","diciannove","venti"], answer:"venti", say:"venti", why:"20 = venti"}
+   ]},
+  {id:"avere", type:"choice", title:"Übung 3 · avere: Lücken füllen", intro:"Wähle die richtige Form. Achtung: Beim Alter braucht das Italienische avere.",
+   items:[
+    {q:"Io ___ venti anni.", options:["sono","ho","ha"], answer:"ho", why:"Alter mit avere: ho … anni"},
+    {q:"Tu ___ un telefono?", options:["hai","ha","hanno"], answer:"hai", why:"tu → hai"},
+    {q:"Cosmo ___ una domanda.", options:["ho","hai","ha"], answer:"ha", why:"lui/lei → ha"},
+    {q:"Noi ___ un caso.", options:["abbiamo","avete","hanno"], answer:"abbiamo", why:"noi → abbiamo"},
+    {q:"Voi ___ un caffè?", options:["abbiamo","avete","hanno"], answer:"avete", why:"voi → avete"},
+    {q:"Angelo e Cosmo ___ una squadra.", options:["ha","avete","hanno"], answer:"hanno", why:"loro → hanno"},
+    {q:"Quanti anni ___ Angelo? (er)", options:["è","ha","hai"], answer:"ha", why:"Quanti anni ha Angelo?"},
+    {q:"Cosmo ___ ha venti anni.", options:["non","no","né"], answer:"non", why:"non vor dem Verb: Cosmo non ha venti anni."}
+   ]},
+  {id:"ordnen", type:"order", title:"Übung 4 · Sätze bauen", intro:"Tippe die Wörter in der richtigen Reihenfolge an.",
+   items:[
+    {de:"Ich bin 20 Jahre alt.", words:["Ho","venti","anni."], answer:"Ho venti anni."},
+    {de:"Wie alt bist du?", words:["Quanti","anni","hai?"], answer:"Quanti anni hai?"},
+    {de:"Der Nachname ist Speranza.", words:["Il","cognome","è","Speranza."], answer:"Il cognome è Speranza."},
+    {de:"Ich habe kein Telefon.", words:["Non","ho","un","telefono."], answer:"Non ho un telefono."},
+    {de:"Angelo und Cosmo haben einen Fall.", words:["Angelo","e","Cosmo","hanno","un","caso."], answer:"Angelo e Cosmo hanno un caso."}
+   ]},
+  {id:"vf", type:"choice", fixed:true, title:"Übung 5 · Richtig oder falsch?", intro:"Lies den Text „La scheda di Cosmo“ und höre den Satz an. Stimmt er?",
+   items:[
+    {q:"Il cognome di Cosmo è Speranza.", audio:"Il cognome di Cosmo è Speranza.", options:["Richtig","Falsch"], answer:"Richtig", why:"Il cognome è Speranza."},
+    {q:"Il nome di Cosmo è Angelo.", audio:"Il nome di Cosmo è Angelo.", options:["Richtig","Falsch"], answer:"Falsch", why:"Il nome è Cosmo. Angelo ist der Inspektor."},
+    {q:"Cosmo non ha venti anni.", audio:"Cosmo non ha venti anni.", options:["Richtig","Falsch"], answer:"Richtig", why:"Cosmo ha molti anni!"},
+    {q:"Cosmo ha un numero di telefono.", audio:"Cosmo ha un numero di telefono.", options:["Richtig","Falsch"], answer:"Richtig", why:"Zero, sei, uno, quattro …"},
+    {q:"Angelo e Cosmo hanno un caso.", audio:"Angelo e Cosmo hanno un caso.", options:["Richtig","Falsch"], answer:"Richtig", why:"Genau so steht es im Text."}
+   ]},
+  {id:"buchstabieren", type:"choice", title:"Übung 6 · Buchstabieren und Telefonnummern", intro:"Du hörst Buchstabennamen bzw. Ziffern. Welches Wort oder welche Nummer ist gemeint?",
+   items:[
+    {q:"Welches Wort wird buchstabiert?", audio:"ti, i, bi, e, erre, i", options:["Tiberi","Tiberio","Tibori"], answer:"Tiberi", why:"T-I-B-E-R-I"},
+    {q:"Welches Wort wird buchstabiert?", audio:"ci, o, esse, emme, o", options:["Cosma","Cosmo","Cosimo"], answer:"Cosmo", why:"C-O-S-M-O. In der Serie schreibt man Cosmo mit o."},
+    {q:"Welches Wort wird buchstabiert?", audio:"erre, o, emme, a", options:["Rosa","Rima","Roma"], answer:"Roma", why:"R-O-M-A"},
+    {q:"Welche Nummer hörst du?", audio:"zero, sei, uno, quattro, nove", options:["0 6 1 9 4","0 6 1 4 9","6 0 1 4 9"], answer:"0 6 1 4 9", why:"zero, sei, uno, quattro, nove"},
+    {q:"Welche Nummer hörst du?", audio:"tre, due, otto, cinque, sette", options:["3 2 8 5 7","3 2 8 7 5","2 3 8 5 7"], answer:"3 2 8 5 7", why:"tre, due, otto, cinque, sette"}
+   ]}
+ ],
+ can:[
+  "Ich kann von 0 bis 20 zählen.",
+  "Ich kann meinen Namen auf Italienisch buchstabieren.",
+  "Ich kann sagen, wie alt ich bin, und nach dem Alter fragen.",
+  "Ich kann avere in allen Personen sagen."
+ ]
+};
+
 /* ---------------- Hilfsfunktionen ---------------- */
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -469,7 +621,7 @@ function renderOverview(){
     </section>
     <section>
       <h2 style="margin-top:24px">Kursplan</h2>
-      <p class="muted">Zehn Lektionen, jede mit Szene, Wortschatz, einer Grammatikstruktur und Übungen. Lektion 1 ist fertig, die weiteren folgen.</p>
+      <p class="muted">Zehn Lektionen, jede mit Szene, Wortschatz, einer Grammatikstruktur und Übungen. Die fertigen Lektionen sind verlinkt, die weiteren folgen.</p>
       <div class="plan">${cards}</div>
     </section>
   </div>`;
@@ -491,6 +643,10 @@ function dialogHtml(d){
 function vocabHtml(v){
   return `<section class="card" id="wortschatz"><h2>Wortschatz</h2><p class="muted">Klicke auf ein Wort, um es zu hören.</p>
   <div class="vocab">${v.map(([it,de])=>`<button class="v" ${sayAttr(it.replace(/ …/,''))}><span class="w">${esc(it)}</span><span class="tr">${esc(de)}</span></button>`).join('')}</div></section>`;
+}
+function gridsHtml(gs){
+  return (gs||[]).map(g=>`<section class="card" id="${esc(g.id)}"><h2>${esc(g.title)}</h2><p class="muted">${esc(g.intro||'')}</p>
+  <div class="grid">${g.cells.map(([big,sm])=>`<button ${sayAttr(sm)}><span class="big">${esc(big)}</span><span class="sm">${esc(sm)}</span></button>`).join('')}</div></section>`).join('');
 }
 function grammarHtml(g){
   return `<section class="card" id="grammatik"><h2>${esc(g.title)}</h2>
@@ -526,7 +682,8 @@ function choiceItem(it,ex,onDone){
         done=true; b.classList.add('ok');
         $$('.opt',opts).forEach(x=>x.disabled=true);
         fb.className='fb ok'; fb.textContent='✓ '+(it.why||'Richtig!');
-        if(slot){slot.textContent=o; sayNow(it.q.replace('___',o));}
+        if(slot){slot.textContent=o; sayNow(it.q.replace('___',o).replace(/\s*\(.*?\)\s*$/,''));}
+        else if(it.say){sayNow(it.say);}
         onDone(tries===1);
       }else{
         b.classList.add('bad'); b.disabled=true;
@@ -623,10 +780,11 @@ function renderLesson(n){
       <div class="serif">${esc(L.subtitle)}</div>
       <ul class="goals">${L.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
       <div class="muted" style="margin-top:8px" id="prog"></div>
-      <nav class="subnav"><a href="#szene" data-anchor>Szene</a><a href="#wortschatz" data-anchor>Wortschatz</a><a href="#grammatik" data-anchor>Grammatik</a><a href="#text" data-anchor>Lesetext</a><a href="#aussprache" data-anchor>Aussprache</a><a href="#uebungen" data-anchor>Übungen</a></nav>
+      <nav class="subnav">${[['szene','Szene'],['wortschatz','Wortschatz'],...(L.grids||[]).map(g=>[g.id,g.title.split(' ')[0]==='Zahlen'?'Zahlen':g.title.replace(/^Das italienische /,'')]),['grammatik','Grammatik'],['text','Lesetext'],['aussprache','Aussprache'],['uebungen','Übungen']].map(([id,l])=>`<a href="#${id}" data-anchor>${esc(l)}</a>`).join('')}</nav>
     </section>
     ${dialogHtml(L.dialog)}
     ${vocabHtml(L.vocab)}
+    ${gridsHtml(L.grids)}
     ${grammarHtml(L.grammar)}
     ${textHtml(L.text)}
     ${pronHtml(L.pron)}
