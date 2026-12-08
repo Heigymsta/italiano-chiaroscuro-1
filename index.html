@@ -78,6 +78,8 @@ button{font:inherit;cursor:pointer}
 .av{flex:0 0 38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-family:Georgia,serif}
 .line.angelo .av{background:#2b3f55}
 .line.cosmo .av{background:var(--gold);color:#1d1814}
+.line.mamma .av{background:var(--wine)}
+.line.barista .av{background:#4a6a4f}
 .bub{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px}
 .line:hover .bub{border-color:var(--gold)}
 .line.speaking .bub,.sent.speaking{background:#fff1cf;outline:2px solid var(--wine)}
@@ -210,8 +212,6 @@ footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 16px 40
   <div class="wrap">
     <a class="brand" href="#/" data-nav><img class="logo" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJJdGFsaWFubyBjb24gQ2hpYXJvU2N1cm8iPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEwMCIvPjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0ibCI+PHBvbHlnb24gcG9pbnRzPSIwLDAgMzAwLDAgMjEyLDUxMiAwLDUxMiIvPjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iZCI+PHBvbHlnb24gcG9pbnRzPSIzMDAsMCA1MTIsMCA1MTIsNTEyIDIxMiw1MTIiLz48L2NsaXBQYXRoPgo8L2RlZnM+CjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjZWZlM2NiIi8+CjxnIGNsaXAtcGF0aD0idXJsKCNsKSI+PHJlY3QgZmlsbD0iIzFkMTgxNCIgeD0iODAiIHk9IjE5NiIgd2lkdGg9IjM1MiIgaGVpZ2h0PSIyNDgiLz48cmVjdCBmaWxsPSIjMWQxODE0IiB4PSI2OCIgeT0iMTc4IiB3aWR0aD0iMzc2IiBoZWlnaHQ9IjIyIi8+PHJlY3QgZmlsbD0iIzFkMTgxNCIgeD0iNTYiIHk9IjQ0MCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNiIvPjxwYXRoIGZpbGw9IiNlZmUzY2IiIGQ9Ik0xOTYgNDQwVjM1MC4wYTYwLjAgNjAuMCAwIDAgMSAxMjAgMFY0NDB6Ii8+PHBhdGggZmlsbD0iI2VmZTNjYiIgZD0iTTEwNCA0NDBWMzQzLjBhMTMuMCAxMy4wIDAgMCAxIDI2IDBWNDQweiIvPjxyZWN0IGZpbGw9IiNlZmUzY2IiIHg9IjEwNCIgeT0iMjMyIiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiLz48cGF0aCBmaWxsPSIjZWZlM2NiIiBkPSJNMTQ2IDQ0MFYzNDMuMGExMy4wIDEzLjAgMCAwIDEgMjYgMFY0NDB6Ii8+PHJlY3QgZmlsbD0iI2VmZTNjYiIgeD0iMTQ2IiB5PSIyMzIiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIvPjxwYXRoIGZpbGw9IiNlZmUzY2IiIGQ9Ik0zNDIgNDQwVjM0My4wYTEzLjAgMTMuMCAwIDAgMSAyNiAwVjQ0MHoiLz48cmVjdCBmaWxsPSIjZWZlM2NiIiB4PSIzNDIiIHk9IjIzMiIgd2lkdGg9IjI2IiBoZWlnaHQ9IjMwIi8+PHBhdGggZmlsbD0iI2VmZTNjYiIgZD0iTTM4NCA0NDBWMzQzLjBhMTMuMCAxMy4wIDAgMCAxIDI2IDBWNDQweiIvPjxyZWN0IGZpbGw9IiNlZmUzY2IiIHg9IjM4NCIgeT0iMjMyIiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiLz48cGF0aCBmaWxsPSIjZWZlM2NiIiBkPSJNMjMyIDI2NlYyNTAuMGEyNC4wIDI0LjAgMCAwIDEgNDggMFYyNjZ6Ii8+PC9nPgo8cG9seWdvbiBwb2ludHM9IjMwMCwwIDUxMiwwIDUxMiw1MTIgMjEyLDUxMiIgZmlsbD0iIzE3MTMwZiIvPgo8ZyBjbGlwLXBhdGg9InVybCgjZCkiPjxyZWN0IGZpbGw9IiNlZmUzY2IiIHg9IjgwIiB5PSIxOTYiIHdpZHRoPSIzNTIiIGhlaWdodD0iMjQ4Ii8+PHJlY3QgZmlsbD0iI2VmZTNjYiIgeD0iNjgiIHk9IjE3OCIgd2lkdGg9IjM3NiIgaGVpZ2h0PSIyMiIvPjxyZWN0IGZpbGw9IiNlZmUzY2IiIHg9IjU2IiB5PSI0NDAiIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYiLz48cGF0aCBmaWxsPSIjMTcxMzBmIiBkPSJNMTk2IDQ0MFYzNTAuMGE2MC4wIDYwLjAgMCAwIDEgMTIwIDBWNDQweiIvPjxwYXRoIGZpbGw9IiMxNzEzMGYiIGQ9Ik0xMDQgNDQwVjM0My4wYTEzLjAgMTMuMCAwIDAgMSAyNiAwVjQ0MHoiLz48cmVjdCBmaWxsPSIjMTcxMzBmIiB4PSIxMDQiIHk9IjIzMiIgd2lkdGg9IjI2IiBoZWlnaHQ9IjMwIi8+PHBhdGggZmlsbD0iIzE3MTMwZiIgZD0iTTE0NiA0NDBWMzQzLjBhMTMuMCAxMy4wIDAgMCAxIDI2IDBWNDQweiIvPjxyZWN0IGZpbGw9IiMxNzEzMGYiIHg9IjE0NiIgeT0iMjMyIiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiLz48cGF0aCBmaWxsPSIjMTcxMzBmIiBkPSJNMzQyIDQ0MFYzNDMuMGExMy4wIDEzLjAgMCAwIDEgMjYgMFY0NDB6Ii8+PHJlY3QgZmlsbD0iIzE3MTMwZiIgeD0iMzQyIiB5PSIyMzIiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzMCIvPjxwYXRoIGZpbGw9IiMxNzEzMGYiIGQ9Ik0zODQgNDQwVjM0My4wYTEzLjAgMTMuMCAwIDAgMSAyNiAwVjQ0MHoiLz48cmVjdCBmaWxsPSIjMTcxMzBmIiB4PSIzODQiIHk9IjIzMiIgd2lkdGg9IjI2IiBoZWlnaHQ9IjMwIi8+PHBhdGggZmlsbD0iIzE3MTMwZiIgZD0iTTIzMiAyNjZWMjUwLjBhMjQuMCAyNC4wIDAgMCAxIDQ4IDBWMjY2eiIvPjwvZz4KPGNpcmNsZSBjeD0iMjcwIiBjeT0iMTA0IiByPSI2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjU4NTJiIiBzdHJva2Utd2lkdGg9IjQiIG9wYWNpdHk9Ii43NSIvPgo8Y2lyY2xlIGN4PSIyNzAiIGN5PSIxMDQiIHI9IjUyIiBmaWxsPSIjYjU4NTJiIi8+CjxnIGZpbGw9IiNlZmUzY2IiPjxjaXJjbGUgY3g9IjQwMCIgY3k9IjYwIiByPSI0Ii8+PGNpcmNsZSBjeD0iNDUyIiBjeT0iMTE2IiByPSIzIi8+PGNpcmNsZSBjeD0iMzY2IiBjeT0iMTM2IiByPSIzIi8+PGNpcmNsZSBjeD0iNDcwIiBjeT0iNTAiIHI9IjIuNSIvPjwvZz4KPC9nPjwvc3ZnPg==">Italiano con <b>ChiaroScuro</b></a>
     <a class="nav" href="#/" data-nav>Kursplan</a>
-    <a class="nav" href="#/lesson/1" data-nav>Lektion 1</a>
-    <a class="nav" href="#/lesson/2" data-nav>Lektion 2</a>
     <a class="nav" href="#/review" data-nav>Vokabeln<span class="badge" id="dueBadge"></span></a>
     <div class="ctl">
       <select id="voiceSel" title="Stimme" aria-label="Stimme"></select>
@@ -535,6 +535,554 @@ LESSONS[2]={
  ]
 };
 
+LESSONS[3]={
+ title:"Una scena del crimine",
+ subtitle:"Dinge und Orte benennen: Artikel, Plural, c'è / ci sono",
+ goals:[
+  "Dinge benennen: il ponte, la chiave, lo specchio, l'orologio",
+  "Den bestimmten Artikel richtig wählen (il, lo, l', la, i, gli, le)",
+  "Die Mehrzahl bilden (quadro → quadri, porta → porte)",
+  "Sagen, was es gibt: C'è … / Ci sono … / Che cosa c'è?"
+ ],
+ dialog:{
+  title:"Szene: Sul ponte e al museo",
+  setting:"Roma, am Ufer des Tiber. Angelo sucht Hinweise, Cosmo sieht vor allem Details. Danach geht es ins Museum. Klicke auf eine Zeile, um sie zu hören.",
+  lines:[
+   {who:"Angelo", it:"Allora, Cosmo. Che cosa c'è qui?", de:"Also, Cosmo. Was gibt es hier?"},
+   {who:"Cosmo",  it:"C'è un ponte, c'è un fiume e c'è un dettaglio strano!", de:"Es gibt eine Brücke, einen Fluss und ein seltsames Detail!"},
+   {who:"Angelo", it:"Un dettaglio? Dov'è?", de:"Ein Detail? Wo ist es?"},
+   {who:"Cosmo",  it:"Là! Ci sono due borse e una chiave.", de:"Dort! Da sind zwei Taschen und ein Schlüssel."},
+   {who:"Angelo", it:"La chiave! Ecco la prova!", de:"Der Schlüssel! Da ist der Beweis!"},
+   {who:"Cosmo",  it:"Ecco anche il museo!", de:"Und da ist auch das Museum!"},
+   {who:"Angelo", it:"Quanti quadri ci sono?", de:"Wie viele Bilder gibt es?"},
+   {who:"Cosmo",  it:"Ci sono dieci quadri, uno specchio e un orologio.", de:"Es gibt zehn Bilder, einen Spiegel und eine Uhr."},
+   {who:"Angelo", it:"L'orologio è molto strano.", de:"Die Uhr ist sehr seltsam."},
+   {who:"Cosmo",  it:"Come me!", de:"Wie ich!"}
+  ]
+ },
+ vocab:[
+  ["il ponte","die Brücke"],["il fiume","der Fluss"],["la strada","die Straße"],
+  ["il museo","das Museum"],["il quadro","das Bild, das Gemälde"],["la porta","die Tür"],
+  ["la finestra","das Fenster"],["la chiesa","die Kirche"],["la borsa","die Tasche"],
+  ["la chiave","der Schlüssel"],["la prova","der Beweis"],["il dettaglio","das Detail"],
+  ["lo specchio","der Spiegel"],["l'orologio","die Uhr"],["Che cosa c'è?","Was gibt es? / Was ist da?"],
+  ["C'è …","Es gibt … / Da ist … (Einzahl)"],["Ci sono …","Es gibt … / Da sind … (Mehrzahl)"],["Dov'è …?","Wo ist …?"],
+  ["Quanti …?","Wie viele …?"],["qui","hier"],["là","dort"],
+  ["ecco","da ist / hier ist"],["come","wie"],["un / uno / una","ein / eine"],
+  ["il / lo / la / l'","der / die / das (Einzahl)"],["i / gli / le","die (Mehrzahl)"]
+ ],
+ grammar:{
+  title:"Grammatik: Artikel und Plural",
+  head:["Artikel","wann?","Beispiel"],
+  rows:[
+   ["il","männlich, vor Konsonant","il quadro, il ponte"],
+   ["lo","männlich, vor s + Konsonant oder z","lo specchio"],
+   ["l'","vor Vokal (männlich und weiblich)","l'orologio, l'età"],
+   ["la","weiblich, vor Konsonant","la porta, la chiave"],
+   ["i","Mehrzahl von il","i quadri, i ponti"],
+   ["gli","Mehrzahl von lo und l' (männlich)","gli specchi, gli orologi"],
+   ["le","Mehrzahl von la","le porte, le chiavi"]
+  ],
+  tips:[
+   "<b>Unbestimmter Artikel (ein/eine):</b> <i>un</i> (männlich) · <i>uno</i> (männlich vor s + Konsonant oder z) · <i>una</i> (weiblich) · <i>un'</i> (weiblich vor Vokal). Beispiele: <i>un quadro, uno specchio, una chiave, un'età</i>.",
+   "<b>Plural der Nomen:</b> <i>-o → -i</i> (quadro → quadri), <i>-a → -e</i> (porta → porte), <i>-e → -i</i> (ponte → ponti, chiave → chiavi). Auch der Artikel wird zur Mehrzahl: <i>il quadro → i quadri</i>.",
+   "<b>C'è oder ci sono?</b> Eine Sache: <i>C'è un ponte.</i> Mehrere: <i>Ci sono due borse.</i> Fragen: <i>Che cosa c'è?</i> · <i>Quanti quadri ci sono?</i> · <i>Dov'è la chiave?</i>",
+   "<b>Merke:</b> Das Geschlecht lernst du am besten mit dem Wort: <i>il ponte, la porta</i>. Endung <i>-o</i> ist meist männlich, <i>-a</i> meist weiblich, bei <i>-e</i> kann beides vorkommen (<i>il ponte, la chiave</i>)."
+  ]
+ },
+ text:{
+  title:"Lesetext: Una scena del crimine",
+  sentences:[
+   {it:"Ecco la scena: c'è un ponte e c'è un fiume.", de:"Hier ist der Schauplatz: Es gibt eine Brücke und einen Fluss."},
+   {it:"Ci sono due borse e una chiave.", de:"Da sind zwei Taschen und ein Schlüssel."},
+   {it:"La chiave è la prova!", de:"Der Schlüssel ist der Beweis!"},
+   {it:"Ecco anche il museo.", de:"Da ist auch das Museum."},
+   {it:"Ci sono dieci quadri, uno specchio e un orologio.", de:"Es gibt zehn Bilder, einen Spiegel und eine Uhr."},
+   {it:"L'orologio è molto strano.", de:"Die Uhr ist sehr seltsam."},
+   {it:"Angelo ha molte domande e Cosmo ha un dettaglio.", de:"Angelo hat viele Fragen und Cosmo hat ein Detail."}
+  ]
+ },
+ pron:[
+  ["c'è, ci sono","ci vor e/i klingt wie tsch: „tschè“, „tschi sono“"],
+  ["gli orologi","gli klingt wie „lj“: „ljorolodschi“"],
+  ["chiave, specchio","ch = k: „kjave“, „spekkjo“ (cch = langes k)"],
+  ["ecco","doppeltes c = langes k: „ekko“"],
+  ["quadro","qu = kw: „kwadro“"],
+  ["là, è, c'è","Ein Akzent zeigt die Betonung am Wortende: là, è"]
+ ],
+ exercises:[
+  {id:"hoeren", type:"choice", title:"Übung 1 · Was hörst du?", intro:"Drücke auf ▶ und wähle, was du gehört hast.",
+   items:[
+    {q:"Was hörst du?", audio:"il ponte", options:["il ponte","i ponti","la porta"], answer:"il ponte", why:"il ponte = die Brücke"},
+    {q:"Was hörst du?", audio:"gli orologi", options:["l'orologio","gli orologi","lo specchio"], answer:"gli orologi", why:"gli orologi = die Uhren (Mehrzahl)"},
+    {q:"Was hörst du?", audio:"le chiavi", options:["la chiave","le chiavi","i quadri"], answer:"le chiavi", why:"le chiavi = die Schlüssel"},
+    {q:"Was hörst du?", audio:"Ci sono due borse.", options:["C'è una borsa.","Ci sono due borse.","Ci sono due porte."], answer:"Ci sono due borse.", why:"Ci sono + Mehrzahl"},
+    {q:"Was hörst du?", audio:"Dov'è la chiave?", options:["Dov'è la porta?","Dov'è il ponte?","Dov'è la chiave?"], answer:"Dov'è la chiave?", why:"Dov'è = Wo ist"}
+   ]},
+  {id:"artikel", type:"choice", title:"Übung 2 · Der richtige Artikel", intro:"Wähle den bestimmten Artikel. Achte auf den Anfang des Wortes.",
+   items:[
+    {q:"___ quadro", options:["il","lo","la"], answer:"il", why:"männlich, vor Konsonant: il"},
+    {q:"___ specchio", options:["il","lo","l'"], answer:"lo", why:"vor s + Konsonant: lo"},
+    {q:"___orologio", options:["il","lo","l'"], answer:"l'", why:"vor Vokal: l'"},
+    {q:"___ porta", options:["la","il","l'"], answer:"la", why:"weiblich: la"},
+    {q:"___ chiave", options:["la","le","il"], answer:"la", why:"weiblich, Einzahl: la"},
+    {q:"___ ponti", options:["i","gli","le"], answer:"i", why:"Plural von il ponte: i ponti"},
+    {q:"___ orologi", options:["i","gli","le"], answer:"gli", why:"Plural von l'orologio: gli orologi"},
+    {q:"___ porte", options:["i","gli","le"], answer:"le", why:"Plural von la porta: le porte"}
+   ]},
+  {id:"plural", type:"choice", title:"Übung 3 · Die Mehrzahl", intro:"Wie heißt die Mehrzahl? Bei richtiger Antwort wird sie vorgelesen.",
+   items:[
+    {q:"Mehrzahl von „il quadro“?", options:["i quadri","le quadre","gli quadri"], answer:"i quadri", say:"i quadri", why:"-o → -i"},
+    {q:"Mehrzahl von „la porta“?", options:["le porte","le porti","i porte"], answer:"le porte", say:"le porte", why:"-a → -e"},
+    {q:"Mehrzahl von „il ponte“?", options:["i ponti","i ponte","le ponti"], answer:"i ponti", say:"i ponti", why:"-e → -i"},
+    {q:"Mehrzahl von „la chiave“?", options:["le chiavi","le chiave","i chiavi"], answer:"le chiavi", say:"le chiavi", why:"-e → -i, Artikel le"},
+    {q:"Mehrzahl von „l'orologio“?", options:["gli orologi","i orologi","le orologie"], answer:"gli orologi", say:"gli orologi", why:"gli vor Vokal"},
+    {q:"Mehrzahl von „lo specchio“?", options:["gli specchi","i specchi","le specchie"], answer:"gli specchi", say:"gli specchi", why:"lo → gli"}
+   ]},
+  {id:"ce", type:"choice", title:"Übung 4 · C'è oder ci sono?", intro:"Eine Sache: c'è. Mehrere Dinge: ci sono.",
+   items:[
+    {q:"___ un ponte.", options:["C'è","Ci sono"], answer:"C'è", why:"Einzahl: c'è"},
+    {q:"___ due borse.", options:["C'è","Ci sono"], answer:"Ci sono", why:"Mehrzahl: ci sono"},
+    {q:"___ una chiave.", options:["C'è","Ci sono"], answer:"C'è", why:"Einzahl: c'è"},
+    {q:"___ dieci quadri.", options:["C'è","Ci sono"], answer:"Ci sono", why:"Mehrzahl: ci sono"},
+    {q:"Quanti quadri ___?", options:["c'è","ci sono"], answer:"ci sono", why:"Quanti quadri → Mehrzahl"},
+    {q:"___ uno specchio.", options:["C'è","Ci sono"], answer:"C'è", why:"Einzahl: c'è"}
+   ]},
+  {id:"ordnen", type:"order", title:"Übung 5 · Sätze bauen", intro:"Tippe die Wörter in der richtigen Reihenfolge an.",
+   items:[
+    {de:"Hier ist der Beweis!", words:["Ecco","la","prova!"], answer:"Ecco la prova!"},
+    {de:"Da ist eine Brücke.", words:["C'è","un","ponte."], answer:"C'è un ponte."},
+    {de:"Da sind zwei Taschen.", words:["Ci","sono","due","borse."], answer:"Ci sono due borse."},
+    {de:"Wie viele Bilder gibt es?", words:["Quanti","quadri","ci","sono?"], answer:"Quanti quadri ci sono?"},
+    {de:"Wo ist der Schlüssel?", words:["Dov'è","la","chiave?"], answer:"Dov'è la chiave?"}
+   ]},
+  {id:"vf", type:"choice", fixed:true, title:"Übung 6 · Richtig oder falsch?", intro:"Lies den Text „Una scena del crimine“ und höre den Satz an. Stimmt er?",
+   items:[
+    {q:"C'è un ponte e c'è un fiume.", audio:"C'è un ponte e c'è un fiume.", options:["Richtig","Falsch"], answer:"Richtig", why:"So beginnt der Text."},
+    {q:"Ci sono tre borse.", audio:"Ci sono tre borse.", options:["Richtig","Falsch"], answer:"Falsch", why:"Ci sono due borse."},
+    {q:"La chiave è la prova.", audio:"La chiave è la prova.", options:["Richtig","Falsch"], answer:"Richtig", why:"La chiave è la prova!"},
+    {q:"Ci sono due chiavi.", audio:"Ci sono due chiavi.", options:["Richtig","Falsch"], answer:"Falsch", why:"Es gibt una chiave."},
+    {q:"Nel museo ci sono dieci quadri.", audio:"Nel museo ci sono dieci quadri.", options:["Richtig","Falsch"], answer:"Richtig", why:"Ci sono dieci quadri, uno specchio e un orologio."}
+   ]}
+ ],
+ can:[
+  "Ich kann Dinge mit dem richtigen Artikel benennen.",
+  "Ich kann die Mehrzahl von Nomen auf -o, -a und -e bilden.",
+  "Ich kann sagen, was es gibt: C'è … / Ci sono …",
+  "Ich kann nach Dingen und Orten fragen: Che cosa c'è? Dov'è …?"
+ ]
+};
+
+LESSONS[4]={
+ title:"La famiglia Tiberi",
+ subtitle:"Familie und Besitz: mio, tuo, suo, Adjektive",
+ goals:[
+  "Familienmitglieder benennen (madre, padre, fratello, sorella, nonno, nonna)",
+  "Besitz ausdrücken: mio, tuo, suo (mit und ohne Artikel)",
+  "Adjektive an das Geschlecht anpassen (piccolo, piccola, forte)",
+  "Über die Familie sprechen: Ho due fratelli. Mia madre si chiama …"
+ ],
+ dialog:{
+  title:"Szene: A pranzo da Angelo",
+  setting:"Sonntag, Mittagessen bei Angelos Familie. Cosmo ist neugierig. (Die Familienmitglieder sind für den Kurs erfunden.) Klicke auf eine Zeile, um sie zu hören.",
+  lines:[
+   {who:"Cosmo",  it:"Angelo, hai una famiglia grande?", de:"Angelo, hast du eine große Familie?"},
+   {who:"Angelo", it:"Sì! Ho due fratelli e una sorella.", de:"Ja! Ich habe zwei Brüder und eine Schwester."},
+   {who:"Cosmo",  it:"Come si chiama tua madre?", de:"Wie heißt deine Mutter?"},
+   {who:"Angelo", it:"Mia madre si chiama Rosa. È piccola, ma molto forte!", de:"Meine Mutter heißt Rosa. Sie ist klein, aber sehr stark!"},
+   {who:"Mamma",  it:"Angelo, chi è lui?", de:"Angelo, wer ist er?"},
+   {who:"Angelo", it:"Mamma, lui è Cosmo. È il mio collega.", de:"Mama, das ist Cosmo. Er ist mein Kollege."},
+   {who:"Mamma",  it:"Piacere, Cosmo! Hai fame?", de:"Freut mich, Cosmo! Hast du Hunger?"},
+   {who:"Cosmo",  it:"Piacere, signora! Sì, ho fame!", de:"Freut mich, Signora! Ja, ich habe Hunger!"},
+   {who:"Mamma",  it:"Bene! La nonna ha una torta.", de:"Gut! Die Oma hat einen Kuchen."},
+   {who:"Cosmo",  it:"La tua famiglia è simpatica!", de:"Deine Familie ist sympathisch!"}
+  ]
+ },
+ vocab:[
+  ["la famiglia","die Familie"],["la madre / la mamma","die Mutter / die Mama"],["il padre / il papà","der Vater / der Papa"],
+  ["il fratello","der Bruder"],["la sorella","die Schwester"],["il nonno","der Opa"],
+  ["la nonna","die Oma"],["i genitori","die Eltern"],["il figlio / la figlia","der Sohn / die Tochter"],
+  ["il collega","der Kollege"],["la signora","die Frau (höflich)"],["mio / mia","mein / meine"],
+  ["tuo / tua","dein / deine"],["suo / sua","sein / seine, ihr / ihre"],["grande","groß"],
+  ["piccolo","klein"],["forte","stark"],["giovane","jung"],
+  ["Come si chiama?","Wie heißt er / sie?"],["si chiama","er / sie heißt"],["Quanti fratelli hai?","Wie viele Geschwister (Brüder) hast du?"],
+  ["avere fame","Hunger haben"],["Ho fame.","Ich habe Hunger."],["la torta","der Kuchen"],["bene","gut"],["Mamma!","Mama!"]
+ ],
+ grammar:{
+  title:"Grammatik: mio, tuo, suo",
+  head:["Deutsch","Italienisch (m / w)","Beispiel"],
+  rows:[
+   ["mein / meine","mio / mia","Mio padre e mia madre."],
+   ["dein / deine","tuo / tua","Tuo fratello e tua sorella."],
+   ["sein / seine, ihr / ihre","suo / sua","Suo nonno e sua nonna."]
+  ],
+  tips:[
+   "<b>Familie ohne Artikel:</b> Bei Verwandten in der Einzahl steht kein Artikel: <i>mia madre, tuo padre, suo fratello</i>. Bei allen anderen Wörtern kommt der Artikel dazu: <i>il mio collega, la mia famiglia, la tua torta</i>.",
+   "<b>Wer besitzt, ist egal:</b> Das Possessiv richtet sich nach dem Ding, das man besitzt: <i>mia sorella</i> (sorella ist weiblich), egal ob ein Mann oder eine Frau spricht. <i>Sua madre</i> kann „seine“ oder „ihre“ Mutter heißen.",
+   "<b>Adjektive:</b> Endung <i>-o</i> männlich, <i>-a</i> weiblich, <i>-e</i> bleibt gleich: <i>mio fratello è piccolo · mia sorella è piccola · mia nonna è forte · mio nonno è forte</i>. Adjektive stehen meist hinter dem Nomen: <i>una famiglia grande</i>.",
+   "<b>avere in festen Wendungen:</b> <i>Ho fame.</i> (Ich habe Hunger.) Und Fragen mit avere: <i>Quanti fratelli hai? – Ho due fratelli. – Non ho sorelle.</i>",
+   "<b>Namen:</b> <i>mi chiamo</i> (ich heiße) · <i>ti chiami</i> (du heißt) · <i>si chiama</i> (er/sie heißt): <i>Come si chiama tua madre?</i>"
+  ]
+ },
+ text:{
+  title:"Lesetext: La famiglia di Angelo",
+  sentences:[
+   {it:"Angelo ha una famiglia grande.", de:"Angelo hat eine große Familie."},
+   {it:"Ha due fratelli e una sorella.", de:"Er hat zwei Brüder und eine Schwester."},
+   {it:"Sua madre si chiama Rosa.", de:"Seine Mutter heißt Rosa."},
+   {it:"È piccola, ma molto forte.", de:"Sie ist klein, aber sehr stark."},
+   {it:"Suo padre è calmo e simpatico.", de:"Sein Vater ist ruhig und sympathisch."},
+   {it:"Cosmo è il collega di Angelo.", de:"Cosmo ist Angelos Kollege."},
+   {it:"Cosmo ha fame e la nonna ha una torta!", de:"Cosmo hat Hunger und die Oma hat einen Kuchen!"}
+  ]
+ },
+ pron:[
+  ["famiglia, figlio","gli klingt wie „lj“: „famílja“, „filjo“"],
+  ["signora","gn klingt wie „nj“ (wie in Cognac): „sinjora“"],
+  ["mamma, papà","Doppelte Konsonanten werden länger gesprochen: mam-ma. Bei papà liegt die Betonung hinten."],
+  ["chiama","ch = k: „kjama“"],
+  ["fratello, sorella","ll wird länger gesprochen: sorel-la"],
+  ["piccolo","cc vor o = langes k: „pikkolo“"]
+ ],
+ exercises:[
+  {id:"hoeren", type:"choice", title:"Übung 1 · Was hörst du?", intro:"Drücke auf ▶ und wähle, was du gehört hast.",
+   items:[
+    {q:"Was hörst du?", audio:"mia madre", options:["mia madre","mio padre","tua madre"], answer:"mia madre", why:"mia madre = meine Mutter"},
+    {q:"Was hörst du?", audio:"Ho due fratelli.", options:["Ho due sorelle.","Hai due fratelli.","Ho due fratelli."], answer:"Ho due fratelli.", why:"Ho = ich habe"},
+    {q:"Was hörst du?", audio:"suo nonno", options:["tuo nonno","suo nonno","sua nonna"], answer:"suo nonno", why:"suo nonno = sein Opa / ihr Opa"},
+    {q:"Was hörst du?", audio:"Ho fame!", options:["Hai fame?","Ha fame.","Ho fame!"], answer:"Ho fame!", why:"Ho fame = Ich habe Hunger"},
+    {q:"Was hörst du?", audio:"Come si chiama tua madre?", options:["Come ti chiami?","Come si chiama tua madre?","Come si chiama tuo padre?"], answer:"Come si chiama tua madre?", why:"madre = Mutter"}
+   ]},
+  {id:"possessiv", type:"choice", title:"Übung 2 · mio, tuo, suo", intro:"Wähle die richtige Form. Denke an die Regel: Verwandte in der Einzahl ohne Artikel.",
+   items:[
+    {q:"___ madre è piccola. (meine)", options:["mio","mia","la mia"], answer:"mia", why:"madre ist weiblich, Verwandte ohne Artikel: mia madre"},
+    {q:"___ padre è calmo. (dein)", options:["tuo","tua","il tuo"], answer:"tuo", why:"padre ist männlich: tuo padre"},
+    {q:"___ sorella è simpatica. (seine)", options:["suo","sua","la sua"], answer:"sua", why:"sorella ist weiblich: sua sorella"},
+    {q:"___ collega è Cosmo. (mein)", options:["il mio","mio","mia"], answer:"il mio", why:"collega ist kein Verwandter, also mit Artikel: il mio collega"},
+    {q:"___ famiglia è grande. (meine)", options:["la mia","mia","il mio"], answer:"la mia", why:"famiglia braucht den Artikel: la mia famiglia"},
+    {q:"___ nonno ha una torta. (sein)", options:["suo","sua","il suo"], answer:"suo", why:"nonno ist männlich, Verwandter: suo nonno"},
+    {q:"Come si chiama ___ sorella? (deine)", options:["tua","tuo","la tua"], answer:"tua", why:"sorella ist weiblich, ohne Artikel: tua sorella"}
+   ]},
+  {id:"adjektive", type:"choice", title:"Übung 3 · Adjektive anpassen", intro:"Welche Endung passt: -o, -a oder -e?",
+   items:[
+    {q:"Mio fratello è piccol___.", options:["o","a","e"], answer:"o", why:"männlich: piccolo"},
+    {q:"Mia sorella è piccol___.", options:["o","a","e"], answer:"a", why:"weiblich: piccola"},
+    {q:"Mia nonna è fort___.", options:["o","a","e"], answer:"e", why:"forte endet auf -e und bleibt gleich"},
+    {q:"Suo padre è simpatic___.", options:["o","a","e"], answer:"o", why:"männlich: simpatico"},
+    {q:"Sua madre è simpatic___.", options:["o","a","e"], answer:"a", why:"weiblich: simpatica"},
+    {q:"Cosmo è elegant___.", options:["o","a","e"], answer:"e", why:"elegante bleibt gleich"}
+   ]},
+  {id:"ordnen", type:"order", title:"Übung 4 · Sätze bauen", intro:"Tippe die Wörter in der richtigen Reihenfolge an.",
+   items:[
+    {de:"Meine Mutter heißt Rosa.", words:["Mia","madre","si","chiama","Rosa."], answer:"Mia madre si chiama Rosa."},
+    {de:"Ich habe zwei Brüder und eine Schwester.", words:["Ho","due","fratelli","e","una","sorella."], answer:"Ho due fratelli e una sorella."},
+    {de:"Mein Kollege ist Cosmo.", words:["Il","mio","collega","è","Cosmo."], answer:"Il mio collega è Cosmo."},
+    {de:"Wie heißt deine Mutter?", words:["Come","si","chiama","tua","madre?"], answer:"Come si chiama tua madre?"},
+    {de:"Deine Familie ist sympathisch!", words:["La","tua","famiglia","è","simpatica!"], answer:"La tua famiglia è simpatica!"}
+   ]},
+  {id:"vf", type:"choice", fixed:true, title:"Übung 5 · Richtig oder falsch?", intro:"Lies den Text „La famiglia di Angelo“ und höre den Satz an. Stimmt er?",
+   items:[
+    {q:"Angelo ha una famiglia grande.", audio:"Angelo ha una famiglia grande.", options:["Richtig","Falsch"], answer:"Richtig", why:"So beginnt der Text."},
+    {q:"Angelo ha tre fratelli.", audio:"Angelo ha tre fratelli.", options:["Richtig","Falsch"], answer:"Falsch", why:"Ha due fratelli e una sorella."},
+    {q:"Sua madre si chiama Rosa.", audio:"Sua madre si chiama Rosa.", options:["Richtig","Falsch"], answer:"Richtig", why:"Sua madre si chiama Rosa."},
+    {q:"Cosmo è il collega di Angelo.", audio:"Cosmo è il collega di Angelo.", options:["Richtig","Falsch"], answer:"Richtig", why:"Cosmo è il collega di Angelo."},
+    {q:"Cosmo non ha fame.", audio:"Cosmo non ha fame.", options:["Richtig","Falsch"], answer:"Falsch", why:"Cosmo ha fame!"}
+   ]},
+  {id:"qa", type:"choice", title:"Übung 6 · Frage und Antwort", intro:"Welche Antwort passt?",
+   items:[
+    {q:"Hai una famiglia grande?", audio:"Hai una famiglia grande?", options:["Sì, ho una famiglia grande.","Sì, sei una famiglia grande.","Sì, ha una famiglia grande."], answer:"Sì, ho una famiglia grande.", why:"Auf „hai?“ antwortest du mit „ho“."},
+    {q:"Quanti fratelli hai?", audio:"Quanti fratelli hai?", options:["Sono due fratelli.","Ho due fratelli.","Ha due fratelli."], answer:"Ho due fratelli.", why:"Quanti … hai? – Ho …"},
+    {q:"Come si chiama tua madre?", audio:"Come si chiama tua madre?", options:["Mi chiamo Rosa.","Mia madre si chiama Rosa.","Tua madre si chiama Rosa."], answer:"Mia madre si chiama Rosa.", why:"si chiama = sie heißt"},
+    {q:"Hai fame?", audio:"Hai fame?", options:["Sì, ho fame!","Sì, sono fame.","Sì, hai fame."], answer:"Sì, ho fame!", why:"Hunger hat man: ho fame"},
+    {q:"Chi è lui?", audio:"Chi è lui?", options:["Ho il mio collega.","Sono il mio collega.","È il mio collega."], answer:"È il mio collega.", why:"Chi è lui? – È …"}
+   ]}
+ ],
+ can:[
+  "Ich kann meine Familie vorstellen: Ho … fratelli. Mia madre si chiama …",
+  "Ich kann mio, tuo und suo richtig verwenden (mit und ohne Artikel).",
+  "Ich kann Adjektive an männlich und weiblich anpassen.",
+  "Ich kann sagen, dass ich Hunger habe: Ho fame."
+ ]
+};
+
+LESSONS[5]={
+ title:"Il loft di Cosmo",
+ subtitle:"Wohnen und Orte: Verben auf -are, Präpositionen",
+ goals:[
+  "Wohnung und Zimmer benennen (la cucina, il salotto, il bagno)",
+  "Sagen, wo etwas ist: a destra, a sinistra, vicino a, davanti a, dietro",
+  "Die Verben auf -are konjugieren (abitare, lavorare, parlare, mangiare)",
+  "Die Präpositionen a und in richtig verwenden"
+ ],
+ dialog:{
+  title:"Szene: Nel loft",
+  setting:"Roma. Angelo besucht Cosmo in seinem Loft in der Nähe des Circo Massimo. Klicke auf eine Zeile, um sie zu hören.",
+  lines:[
+   {who:"Angelo", it:"Allora, Cosmo. Abiti qui?", de:"Also, Cosmo. Wohnst du hier?"},
+   {who:"Cosmo",  it:"Sì, abito qui. Il loft è vicino al Circo Massimo.", de:"Ja, ich wohne hier. Das Loft ist nah am Circo Massimo."},
+   {who:"Angelo", it:"È molto grande! Dov'è la cucina?", de:"Es ist sehr groß! Wo ist die Küche?"},
+   {who:"Cosmo",  it:"La cucina è a sinistra. Il bagno è dietro la cucina.", de:"Die Küche ist links. Das Bad ist hinter der Küche."},
+   {who:"Angelo", it:"E il salotto?", de:"Und das Wohnzimmer?"},
+   {who:"Cosmo",  it:"Il salotto è a destra. Il divano è davanti alla finestra.", de:"Das Wohnzimmer ist rechts. Das Sofa steht vor dem Fenster."},
+   {who:"Angelo", it:"Dove mangi?", de:"Wo isst du?"},
+   {who:"Cosmo",  it:"Mangio in cucina, ma lavoro in salotto.", de:"Ich esse in der Küche, aber ich arbeite im Wohnzimmer."},
+   {who:"Angelo", it:"Io lavoro in questura, non a casa!", de:"Ich arbeite in der Questura, nicht zu Hause!"},
+   {who:"Cosmo",  it:"Tu parli sempre di lavoro, Angelo!", de:"Du sprichst immer über die Arbeit, Angelo!"}
+  ]
+ },
+ vocab:[
+  ["la casa","das Haus, die Wohnung"],["il loft","das Loft"],["la stanza","das Zimmer"],
+  ["la cucina","die Küche"],["il bagno","das Bad"],["il salotto","das Wohnzimmer"],
+  ["la camera","das Schlafzimmer"],["il divano","das Sofa"],["il tavolo","der Tisch"],
+  ["la sedia","der Stuhl"],["il letto","das Bett"],["il balcone","der Balkon"],
+  ["a destra","rechts"],["a sinistra","links"],["vicino a","nah bei, neben"],
+  ["lontano da","weit weg von"],["davanti a","vor"],["dietro","hinter"],
+  ["a casa","zu Hause"],["in cucina","in der Küche"],["Dove abiti?","Wo wohnst du?"],
+  ["abitare","wohnen"],["lavorare","arbeiten"],["parlare","sprechen"],
+  ["mangiare","essen"],["sempre","immer"]
+ ],
+ grammar:{
+  title:"Grammatik: Verben auf -are",
+  head:["Person","abitare (wohnen)","Beispiel"],
+  rows:[
+   ["io","abito","Abito a Roma."],
+   ["tu","abiti","Dove abiti?"],
+   ["lui / lei","abita","Cosmo abita qui."],
+   ["noi","abitiamo","Abitiamo a Roma."],
+   ["voi","abitate","Abitate qui?"],
+   ["loro","abitano","Angelo e Cosmo abitano a Roma."]
+  ],
+  tips:[
+   "<b>Regel:</b> Vom Infinitiv fällt <i>-are</i> weg, dann kommen die Endungen <i>-o, -i, -a, -iamo, -ate, -ano</i>. Genauso: <i>lavorare</i> (lavoro, lavori, lavora …) und <i>parlare</i> (parlo, parli, parla …).",
+   "<b>Sonderfall -iare:</b> Bei <i>mangiare</i> fällt das i vor einer Endung mit i weg: <i>mangio, mangi, mangia, mangiamo, mangiate, mangiano</i>.",
+   "<b>a oder in?</b> <i>a</i> bei Städten und „zu Hause“: <i>a Roma, a casa</i>. <i>in</i> bei Ländern und Räumen: <i>in Italia, in cucina, in salotto, in questura</i>.",
+   "<b>Wo ist es?</b> <i>a destra</i> (rechts), <i>a sinistra</i> (links), <i>vicino a</i> (nah bei), <i>lontano da</i> (weit weg von), <i>davanti a</i> (vor). <i>dietro</i> (hinter) steht ohne a: <i>dietro la cucina</i>.",
+   "<b>a + Artikel:</b> <i>a</i> verschmilzt mit dem Artikel: <i>a + il = al</i> (vicino al Circo Massimo), <i>a + la = alla</i> (davanti alla finestra), <i>a + l' = all'</i> (vicino all'orologio). Die übrigen Formen lernst du in Lektion 8."
+  ]
+ },
+ text:{
+  title:"Lesetext: Il loft di Cosmo",
+  sentences:[
+   {it:"Cosmo abita in un loft.", de:"Cosmo wohnt in einem Loft."},
+   {it:"Il loft è grande e vicino al Circo Massimo.", de:"Das Loft ist groß und nah am Circo Massimo."},
+   {it:"La cucina è a sinistra e il salotto è a destra.", de:"Die Küche ist links und das Wohnzimmer ist rechts."},
+   {it:"Il bagno è dietro la cucina.", de:"Das Bad ist hinter der Küche."},
+   {it:"Il divano è davanti alla finestra.", de:"Das Sofa steht vor dem Fenster."},
+   {it:"Cosmo mangia in cucina e lavora in salotto.", de:"Cosmo isst in der Küche und arbeitet im Wohnzimmer."},
+   {it:"Angelo lavora in questura.", de:"Angelo arbeitet in der Questura."},
+   {it:"Angelo e Cosmo abitano a Roma.", de:"Angelo und Cosmo wohnen in Rom."}
+  ]
+ },
+ pron:[
+  ["Circo","c vor i klingt wie tsch, c vor o wie k: „tschirko“"],
+  ["cucina","cu = ku, ci = tschi: „kutschina“"],
+  ["mangio, mangi","gi = dsch: „mandscho“, „mandschi“"],
+  ["abito, abiti","Betonung auf der ersten Silbe: ÁBito (aber abitáre)"],
+  ["salotto, divano","Doppeltes t wird länger gesprochen: salot-to"],
+  ["destra, sinistra","s vor t klingt scharf, nicht wie „sch“"]
+ ],
+ exercises:[
+  {id:"hoeren", type:"choice", title:"Übung 1 · Was hörst du?", intro:"Drücke auf ▶ und wähle, was du gehört hast.",
+   items:[
+    {q:"Was hörst du?", audio:"Abito a Roma.", options:["Abito a Roma.","Abiti a Roma.","Abita a Roma."], answer:"Abito a Roma.", why:"abito = ich wohne"},
+    {q:"Was hörst du?", audio:"a destra", options:["a destra","a sinistra","dietro"], answer:"a destra", why:"a destra = rechts"},
+    {q:"Was hörst du?", audio:"Dove mangi?", options:["Dove abiti?","Dove mangi?","Dove lavori?"], answer:"Dove mangi?", why:"mangi = du isst"},
+    {q:"Was hörst du?", audio:"Il divano è davanti alla finestra.", options:["Il divano è dietro la finestra.","Il divano è vicino alla finestra.","Il divano è davanti alla finestra."], answer:"Il divano è davanti alla finestra.", why:"davanti a = vor"},
+    {q:"Was hörst du?", audio:"Lavoro in salotto.", options:["Lavoro in cucina.","Lavori in salotto.","Lavoro in salotto."], answer:"Lavoro in salotto.", why:"lavoro = ich arbeite"}
+   ]},
+  {id:"verben", type:"choice", title:"Übung 2 · Verben auf -are", intro:"Wähle die richtige Form. Bei richtiger Antwort wird der Satz vorgelesen.",
+   items:[
+    {q:"Io ___ a Roma. (abitare)", options:["abito","abiti","abita"], answer:"abito", why:"io → -o"},
+    {q:"Tu ___ in cucina? (mangiare)", options:["mangio","mangi","mangia"], answer:"mangi", why:"tu → mangi (nur ein i)"},
+    {q:"Cosmo ___ in salotto. (lavorare)", options:["lavoro","lavora","lavorano"], answer:"lavora", why:"lui/lei → -a"},
+    {q:"Noi ___ in questura. (lavorare)", options:["lavorate","lavoriamo","lavorano"], answer:"lavoriamo", why:"noi → -iamo"},
+    {q:"Voi ___ a Roma? (abitare)", options:["abitate","abitano","abitiamo"], answer:"abitate", why:"voi → -ate"},
+    {q:"Angelo e Cosmo ___ a Roma. (abitare)", options:["abita","abitate","abitano"], answer:"abitano", why:"loro → -ano"},
+    {q:"Tu ___ sempre di lavoro. (parlare)", options:["parlo","parli","parla"], answer:"parli", why:"tu → -i"}
+   ]},
+  {id:"orte", type:"choice", title:"Übung 3 · Wo ist es?", intro:"Was bedeutet der Ausdruck? Bei richtiger Antwort wird er vorgelesen.",
+   items:[
+    {q:"Was bedeutet „davanti a“?", options:["vor","hinter","links"], answer:"vor", say:"davanti a", why:"davanti a = vor"},
+    {q:"Was bedeutet „dietro“?", options:["vor","hinter","rechts"], answer:"hinter", say:"dietro", why:"dietro = hinter"},
+    {q:"Was bedeutet „vicino a“?", options:["nah bei","weit weg von","links"], answer:"nah bei", say:"vicino a", why:"vicino a = nah bei"},
+    {q:"Was bedeutet „lontano da“?", options:["nah bei","weit weg von","vor"], answer:"weit weg von", say:"lontano da", why:"lontano da = weit weg von"},
+    {q:"Was bedeutet „a sinistra“?", options:["rechts","links","hinter"], answer:"links", say:"a sinistra", why:"a sinistra = links, a destra = rechts"}
+   ]},
+  {id:"prep", type:"choice", title:"Übung 4 · Präpositionen", intro:"a, in oder die verschmolzene Form? Wähle die richtige.",
+   items:[
+    {q:"Abito ___ Roma.", options:["a","in","dietro"], answer:"a", why:"Stadt: a Roma"},
+    {q:"Mangio ___ cucina.", options:["in","a","da"], answer:"in", why:"Zimmer: in cucina"},
+    {q:"Il divano è vicino ___ finestra.", options:["a","alla","al"], answer:"alla", why:"a + la = alla"},
+    {q:"Il loft è vicino ___ Circo Massimo.", options:["a","al","alla"], answer:"al", why:"a + il = al"},
+    {q:"Lavoro ___ casa.", options:["a","in","su"], answer:"a", why:"zu Hause: a casa"},
+    {q:"Il bagno è ___ la cucina.", options:["dietro","in","a"], answer:"dietro", why:"dietro = hinter, ohne a"},
+    {q:"Abitiamo ___ Italia.", options:["in","a","al"], answer:"in", why:"Land: in Italia"}
+   ]},
+  {id:"ordnen", type:"order", title:"Übung 5 · Sätze bauen", intro:"Tippe die Wörter in der richtigen Reihenfolge an.",
+   items:[
+    {de:"Ich wohne in Rom.", words:["Abito","a","Roma."], answer:"Abito a Roma."},
+    {de:"Das Bad ist hinter der Küche.", words:["Il","bagno","è","dietro","la","cucina."], answer:"Il bagno è dietro la cucina."},
+    {de:"Wo ist die Küche?", words:["Dov'è","la","cucina?"], answer:"Dov'è la cucina?"},
+    {de:"Ich esse in der Küche.", words:["Mangio","in","cucina."], answer:"Mangio in cucina."},
+    {de:"Das Sofa steht vor dem Fenster.", words:["Il","divano","è","davanti","alla","finestra."], answer:"Il divano è davanti alla finestra."}
+   ]},
+  {id:"vf", type:"choice", fixed:true, title:"Übung 6 · Richtig oder falsch?", intro:"Lies den Text „Il loft di Cosmo“ und höre den Satz an. Stimmt er?",
+   items:[
+    {q:"Cosmo abita vicino al Circo Massimo.", audio:"Cosmo abita vicino al Circo Massimo.", options:["Richtig","Falsch"], answer:"Richtig", why:"Il loft è vicino al Circo Massimo."},
+    {q:"La cucina è a destra.", audio:"La cucina è a destra.", options:["Richtig","Falsch"], answer:"Falsch", why:"La cucina è a sinistra."},
+    {q:"Il bagno è dietro la cucina.", audio:"Il bagno è dietro la cucina.", options:["Richtig","Falsch"], answer:"Richtig", why:"Genau so steht es im Text."},
+    {q:"Cosmo lavora in questura.", audio:"Cosmo lavora in questura.", options:["Richtig","Falsch"], answer:"Falsch", why:"Cosmo lavora in salotto. Angelo lavora in questura."},
+    {q:"Il divano è davanti alla finestra.", audio:"Il divano è davanti alla finestra.", options:["Richtig","Falsch"], answer:"Richtig", why:"Genau so steht es im Text."}
+   ]}
+ ],
+ can:[
+  "Ich kann sagen, wo ich wohne und arbeite: Abito a … Lavoro in …",
+  "Ich kann Zimmer und Möbel benennen.",
+  "Ich kann sagen, wo etwas ist: a destra, vicino a, davanti a, dietro.",
+  "Ich kann Verben auf -are in allen Personen konjugieren."
+ ]
+};
+
+LESSONS[6]={
+ title:"Un caffè, per favore",
+ subtitle:"Bestellen und höflich sein: Verben auf -ere/-ire, vorrei, Zahlen bis 100",
+ goals:[
+  "Im Café höflich bestellen: Vorrei un caffè, per favore.",
+  "Die Verben auf -ere (prendere, vedere) und einige auf -ire konjugieren",
+  "Zwischen du (tu) und Sie (Lei) unterscheiden",
+  "Zahlen bis 100 und Preise: Quanto costa? Sono quattro euro."
+ ],
+ dialog:{
+  title:"Szene: Al bar",
+  setting:"Roma, im Café neben der Questura. Der Barista spricht Cosmo höflich mit Lei an, Angelo und Cosmo duzen sich. Klicke auf eine Zeile, um sie zu hören.",
+  lines:[
+   {who:"Barista", it:"Buongiorno! Che cosa prende?", de:"Guten Tag! Was nehmen Sie?"},
+   {who:"Cosmo",   it:"Buongiorno! Vorrei un caffè e un cornetto, per favore.", de:"Guten Tag! Ich hätte gern einen Kaffee und ein Hörnchen, bitte."},
+   {who:"Barista", it:"E il signore?", de:"Und der Herr?"},
+   {who:"Angelo",  it:"Per me un cappuccino.", de:"Für mich einen Cappuccino."},
+   {who:"Barista", it:"Volete anche l'acqua?", de:"Möchten Sie beide auch Wasser?"},
+   {who:"Angelo",  it:"No, grazie. Quanto costa?", de:"Nein, danke. Wie viel kostet das?"},
+   {who:"Barista", it:"Un caffè, un cappuccino e un cornetto: sono quattro euro.", de:"Ein Kaffee, ein Cappuccino und ein Hörnchen: Das macht vier Euro."},
+   {who:"Cosmo",   it:"Angelo, hai quattro euro?", de:"Angelo, hast du vier Euro?"},
+   {who:"Angelo",  it:"Sì, ecco quattro euro.", de:"Ja, hier sind vier Euro."},
+   {who:"Cosmo",   it:"Grazie, sei un amico!", de:"Danke, du bist ein Freund!"}
+  ]
+ },
+ vocab:[
+  ["il cappuccino","der Cappuccino"],["il cornetto","das Hörnchen (Croissant)"],["l'acqua","das Wasser"],
+  ["il barista","der Barista, der Kellner"],["il conto","die Rechnung"],["l'euro","der Euro"],
+  ["il signore","der Herr"],["l'amico / l'amica","der Freund / die Freundin"],["Lei","Sie (höflich)"],
+  ["Che cosa prende?","Was nehmen Sie?"],["Che cosa prendi?","Was nimmst du?"],["Vorrei …","Ich hätte gern … / Ich möchte …"],
+  ["Per me …","Für mich …"],["Volete …?","Möchtet ihr …? / Möchten Sie beide …?"],["Quanto costa?","Wie viel kostet das?"],
+  ["Sono quattro euro.","Das macht vier Euro."],["prendere","nehmen"],["vedere","sehen"],
+  ["volere","wollen"],["capire","verstehen"],["pagare","bezahlen"],["costare","kosten"],
+  ["Capisco.","Ich verstehe."],["Non capisco.","Ich verstehe nicht."]
+ ],
+ grids:[
+  {id:"decine", srs:true, title:"Zahlen von 20 bis 100", intro:"Klicke auf eine Zahl. Dazwischen setzt man Zehner und Einer zusammen: 21 = ventuno, 22 = ventidue, 37 = trentasette. Vor uno und otto fällt der letzte Buchstabe des Zehners weg: ventuno, ventotto.",
+   cells:[["20","venti"],["30","trenta"],["40","quaranta"],["50","cinquanta"],["60","sessanta"],["70","settanta"],["80","ottanta"],["90","novanta"],["100","cento"]]}
+ ],
+ grammar:{
+  title:"Grammatik: Verben auf -ere (prendere)",
+  head:["Person","prendere (nehmen)","Beispiel"],
+  rows:[
+   ["io","prendo","Prendo un caffè."],
+   ["tu","prendi","Che cosa prendi?"],
+   ["lui / lei / Lei","prende","Che cosa prende, signore?"],
+   ["noi","prendiamo","Prendiamo due caffè."],
+   ["voi","prendete","Prendete l'acqua?"],
+   ["loro","prendono","Angelo e Cosmo prendono un caffè."]
+  ],
+  tips:[
+   "<b>Verben auf -ere:</b> Endungen <i>-o, -i, -e, -iamo, -ete, -ono</i>. Genauso <i>vedere</i> (vedo, vedi, vede …). Im Vergleich zu -are ändern sich die Endungen in der 3. Person Singular (-e) und bei voi (-ete).",
+   "<b>Verben auf -ire:</b> <i>dormire</i> (dormo, dormi, dorme, dormiamo, dormite, dormono). Viele schieben <i>-isc-</i> ein: <i>capire → capisco, capisci, capisce, capiamo, capite, capiscono</i>. Merke dir: Bei <i>capire</i> und <i>finire</i> heißt es <i>capisco</i> und <i>finisco</i>.",
+   "<b>Höflich bestellen:</b> <i>Vorrei un caffè, per favore.</i> klingt freundlicher als <i>Voglio un caffè.</i> (Ich will einen Kaffee.) <i>Volere</i> heißt: voglio, vuoi, vuole, vogliamo, volete, vogliono.",
+   "<b>Du oder Sie?</b> Freunde duzt man (<i>tu</i>): <i>Che cosa prendi?</i> Fremde und Kellner siezt man mit <i>Lei</i>. Das Verb steht dabei in der Form für er/sie: <i>Che cosa prende?</i> Mehrere Personen: <i>voi</i> (<i>Volete l'acqua?</i>).",
+   "<b>Preise:</b> <i>un euro, due euro, quattro euro</i> (euro bleibt gleich). <i>Quanto costa?</i> (eine Sache) · <i>Quanto costano?</i> (mehrere) · <i>Sono quattro euro.</i> (Das macht vier Euro.)"
+  ]
+ },
+ text:{
+  title:"Lesetext: Al bar",
+  sentences:[
+   {it:"Cosmo e Angelo sono al bar.", de:"Cosmo und Angelo sind in der Bar."},
+   {it:"Cosmo prende un caffè e un cornetto.", de:"Cosmo nimmt einen Kaffee und ein Hörnchen."},
+   {it:"Angelo prende un cappuccino.", de:"Angelo nimmt einen Cappuccino."},
+   {it:"Il barista ha una domanda: Volete anche l'acqua?", de:"Der Barista hat eine Frage: Möchtet ihr auch Wasser?"},
+   {it:"Angelo non vuole l'acqua.", de:"Angelo will kein Wasser."},
+   {it:"Un caffè, un cappuccino e un cornetto costano quattro euro.", de:"Ein Kaffee, ein Cappuccino und ein Hörnchen kosten vier Euro."},
+   {it:"Angelo ha quattro euro e paga il conto.", de:"Angelo hat vier Euro und bezahlt die Rechnung."},
+   {it:"Cosmo non ha quattro euro, ma ha un amico!", de:"Cosmo hat keine vier Euro, aber einen Freund!"}
+  ]
+ },
+ pron:[
+  ["cappuccino","cc vor i = langes tsch, pp lang: „kapputschino“"],
+  ["cornetto","c vor o = k, tt lang: „kornetto“"],
+  ["acqua","cqu = langes kw: „akkwa“"],
+  ["euro","Beide Vokale hörbar: „è-uro“"],
+  ["vorrei","rr wird gerollt und länger gesprochen: „vorrèi“"],
+  ["quanto, quaranta","qu = kw: „kwanto“, „kwaranta“"]
+ ],
+ exercises:[
+  {id:"hoeren", type:"choice", title:"Übung 1 · Was hörst du?", intro:"Drücke auf ▶ und wähle, was du gehört hast.",
+   items:[
+    {q:"Was hörst du?", audio:"un cappuccino", options:["un cappuccino","un caffè","un cornetto"], answer:"un cappuccino", why:"il cappuccino"},
+    {q:"Was hörst du?", audio:"Quanto costa?", options:["Quanto costano?","Che cosa prende?","Quanto costa?"], answer:"Quanto costa?", why:"Quanto costa? = Wie viel kostet das?"},
+    {q:"Was hörst du?", audio:"Vorrei un caffè, per favore.", options:["Voglio un caffè.","Vorrei un caffè, per favore.","Vorrei un cornetto, per favore."], answer:"Vorrei un caffè, per favore.", why:"Vorrei = ich hätte gern"},
+    {q:"Welche Zahl hörst du?", audio:"quaranta", options:["14","40","4"], answer:"40", why:"quaranta = 40, quattordici = 14"},
+    {q:"Welche Zahl hörst du?", audio:"settanta", options:["17","70","7"], answer:"70", why:"settanta = 70, diciassette = 17"}
+   ]},
+  {id:"verben", type:"choice", title:"Übung 2 · Verben auf -ere", intro:"Wähle die richtige Form von prendere oder vedere.",
+   items:[
+    {q:"Io ___ un caffè. (prendere)", options:["prendo","prendi","prende"], answer:"prendo", why:"io → -o"},
+    {q:"Tu ___ il cappuccino? (prendere)", options:["prendo","prendi","prende"], answer:"prendi", why:"tu → -i"},
+    {q:"Cosmo ___ un cornetto. (prendere)", options:["prendi","prende","prendono"], answer:"prende", why:"lui/lei → -e"},
+    {q:"Noi ___ due caffè. (prendere)", options:["prendiamo","prendete","prendono"], answer:"prendiamo", why:"noi → -iamo"},
+    {q:"Voi ___ l'acqua? (prendere)", options:["prendiamo","prendete","prendono"], answer:"prendete", why:"voi → -ete"},
+    {q:"Angelo e Cosmo ___ un caffè. (prendere)", options:["prende","prendete","prendono"], answer:"prendono", why:"loro → -ono"},
+    {q:"Tu ___ il bar? (vedere)", options:["vedo","vedi","vede"], answer:"vedi", why:"tu → -i"}
+   ]},
+  {id:"zahlen", type:"choice", title:"Übung 3 · Zahlen bis 100", intro:"Wie heißt die Zahl auf Italienisch? Bei richtiger Antwort wird sie vorgelesen.",
+   items:[
+    {q:"Wie heißt „30“?", options:["trenta","tredici","tre"], answer:"trenta", say:"trenta", why:"30 = trenta"},
+    {q:"Wie heißt „50“?", options:["cinquanta","cinque","quindici"], answer:"cinquanta", say:"cinquanta", why:"50 = cinquanta"},
+    {q:"Wie heißt „60“?", options:["sei","sessanta","sedici"], answer:"sessanta", say:"sessanta", why:"60 = sessanta"},
+    {q:"Wie heißt „80“?", options:["otto","diciotto","ottanta"], answer:"ottanta", say:"ottanta", why:"80 = ottanta"},
+    {q:"Wie heißt „100“?", options:["cento","dieci","venti"], answer:"cento", say:"cento", why:"100 = cento"}
+   ]},
+  {id:"hoeflich", type:"choice", title:"Übung 4 · Höflich oder freundschaftlich?", intro:"Wähle die richtige Form, je nachdem, wer spricht und mit wem.",
+   items:[
+    {q:"Che cosa ___? (Barista zu Cosmo, höflich)", options:["prende","prendi","prendo"], answer:"prende", why:"Lei → Form wie er/sie: prende"},
+    {q:"Che cosa ___? (Cosmo zu Angelo, du)", options:["prende","prendi","prendo"], answer:"prendi", why:"tu → prendi"},
+    {q:"___ anche l'acqua? (Barista zu beiden)", options:["Vuoi","Vuole","Volete"], answer:"Volete", why:"voi → volete"},
+    {q:"___ un cappuccino, per favore. (höflich bestellen)", options:["Voglio","Vorrei","Vuole"], answer:"Vorrei", why:"Vorrei klingt höflicher als voglio"},
+    {q:"Quanto ___? (ein Kaffee)", options:["costa","costano","costo"], answer:"costa", why:"Einzahl: costa"},
+    {q:"Un caffè e un cornetto ___ due euro.", options:["costa","costano","costo"], answer:"costano", why:"zwei Dinge: costano"}
+   ]},
+  {id:"ordnen", type:"order", title:"Übung 5 · Sätze bauen", intro:"Tippe die Wörter in der richtigen Reihenfolge an.",
+   items:[
+    {de:"Ich hätte gern einen Kaffee, bitte.", words:["Vorrei","un","caffè,","per","favore."], answer:"Vorrei un caffè, per favore."},
+    {de:"Wie viel kostet der Cappuccino?", words:["Quanto","costa","il","cappuccino?"], answer:"Quanto costa il cappuccino?"},
+    {de:"Das macht vier Euro.", words:["Sono","quattro","euro."], answer:"Sono quattro euro."},
+    {de:"Was nehmen Sie?", words:["Che","cosa","prende?"], answer:"Che cosa prende?"},
+    {de:"Für mich einen Cappuccino.", words:["Per","me","un","cappuccino."], answer:"Per me un cappuccino."}
+   ]},
+  {id:"vf", type:"choice", fixed:true, title:"Übung 6 · Richtig oder falsch?", intro:"Lies den Text „Al bar“ und höre den Satz an. Stimmt er?",
+   items:[
+    {q:"Cosmo prende un caffè e un cornetto.", audio:"Cosmo prende un caffè e un cornetto.", options:["Richtig","Falsch"], answer:"Richtig", why:"Genau so steht es im Text."},
+    {q:"Angelo prende un caffè.", audio:"Angelo prende un caffè.", options:["Richtig","Falsch"], answer:"Falsch", why:"Angelo prende un cappuccino."},
+    {q:"Angelo non vuole l'acqua.", audio:"Angelo non vuole l'acqua.", options:["Richtig","Falsch"], answer:"Richtig", why:"Angelo non vuole l'acqua."},
+    {q:"Costano cinque euro.", audio:"Costano cinque euro.", options:["Richtig","Falsch"], answer:"Falsch", why:"Costano quattro euro."},
+    {q:"Angelo paga il conto.", audio:"Angelo paga il conto.", options:["Richtig","Falsch"], answer:"Richtig", why:"Angelo ha quattro euro e paga il conto."}
+   ]}
+ ],
+ can:[
+  "Ich kann im Café höflich bestellen: Vorrei … per favore.",
+  "Ich kann nach dem Preis fragen und Preise verstehen.",
+  "Ich kann Verben auf -ere konjugieren.",
+  "Ich kann zwischen tu und Lei unterscheiden."
+ ]
+};
+
 /* ---------------- Hilfsfunktionen ---------------- */
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -557,7 +1105,7 @@ const save=()=>store.set(state);
 
 /* ---------------- Sprachausgabe ---------------- */
 const TTS={voice:null,voices:[]};
-const PITCH={Angelo:0.85,Cosmo:1.12};
+const PITCH={Angelo:0.85,Cosmo:1.12,Mamma:1.25,Barista:0.95};
 let playToken=0,timer=null,pendingFin=null;
 
 function initVoices(){
