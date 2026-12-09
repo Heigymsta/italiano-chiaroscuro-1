@@ -200,6 +200,7 @@ details.where[open] summary{margin-bottom:8px}
 .try .wr label{display:block;font-weight:600;margin-bottom:6px}
 .try input.wi{width:100%;font-size:1.05rem;margin:0}
 .try .mk{margin-top:6px;font-size:1.1rem;font-weight:600}
+#uebungen .readblock .card{box-shadow:none;background:var(--card);margin:14px 0 6px;border:1px solid var(--line)}
 u.err{text-decoration:underline wavy var(--bad);text-underline-offset:4px;text-decoration-thickness:2px}
 .okmk{color:var(--ok)}
 .try .why{margin:6px 0 0;padding-left:20px;color:var(--bad);font-size:.93rem}
@@ -351,13 +352,13 @@ LESSONS[1]={
   ["Cosmo, Speranza, ispettore","Betonung meist auf der vorletzten Silbe: Cós-mo, Spe-rán-za, ispet-tó-re"]
  ],
  exercises:[
-  {id:"hoeren", type:"choice", title:"Übung 1 · Was hörst du?", intro:"Drücke auf ▶ und wähle den Satz, den du gehört hast. Du kannst so oft hören, wie du willst.",
+  {id:"hoeren", type:"choice", title:"Übung 1 · Hörverstehen", intro:"Drücke auf ▶ und wähle die richtige deutsche Bedeutung. Achte auf Person, Zahl und Zeit. Nach der Antwort siehst du den italienischen Satz.",
    items:[
-    {q:"Was hörst du?", audio:"Mi chiamo Cosmo.", options:["Mi chiamo Cosmo.","Mi chiamo Angelo.","Ti chiami Cosmo."], answer:"Mi chiamo Cosmo.", why:"Mi chiamo Cosmo = Ich heiße Cosmo."},
-    {q:"Was hörst du?", audio:"Sei di Roma?", options:["Sono di Roma.","Sei di Roma?","Siamo di Roma."], answer:"Sei di Roma?", why:"sei = du bist."},
-    {q:"Was hörst du?", audio:"Angelo è un ispettore.", options:["Angelo è un ispettore.","Angelo è un esperto.","Angelo è di Roma."], answer:"Angelo è un ispettore.", why:"ispettore = Inspektor."},
-    {q:"Was hörst du?", audio:"Noi siamo romani.", options:["Io sono romano.","Noi siamo romani.","Loro sono romani."], answer:"Noi siamo romani.", why:"siamo = wir sind."},
-    {q:"Was hörst du?", audio:"Piacere mio!", options:["Buongiorno!","A presto!","Piacere mio!"], answer:"Piacere mio!", why:"Piacere mio = Freut mich auch."}
+    {q:"Was wurde gesagt?", audio:"Mi chiamo Cosmo e sono di Roma.", it:"Mi chiamo Cosmo e sono di Roma.", options:["Ich heiße Cosmo und bin aus Rom.", "Du heißt Cosmo und bist aus Rom.", "Ich heiße Angelo und bin aus Rom.", "Er heißt Cosmo und ist aus Rom."], answer:"Ich heiße Cosmo und bin aus Rom."},
+    {q:"Was wurde gesagt?", audio:"Angelo non è strano.", it:"Angelo non è strano.", options:["Angelo ist nicht seltsam.", "Angelo ist seltsam.", "Angelo ist nicht ernst.", "Angelo und Cosmo sind nicht seltsam."], answer:"Angelo ist nicht seltsam."},
+    {q:"Was wurde gesagt?", audio:"Voi siete poliziotti?", it:"Voi siete poliziotti?", options:["Seid ihr Polizisten?", "Bist du Polizist?", "Sind sie Polizisten?", "Wir sind Polizisten."], answer:"Seid ihr Polizisten?"},
+    {q:"Was wurde gesagt?", audio:"Tu sei di Roma? Io non sono di Roma.", it:"Tu sei di Roma? Io non sono di Roma.", options:["Bist du aus Rom? Ich bin nicht aus Rom.", "Bin ich aus Rom? Du bist nicht aus Rom.", "Bist du aus Rom? Ich bin aus Rom.", "Sind wir aus Rom? Ich bin nicht aus Rom."], answer:"Bist du aus Rom? Ich bin nicht aus Rom."},
+    {q:"Was wurde gesagt?", audio:"Piacere mio! Io sono serio, tu sei strano.", it:"Piacere mio! Io sono serio, tu sei strano.", options:["Freut mich auch! Ich bin ernst, du bist seltsam.", "Freut mich auch! Du bist ernst, ich bin seltsam.", "Freut mich! Ich bin ernst, du bist seltsam.", "Freut mich auch! Ich bin seltsam, du bist ernst."], answer:"Freut mich auch! Ich bin ernst, du bist seltsam."}
    ]},
   {id:"essere", type:"choice", title:"Übung 2 · essere: Lücken füllen", intro:"Wähle die richtige Form von essere. Bei richtiger Antwort wird der Satz vorgelesen.",
    items:[
@@ -377,13 +378,16 @@ LESSONS[1]={
     {de:"Du bist nicht ernst.", words:["Tu","non","sei","serio."], answer:"Tu non sei serio."},
     {de:"Cosmo ist sehr sympathisch.", words:["Cosmo","è","molto","simpatico."], answer:"Cosmo è molto simpatico."}
    ]},
-  {id:"vf", type:"choice", fixed:true, title:"Übung 4 · Richtig oder falsch?", intro:"Lies den Text „Due uomini, due mondi“ und höre den Satz an. Stimmt er?",
+  {id:"vf", type:"choice", fixed:true, title:"Übung 4 · Richtig oder falsch?", intro:"Lies den Text „Due uomini, due mondi“ und höre den Satz an. Stimmt er, ist er falsch oder steht er nicht im Text?",
    items:[
-    {q:"Angelo è un ispettore.", audio:"Angelo è un ispettore.", options:["Richtig","Falsch"], answer:"Richtig", why:"Angelo Tiberi è un ispettore di polizia."},
-    {q:"Cosmo è di Napoli.", audio:"Cosmo è di Napoli.", options:["Richtig","Falsch"], answer:"Falsch", why:"Cosmo è di Roma."},
-    {q:"Angelo è serio e preciso.", audio:"Angelo è serio e preciso.", options:["Richtig","Falsch"], answer:"Richtig", why:"Genau so steht es im Text."},
-    {q:"Cosmo è un poliziotto.", audio:"Cosmo è un poliziotto.", options:["Richtig","Falsch"], answer:"Falsch", why:"Cosmo è un esperto d'arte."},
-    {q:"Angelo e Cosmo sono una bella squadra.", audio:"Angelo e Cosmo sono una bella squadra.", options:["Richtig","Falsch"], answer:"Richtig", why:"Insieme sono una bella squadra!"}
+    {q:"Angelo è un ispettore.", audio:"Angelo è un ispettore.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Angelo Tiberi è un ispettore di polizia."},
+    {q:"La squadra è di Roma.", audio:"La squadra è di Roma.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Von der Squadra steht im Text nicht, woher sie kommt."},
+    {q:"Cosmo è di Napoli.", audio:"Cosmo è di Napoli.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Cosmo è di Roma."},
+    {q:"Angelo è serio e preciso.", audio:"Angelo è serio e preciso.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Genau so steht es im Text."},
+    {q:"Cosmo è serio e preciso.", audio:"Cosmo è serio e preciso.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Serio e preciso ist Angelo."},
+    {q:"Cosmo è un poliziotto.", audio:"Cosmo è un poliziotto.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Cosmo è un esperto d'arte."},
+    {q:"Angelo è un ispettore famoso.", audio:"Angelo è un ispettore famoso.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Dass er berühmt ist, steht nicht im Text."},
+    {q:"Angelo e Cosmo sono una bella squadra.", audio:"Angelo e Cosmo sono una bella squadra.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Insieme sono una bella squadra!"}
    ]},
   {id:"qa", type:"choice", title:"Übung 5 · Frage und Antwort", intro:"Welche Antwort passt?",
    items:[
@@ -486,13 +490,13 @@ LESSONS[2]={
   ["tre, erre","Das r wird mit der Zungenspitze gerollt"]
  ],
  exercises:[
-  {id:"zahlenhoeren", type:"choice", title:"Übung 1 · Zahlen hören", intro:"Drücke auf ▶ und wähle die Zahl, die du gehört hast.",
+  {id:"zahlenhoeren", type:"choice", title:"Übung 1 · Hörverstehen", intro:"Drücke auf ▶ und wähle die richtige deutsche Bedeutung. Achte auf Person, Zahl und Zeit. Nach der Antwort siehst du den italienischen Satz.",
    items:[
-    {q:"Welche Zahl hörst du?", audio:"sette", options:["7","6","8"], answer:"7", why:"sette = 7"},
-    {q:"Welche Zahl hörst du?", audio:"quindici", options:["5","15","14"], answer:"15", why:"quindici = 15"},
-    {q:"Welche Zahl hörst du?", audio:"dodici", options:["10","11","12"], answer:"12", why:"dodici = 12"},
-    {q:"Welche Zahl hörst du?", audio:"diciotto", options:["17","18","19"], answer:"18", why:"diciotto = 18"},
-    {q:"Welche Zahl hörst du?", audio:"tre", options:["3","13","6"], answer:"3", why:"tre = 3, tredici = 13"}
+    {q:"Was wurde gesagt?", audio:"Ho diciassette anni.", it:"Ho diciassette anni.", options:["Ich bin 17 Jahre alt.", "Ich bin 16 Jahre alt.", "Ich bin 70 Jahre alt.", "Du bist 17 Jahre alt."], answer:"Ich bin 17 Jahre alt."},
+    {q:"Was wurde gesagt?", audio:"Il numero è zero sei, uno quattro, nove otto.", it:"Il numero è zero sei, uno quattro, nove otto.", options:["Die Nummer ist 06 14 98.", "Die Nummer ist 06 41 98.", "Die Nummer ist 60 14 98.", "Die Nummer ist 06 14 89."], answer:"Die Nummer ist 06 14 98."},
+    {q:"Was wurde gesagt?", audio:"Cosmo ha venti anni e Angelo ha quindici anni.", it:"Cosmo ha venti anni e Angelo ha quindici anni.", options:["Cosmo ist 20 und Angelo ist 15.", "Cosmo ist 15 und Angelo ist 20.", "Cosmo ist 20 und Angelo ist 50.", "Cosmo ist 12 und Angelo ist 15."], answer:"Cosmo ist 20 und Angelo ist 15."},
+    {q:"Was wurde gesagt?", audio:"Quanti anni hai? Ho dodici anni.", it:"Quanti anni hai? Ho dodici anni.", options:["Wie alt bist du? Ich bin 12.", "Wie alt ist er? Er ist 12.", "Wie alt bist du? Ich bin 2.", "Wie alt bist du? Du bist 12."], answer:"Wie alt bist du? Ich bin 12."},
+    {q:"Was wurde gesagt?", audio:"Non ho un telefono, ma ho una domanda.", it:"Non ho un telefono, ma ho una domanda.", options:["Ich habe kein Telefon, aber eine Frage.", "Ich habe ein Telefon, aber keine Frage.", "Du hast kein Telefon, aber eine Frage.", "Ich habe kein Telefon und keine Frage."], answer:"Ich habe kein Telefon, aber eine Frage."}
    ]},
   {id:"zahlenschreiben", type:"choice", title:"Übung 2 · Zahlen benennen", intro:"Wie heißt die Zahl auf Italienisch? Bei richtiger Antwort wird sie vorgelesen.",
    items:[
@@ -521,13 +525,16 @@ LESSONS[2]={
     {de:"Ich habe kein Telefon.", words:["Non","ho","un","telefono."], answer:"Non ho un telefono."},
     {de:"Angelo und Cosmo haben einen Fall.", words:["Angelo","e","Cosmo","hanno","un","caso."], answer:"Angelo e Cosmo hanno un caso."}
    ]},
-  {id:"vf", type:"choice", fixed:true, title:"Übung 5 · Richtig oder falsch?", intro:"Lies den Text „La scheda di Cosmo“ und höre den Satz an. Stimmt er?",
+  {id:"vf", type:"choice", fixed:true, title:"Übung 5 · Richtig oder falsch?", intro:"Lies den Text „La scheda di Cosmo“ und höre den Satz an. Stimmt er, ist er falsch oder steht er nicht im Text?",
    items:[
-    {q:"Il cognome di Cosmo è Speranza.", audio:"Il cognome di Cosmo è Speranza.", options:["Richtig","Falsch"], answer:"Richtig", why:"Il cognome è Speranza."},
-    {q:"Il nome di Cosmo è Angelo.", audio:"Il nome di Cosmo è Angelo.", options:["Richtig","Falsch"], answer:"Falsch", why:"Il nome è Cosmo. Angelo ist der Inspektor."},
-    {q:"Cosmo non ha venti anni.", audio:"Cosmo non ha venti anni.", options:["Richtig","Falsch"], answer:"Richtig", why:"Cosmo ha molti anni!"},
-    {q:"Cosmo ha un numero di telefono.", audio:"Cosmo ha un numero di telefono.", options:["Richtig","Falsch"], answer:"Richtig", why:"Zero, sei, uno, quattro …"},
-    {q:"Angelo e Cosmo hanno un caso.", audio:"Angelo e Cosmo hanno un caso.", options:["Richtig","Falsch"], answer:"Richtig", why:"Genau so steht es im Text."}
+    {q:"Il cognome di Cosmo è Speranza.", audio:"Il cognome di Cosmo è Speranza.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Il cognome è Speranza."},
+    {q:"Il numero di telefono è zero, sei, uno, quattro, nove, tre, due, sette.", audio:"Il numero di telefono è zero, sei, uno, quattro, nove, tre, due, sette.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Die letzte Ziffer im Text ist otto."},
+    {q:"Il nome di Cosmo è Angelo.", audio:"Il nome di Cosmo è Angelo.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Il nome è Cosmo. Angelo ist der Inspektor."},
+    {q:"Cosmo non ha venti anni.", audio:"Cosmo non ha venti anni.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Cosmo ha molti anni!"},
+    {q:"Angelo ha un telefono.", audio:"Angelo ha un telefono.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Vom Telefon von Angelo steht nichts im Text."},
+    {q:"Cosmo ha un numero di telefono.", audio:"Cosmo ha un numero di telefono.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Zero, sei, uno, quattro …"},
+    {q:"Il caso è difficile.", audio:"Il caso è difficile.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Wie schwierig der Fall ist, sagt der Text nicht."},
+    {q:"Angelo e Cosmo hanno un caso.", audio:"Angelo e Cosmo hanno un caso.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Genau so steht es im Text."}
    ]},
   {id:"buchstabieren", type:"choice", title:"Übung 6 · Buchstabieren und Telefonnummern", intro:"Du hörst Buchstabennamen bzw. Ziffern. Welches Wort oder welche Nummer ist gemeint?",
    items:[
@@ -622,13 +629,13 @@ LESSONS[3]={
   ["là, è, c'è","Ein Akzent zeigt die Betonung am Wortende: là, è"]
  ],
  exercises:[
-  {id:"hoeren", type:"choice", title:"Übung 1 · Was hörst du?", intro:"Drücke auf ▶ und wähle, was du gehört hast.",
+  {id:"hoeren", type:"choice", title:"Übung 1 · Hörverstehen", intro:"Drücke auf ▶ und wähle die richtige deutsche Bedeutung. Achte auf Person, Zahl und Zeit. Nach der Antwort siehst du den italienischen Satz.",
    items:[
-    {q:"Was hörst du?", audio:"il ponte", options:["il ponte","i ponti","la porta"], answer:"il ponte", why:"il ponte = die Brücke"},
-    {q:"Was hörst du?", audio:"gli orologi", options:["l'orologio","gli orologi","lo specchio"], answer:"gli orologi", why:"gli orologi = die Uhren (Mehrzahl)"},
-    {q:"Was hörst du?", audio:"le chiavi", options:["la chiave","le chiavi","i quadri"], answer:"le chiavi", why:"le chiavi = die Schlüssel"},
-    {q:"Was hörst du?", audio:"Ci sono due borse.", options:["C'è una borsa.","Ci sono due borse.","Ci sono due porte."], answer:"Ci sono due borse.", why:"Ci sono + Mehrzahl"},
-    {q:"Was hörst du?", audio:"Dov'è la chiave?", options:["Dov'è la porta?","Dov'è il ponte?","Dov'è la chiave?"], answer:"Dov'è la chiave?", why:"Dov'è = Wo ist"}
+    {q:"Was wurde gesagt?", audio:"C'è uno specchio e ci sono due chiavi.", it:"C'è uno specchio e ci sono due chiavi.", options:["Da ist ein Spiegel und da sind zwei Schlüssel.", "Da sind zwei Spiegel und ein Schlüssel.", "Da ist ein Spiegel und da ist ein Schlüssel.", "Da sind ein Spiegel und zwei Brücken."], answer:"Da ist ein Spiegel und da sind zwei Schlüssel."},
+    {q:"Was wurde gesagt?", audio:"Quanti quadri ci sono?", it:"Quanti quadri ci sono?", options:["Wie viele Bilder gibt es?", "Wie viele Brücken gibt es?", "Wo sind die Bilder?", "Was für Bilder gibt es?"], answer:"Wie viele Bilder gibt es?"},
+    {q:"Was wurde gesagt?", audio:"Il ponte e la porta.", it:"Il ponte e la porta.", options:["Die Brücke und die Tür.", "Die Brücken und die Tür.", "Die Brücke und die Türen.", "Der Schlüssel und die Tür."], answer:"Die Brücke und die Tür."},
+    {q:"Was wurde gesagt?", audio:"Ci sono i quadri e gli orologi.", it:"Ci sono i quadri e gli orologi.", options:["Da sind die Bilder und die Uhren.", "Da ist das Bild und die Uhr.", "Da sind die Bilder und die Taschen.", "Da sind die Schlüssel und die Uhren."], answer:"Da sind die Bilder und die Uhren."},
+    {q:"Was wurde gesagt?", audio:"Non ci sono chiavi, ma c'è una borsa.", it:"Non ci sono chiavi, ma c'è una borsa.", options:["Es gibt keine Schlüssel, aber eine Tasche.", "Es gibt Schlüssel, aber keine Tasche.", "Es gibt keine Taschen, aber einen Schlüssel.", "Es gibt keine Schlüssel und keine Tasche."], answer:"Es gibt keine Schlüssel, aber eine Tasche."}
    ]},
   {id:"artikel", type:"choice", title:"Übung 2 · Der richtige Artikel", intro:"Wähle den bestimmten Artikel. Achte auf den Anfang des Wortes.",
    items:[
@@ -667,13 +674,16 @@ LESSONS[3]={
     {de:"Wie viele Bilder gibt es?", words:["Quanti","quadri","ci","sono?"], answer:"Quanti quadri ci sono?"},
     {de:"Wo ist der Schlüssel?", words:["Dov'è","la","chiave?"], answer:"Dov'è la chiave?"}
    ]},
-  {id:"vf", type:"choice", fixed:true, title:"Übung 6 · Richtig oder falsch?", intro:"Lies den Text „Una scena del crimine“ und höre den Satz an. Stimmt er?",
+  {id:"vf", type:"choice", fixed:true, title:"Übung 6 · Richtig oder falsch?", intro:"Lies den Text „Una scena del crimine“ und höre den Satz an. Stimmt er, ist er falsch oder steht er nicht im Text?",
    items:[
-    {q:"C'è un ponte e c'è un fiume.", audio:"C'è un ponte e c'è un fiume.", options:["Richtig","Falsch"], answer:"Richtig", why:"So beginnt der Text."},
-    {q:"Ci sono tre borse.", audio:"Ci sono tre borse.", options:["Richtig","Falsch"], answer:"Falsch", why:"Ci sono due borse."},
-    {q:"La chiave è la prova.", audio:"La chiave è la prova.", options:["Richtig","Falsch"], answer:"Richtig", why:"La chiave è la prova!"},
-    {q:"Ci sono due chiavi.", audio:"Ci sono due chiavi.", options:["Richtig","Falsch"], answer:"Falsch", why:"Es gibt una chiave."},
-    {q:"Nel museo ci sono dieci quadri.", audio:"Nel museo ci sono dieci quadri.", options:["Richtig","Falsch"], answer:"Richtig", why:"Ci sono dieci quadri, uno specchio e un orologio."}
+    {q:"C'è un ponte e c'è un fiume.", audio:"C'è un ponte e c'è un fiume.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"So beginnt der Text."},
+    {q:"Ci sono dieci specchi.", audio:"Ci sono dieci specchi.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Im Text gibt es dieci quadri und uno specchio."},
+    {q:"Ci sono tre borse.", audio:"Ci sono tre borse.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Ci sono due borse."},
+    {q:"La chiave è la prova.", audio:"La chiave è la prova.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"La chiave è la prova!"},
+    {q:"La borsa è di Angelo.", audio:"La borsa è di Angelo.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Wem die Tasche gehört, steht nicht im Text."},
+    {q:"Ci sono due chiavi.", audio:"Ci sono due chiavi.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Es gibt una chiave."},
+    {q:"Il fiume è il Tevere.", audio:"Il fiume è il Tevere.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Der Name des Flusses steht nicht im Text."},
+    {q:"Nel museo ci sono dieci quadri.", audio:"Nel museo ci sono dieci quadri.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Ci sono dieci quadri, uno specchio e un orologio."}
    ]}
  ],
  can:[
@@ -756,13 +766,13 @@ LESSONS[4]={
   ["piccolo","cc vor o = langes k: „pikkolo“"]
  ],
  exercises:[
-  {id:"hoeren", type:"choice", title:"Übung 1 · Was hörst du?", intro:"Drücke auf ▶ und wähle, was du gehört hast.",
+  {id:"hoeren", type:"choice", title:"Übung 1 · Hörverstehen", intro:"Drücke auf ▶ und wähle die richtige deutsche Bedeutung. Achte auf Person, Zahl und Zeit. Nach der Antwort siehst du den italienischen Satz.",
    items:[
-    {q:"Was hörst du?", audio:"mia madre", options:["mia madre","mio padre","tua madre"], answer:"mia madre", why:"mia madre = meine Mutter"},
-    {q:"Was hörst du?", audio:"Ho due fratelli.", options:["Ho due sorelle.","Hai due fratelli.","Ho due fratelli."], answer:"Ho due fratelli.", why:"Ho = ich habe"},
-    {q:"Was hörst du?", audio:"suo nonno", options:["tuo nonno","suo nonno","sua nonna"], answer:"suo nonno", why:"suo nonno = sein Opa / ihr Opa"},
-    {q:"Was hörst du?", audio:"Ho fame!", options:["Hai fame?","Ha fame.","Ho fame!"], answer:"Ho fame!", why:"Ho fame = Ich habe Hunger"},
-    {q:"Was hörst du?", audio:"Come si chiama tua madre?", options:["Come ti chiami?","Come si chiama tua madre?","Come si chiama tuo padre?"], answer:"Come si chiama tua madre?", why:"madre = Mutter"}
+    {q:"Was wurde gesagt?", audio:"Mia madre e mio padre sono forti.", it:"Mia madre e mio padre sono forti.", options:["Meine Mutter und mein Vater sind stark.", "Deine Mutter und dein Vater sind stark.", "Meine Mutter und mein Vater sind klein.", "Seine Mutter und sein Vater sind stark."], answer:"Meine Mutter und mein Vater sind stark."},
+    {q:"Was wurde gesagt?", audio:"Ho una sorella e due fratelli.", it:"Ho una sorella e due fratelli.", options:["Ich habe eine Schwester und zwei Brüder.", "Ich habe zwei Schwestern und einen Bruder.", "Du hast eine Schwester und zwei Brüder.", "Ich habe einen Bruder und eine Schwester."], answer:"Ich habe eine Schwester und zwei Brüder."},
+    {q:"Was wurde gesagt?", audio:"Suo nonno è piccolo, sua nonna è forte.", it:"Suo nonno è piccolo, sua nonna è forte.", options:["Sein Opa ist klein, seine Oma ist stark.", "Sein Opa ist stark, seine Oma ist klein.", "Dein Opa ist klein, deine Oma ist stark.", "Mein Opa ist klein, meine Oma ist stark."], answer:"Sein Opa ist klein, seine Oma ist stark."},
+    {q:"Was wurde gesagt?", audio:"Come si chiama tuo fratello?", it:"Come si chiama tuo fratello?", options:["Wie heißt dein Bruder?", "Wie heißt deine Schwester?", "Wie heißt du?", "Wie heißt mein Bruder?"], answer:"Wie heißt dein Bruder?"},
+    {q:"Was wurde gesagt?", audio:"Non ho sorelle, ma ho fame.", it:"Non ho sorelle, ma ho fame.", options:["Ich habe keine Schwestern, aber Hunger.", "Ich habe Schwestern, aber keinen Hunger.", "Du hast keine Schwestern, aber Hunger.", "Ich habe keine Brüder, aber Hunger."], answer:"Ich habe keine Schwestern, aber Hunger."}
    ]},
   {id:"possessiv", type:"choice", title:"Übung 2 · mio, tuo, suo", intro:"Wähle die richtige Form. Denke an die Regel: Verwandte in der Einzahl ohne Artikel.",
    items:[
@@ -791,13 +801,16 @@ LESSONS[4]={
     {de:"Wie heißt deine Mutter?", words:["Come","si","chiama","tua","madre?"], answer:"Come si chiama tua madre?"},
     {de:"Deine Familie ist sympathisch!", words:["La","tua","famiglia","è","simpatica!"], answer:"La tua famiglia è simpatica!"}
    ]},
-  {id:"vf", type:"choice", fixed:true, title:"Übung 5 · Richtig oder falsch?", intro:"Lies den Text „La famiglia di Angelo“ und höre den Satz an. Stimmt er?",
+  {id:"vf", type:"choice", fixed:true, title:"Übung 5 · Richtig oder falsch?", intro:"Lies den Text „La famiglia di Angelo“ und höre den Satz an. Stimmt er, ist er falsch oder steht er nicht im Text?",
    items:[
-    {q:"Angelo ha una famiglia grande.", audio:"Angelo ha una famiglia grande.", options:["Richtig","Falsch"], answer:"Richtig", why:"So beginnt der Text."},
-    {q:"Angelo ha tre fratelli.", audio:"Angelo ha tre fratelli.", options:["Richtig","Falsch"], answer:"Falsch", why:"Ha due fratelli e una sorella."},
-    {q:"Sua madre si chiama Rosa.", audio:"Sua madre si chiama Rosa.", options:["Richtig","Falsch"], answer:"Richtig", why:"Sua madre si chiama Rosa."},
-    {q:"Cosmo è il collega di Angelo.", audio:"Cosmo è il collega di Angelo.", options:["Richtig","Falsch"], answer:"Richtig", why:"Cosmo è il collega di Angelo."},
-    {q:"Cosmo non ha fame.", audio:"Cosmo non ha fame.", options:["Richtig","Falsch"], answer:"Falsch", why:"Cosmo ha fame!"}
+    {q:"Angelo ha una famiglia grande.", audio:"Angelo ha una famiglia grande.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"So beginnt der Text."},
+    {q:"Sua madre è grande e molto forte.", audio:"Sua madre è grande e molto forte.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Sie ist piccola, ma molto forte."},
+    {q:"Angelo ha tre fratelli.", audio:"Angelo ha tre fratelli.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Ha due fratelli e una sorella."},
+    {q:"Sua madre si chiama Rosa.", audio:"Sua madre si chiama Rosa.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Sua madre si chiama Rosa."},
+    {q:"Suo padre si chiama Marco.", audio:"Suo padre si chiama Marco.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Der Name des Vaters steht nicht im Text."},
+    {q:"Cosmo è il collega di Angelo.", audio:"Cosmo è il collega di Angelo.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Cosmo è il collega di Angelo."},
+    {q:"La torta è di cioccolato.", audio:"La torta è di cioccolato.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Welche Torte es ist, steht nicht im Text."},
+    {q:"Cosmo non ha fame.", audio:"Cosmo non ha fame.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Cosmo ha fame!"}
    ]},
   {id:"qa", type:"choice", title:"Übung 6 · Frage und Antwort", intro:"Welche Antwort passt?",
    items:[
@@ -893,13 +906,13 @@ LESSONS[5]={
   ["destra, sinistra","s vor t klingt scharf, nicht wie „sch“"]
  ],
  exercises:[
-  {id:"hoeren", type:"choice", title:"Übung 1 · Was hörst du?", intro:"Drücke auf ▶ und wähle, was du gehört hast.",
+  {id:"hoeren", type:"choice", title:"Übung 1 · Hörverstehen", intro:"Drücke auf ▶ und wähle die richtige deutsche Bedeutung. Achte auf Person, Zahl und Zeit. Nach der Antwort siehst du den italienischen Satz.",
    items:[
-    {q:"Was hörst du?", audio:"Abito a Roma.", options:["Abito a Roma.","Abiti a Roma.","Abita a Roma."], answer:"Abito a Roma.", why:"abito = ich wohne"},
-    {q:"Was hörst du?", audio:"a destra", options:["a destra","a sinistra","dietro"], answer:"a destra", why:"a destra = rechts"},
-    {q:"Was hörst du?", audio:"Dove mangi?", options:["Dove abiti?","Dove mangi?","Dove lavori?"], answer:"Dove mangi?", why:"mangi = du isst"},
-    {q:"Was hörst du?", audio:"Il divano è davanti alla finestra.", options:["Il divano è dietro la finestra.","Il divano è vicino alla finestra.","Il divano è davanti alla finestra."], answer:"Il divano è davanti alla finestra.", why:"davanti a = vor"},
-    {q:"Was hörst du?", audio:"Lavoro in salotto.", options:["Lavoro in cucina.","Lavori in salotto.","Lavoro in salotto."], answer:"Lavoro in salotto.", why:"lavoro = ich arbeite"}
+    {q:"Was wurde gesagt?", audio:"Angelo abita a Roma e lavora in questura.", it:"Angelo abita a Roma e lavora in questura.", options:["Angelo wohnt in Rom und arbeitet in der Questura.", "Angelo wohnt in der Questura und arbeitet in Rom.", "Ich wohne in Rom und arbeite in der Questura.", "Angelo und Cosmo wohnen in Rom und arbeiten in der Questura."], answer:"Angelo wohnt in Rom und arbeitet in der Questura."},
+    {q:"Was wurde gesagt?", audio:"Il bagno è a destra, la cucina è a sinistra.", it:"Il bagno è a destra, la cucina è a sinistra.", options:["Das Bad ist rechts, die Küche ist links.", "Das Bad ist links, die Küche ist rechts.", "Das Bad ist rechts, das Wohnzimmer ist links.", "Das Bad ist hinten, die Küche ist links."], answer:"Das Bad ist rechts, die Küche ist links."},
+    {q:"Was wurde gesagt?", audio:"Dove abitate? Abitiamo vicino al Circo Massimo.", it:"Dove abitate? Abitiamo vicino al Circo Massimo.", options:["Wo wohnt ihr? Wir wohnen nah beim Circo Massimo.", "Wo wohnst du? Ich wohne nah beim Circo Massimo.", "Wo wohnt ihr? Wir wohnen weit weg vom Circo Massimo.", "Wo arbeitet ihr? Wir arbeiten nah beim Circo Massimo."], answer:"Wo wohnt ihr? Wir wohnen nah beim Circo Massimo."},
+    {q:"Was wurde gesagt?", audio:"Il divano è davanti alla finestra.", it:"Il divano è davanti alla finestra.", options:["Das Sofa steht vor dem Fenster.", "Das Sofa steht hinter dem Fenster.", "Das Sofa ist nah beim Fenster.", "Der Tisch steht vor dem Fenster."], answer:"Das Sofa steht vor dem Fenster."},
+    {q:"Was wurde gesagt?", audio:"Cosmo parla e mangia in cucina.", it:"Cosmo parla e mangia in cucina.", options:["Cosmo spricht und isst in der Küche.", "Cosmo spricht und isst im Wohnzimmer.", "Cosmo arbeitet und isst in der Küche.", "Wir sprechen und essen in der Küche."], answer:"Cosmo spricht und isst in der Küche."}
    ]},
   {id:"verben", type:"choice", title:"Übung 2 · Verben auf -are", intro:"Wähle die richtige Form. Bei richtiger Antwort wird der Satz vorgelesen.",
    items:[
@@ -937,13 +950,16 @@ LESSONS[5]={
     {de:"Ich esse in der Küche.", words:["Mangio","in","cucina."], answer:"Mangio in cucina."},
     {de:"Das Sofa steht vor dem Fenster.", words:["Il","divano","è","davanti","alla","finestra."], answer:"Il divano è davanti alla finestra."}
    ]},
-  {id:"vf", type:"choice", fixed:true, title:"Übung 6 · Richtig oder falsch?", intro:"Lies den Text „Il loft di Cosmo“ und höre den Satz an. Stimmt er?",
+  {id:"vf", type:"choice", fixed:true, title:"Übung 6 · Richtig oder falsch?", intro:"Lies den Text „Il loft di Cosmo“ und höre den Satz an. Stimmt er, ist er falsch oder steht er nicht im Text?",
    items:[
-    {q:"Cosmo abita vicino al Circo Massimo.", audio:"Cosmo abita vicino al Circo Massimo.", options:["Richtig","Falsch"], answer:"Richtig", why:"Il loft è vicino al Circo Massimo."},
-    {q:"La cucina è a destra.", audio:"La cucina è a destra.", options:["Richtig","Falsch"], answer:"Falsch", why:"La cucina è a sinistra."},
-    {q:"Il bagno è dietro la cucina.", audio:"Il bagno è dietro la cucina.", options:["Richtig","Falsch"], answer:"Richtig", why:"Genau so steht es im Text."},
-    {q:"Cosmo lavora in questura.", audio:"Cosmo lavora in questura.", options:["Richtig","Falsch"], answer:"Falsch", why:"Cosmo lavora in salotto. Angelo lavora in questura."},
-    {q:"Il divano è davanti alla finestra.", audio:"Il divano è davanti alla finestra.", options:["Richtig","Falsch"], answer:"Richtig", why:"Genau so steht es im Text."}
+    {q:"Cosmo abita vicino al Circo Massimo.", audio:"Cosmo abita vicino al Circo Massimo.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Il loft è vicino al Circo Massimo."},
+    {q:"Il salotto è a sinistra.", audio:"Il salotto è a sinistra.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Il salotto è a destra."},
+    {q:"La cucina è a destra.", audio:"La cucina è a destra.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"La cucina è a sinistra."},
+    {q:"Il bagno è dietro la cucina.", audio:"Il bagno è dietro la cucina.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Genau so steht es im Text."},
+    {q:"Il loft ha due bagni.", audio:"Il loft ha due bagni.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Von der Zahl der Bäder steht nichts im Text."},
+    {q:"Cosmo lavora in questura.", audio:"Cosmo lavora in questura.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Cosmo lavora in salotto. Angelo lavora in questura."},
+    {q:"Angelo abita vicino al Colosseo.", audio:"Angelo abita vicino al Colosseo.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Der Text sagt nur, dass Angelo in Rom wohnt."},
+    {q:"Il divano è davanti alla finestra.", audio:"Il divano è davanti alla finestra.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Genau so steht es im Text."}
    ]}
  ],
  can:[
@@ -1034,13 +1050,13 @@ LESSONS[6]={
   ["quanto, quaranta","qu = kw: „kwanto“, „kwaranta“"]
  ],
  exercises:[
-  {id:"hoeren", type:"choice", title:"Übung 1 · Was hörst du?", intro:"Drücke auf ▶ und wähle, was du gehört hast.",
+  {id:"hoeren", type:"choice", title:"Übung 1 · Hörverstehen", intro:"Drücke auf ▶ und wähle die richtige deutsche Bedeutung. Achte auf Person, Zahl und Zeit. Nach der Antwort siehst du den italienischen Satz.",
    items:[
-    {q:"Was hörst du?", audio:"un cappuccino", options:["un cappuccino","un caffè","un cornetto"], answer:"un cappuccino", why:"il cappuccino"},
-    {q:"Was hörst du?", audio:"Quanto costa?", options:["Quanto costano?","Che cosa prende?","Quanto costa?"], answer:"Quanto costa?", why:"Quanto costa? = Wie viel kostet das?"},
-    {q:"Was hörst du?", audio:"Vorrei un caffè, per favore.", options:["Voglio un caffè.","Vorrei un caffè, per favore.","Vorrei un cornetto, per favore."], answer:"Vorrei un caffè, per favore.", why:"Vorrei = ich hätte gern"},
-    {q:"Welche Zahl hörst du?", audio:"quaranta", options:["14","40","4"], answer:"40", why:"quaranta = 40, quattordici = 14"},
-    {q:"Welche Zahl hörst du?", audio:"settanta", options:["17","70","7"], answer:"70", why:"settanta = 70, diciassette = 17"}
+    {q:"Was wurde gesagt?", audio:"Vorrei un caffè e un cornetto, per favore.", it:"Vorrei un caffè e un cornetto, per favore.", options:["Ich hätte gern einen Kaffee und ein Hörnchen, bitte.", "Ich hätte gern einen Cappuccino und ein Hörnchen, bitte.", "Wir hätten gern einen Kaffee und ein Hörnchen, bitte.", "Ich hätte gern einen Kaffee und ein Wasser, bitte."], answer:"Ich hätte gern einen Kaffee und ein Hörnchen, bitte."},
+    {q:"Was wurde gesagt?", audio:"Che cosa prende, signore? Prendo un cappuccino.", it:"Che cosa prende, signore? Prendo un cappuccino.", options:["Was nehmen Sie, mein Herr? Ich nehme einen Cappuccino.", "Was nimmst du? Ich nehme einen Cappuccino.", "Was nehmen Sie, mein Herr? Ich nehme einen Kaffee.", "Was nehmt ihr? Wir nehmen einen Cappuccino."], answer:"Was nehmen Sie, mein Herr? Ich nehme einen Cappuccino."},
+    {q:"Was wurde gesagt?", audio:"Quanto costa? Sono quattro euro e cinquanta.", it:"Quanto costa? Sono quattro euro e cinquanta.", options:["Wie viel kostet das? Das macht 4,50 Euro.", "Wie viel kostet das? Das macht 4,15 Euro.", "Wie viel kostet das? Das macht 5,40 Euro.", "Wie viel kostet das? Das macht 14,50 Euro."], answer:"Wie viel kostet das? Das macht 4,50 Euro."},
+    {q:"Was wurde gesagt?", audio:"Sono trentasette euro.", it:"Sono trentasette euro.", options:["Das macht 37 Euro.", "Das macht 73 Euro.", "Das macht 27 Euro.", "Das macht 47 Euro."], answer:"Das macht 37 Euro."},
+    {q:"Was wurde gesagt?", audio:"Angelo e Cosmo prendono due caffè.", it:"Angelo e Cosmo prendono due caffè.", options:["Angelo und Cosmo nehmen zwei Kaffee.", "Angelo nimmt zwei Kaffee.", "Angelo und Cosmo nehmen zwei Cappuccini.", "Wir nehmen zwei Kaffee."], answer:"Angelo und Cosmo nehmen zwei Kaffee."}
    ]},
   {id:"verben", type:"choice", title:"Übung 2 · Verben auf -ere", intro:"Wähle die richtige Form von prendere oder vedere.",
    items:[
@@ -1077,13 +1093,16 @@ LESSONS[6]={
     {de:"Was nehmen Sie?", words:["Che","cosa","prende?"], answer:"Che cosa prende?"},
     {de:"Für mich einen Cappuccino.", words:["Per","me","un","cappuccino."], answer:"Per me un cappuccino."}
    ]},
-  {id:"vf", type:"choice", fixed:true, title:"Übung 6 · Richtig oder falsch?", intro:"Lies den Text „Al bar“ und höre den Satz an. Stimmt er?",
+  {id:"vf", type:"choice", fixed:true, title:"Übung 6 · Richtig oder falsch?", intro:"Lies den Text „Al bar“ und höre den Satz an. Stimmt er, ist er falsch oder steht er nicht im Text?",
    items:[
-    {q:"Cosmo prende un caffè e un cornetto.", audio:"Cosmo prende un caffè e un cornetto.", options:["Richtig","Falsch"], answer:"Richtig", why:"Genau so steht es im Text."},
-    {q:"Angelo prende un caffè.", audio:"Angelo prende un caffè.", options:["Richtig","Falsch"], answer:"Falsch", why:"Angelo prende un cappuccino."},
-    {q:"Angelo non vuole l'acqua.", audio:"Angelo non vuole l'acqua.", options:["Richtig","Falsch"], answer:"Richtig", why:"Angelo non vuole l'acqua."},
-    {q:"Costano cinque euro.", audio:"Costano cinque euro.", options:["Richtig","Falsch"], answer:"Falsch", why:"Costano quattro euro."},
-    {q:"Angelo paga il conto.", audio:"Angelo paga il conto.", options:["Richtig","Falsch"], answer:"Richtig", why:"Angelo ha quattro euro e paga il conto."}
+    {q:"Cosmo prende un caffè e un cornetto.", audio:"Cosmo prende un caffè e un cornetto.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Genau so steht es im Text."},
+    {q:"Cosmo prende un cappuccino e un cornetto.", audio:"Cosmo prende un cappuccino e un cornetto.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Cosmo prende un caffè e un cornetto."},
+    {q:"Angelo prende un caffè.", audio:"Angelo prende un caffè.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Angelo prende un cappuccino."},
+    {q:"Angelo non vuole l'acqua.", audio:"Angelo non vuole l'acqua.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Angelo non vuole l'acqua."},
+    {q:"Il barista si chiama Marco.", audio:"Il barista si chiama Marco.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Der Name des Baristas steht nicht im Text."},
+    {q:"Costano cinque euro.", audio:"Costano cinque euro.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Costano quattro euro."},
+    {q:"Il bar è vicino alla questura.", audio:"Il bar è vicino alla questura.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Wo die Bar liegt, sagt der Text nicht."},
+    {q:"Angelo paga il conto.", audio:"Angelo paga il conto.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Angelo ha quattro euro e paga il conto."}
    ]}
  ],
  can:[
@@ -1167,13 +1186,13 @@ LESSONS[7]={
   ["pittore","Doppeltes t länger: pit-tore, Betonung auf -tó-"]
  ],
  exercises:[
-  {id:"hoeren", type:"choice", title:"Übung 1 · Was hörst du?", intro:"Drücke auf ▶ und wähle, was du gehört hast.",
+  {id:"hoeren", type:"choice", title:"Übung 1 · Hörverstehen", intro:"Drücke auf ▶ und wähle die richtige deutsche Bedeutung. Achte auf Person, Zahl und Zeit. Nach der Antwort siehst du den italienischen Satz.",
    items:[
-    {q:"Was hörst du?", audio:"rosso", options:["rosso","giallo","verde"], answer:"rosso", why:"rosso = rot"},
-    {q:"Was hörst du?", audio:"il quadro blu", options:["il quadro blu","il quadro nero","il quadro bianco"], answer:"il quadro blu", why:"blu = blau"},
-    {q:"Was hörst du?", audio:"una sedia rossa", options:["un tavolo rosso","una sedia rossa","una sedia verde"], answer:"una sedia rossa", why:"sedia ist weiblich: rossa"},
-    {q:"Was hörst du?", audio:"I colori sono scuri.", options:["I colori sono chiari.","Il colore è scuro.","I colori sono scuri."], answer:"I colori sono scuri.", why:"scuri = dunkel (Mehrzahl)"},
-    {q:"Was hörst du?", audio:"È falso!", options:["È vero!","È falso!","È bello!"], answer:"È falso!", why:"falso = gefälscht"}
+    {q:"Was wurde gesagt?", audio:"Il tavolo è nero e la sedia è rossa.", it:"Il tavolo è nero e la sedia è rossa.", options:["Der Tisch ist schwarz und der Stuhl ist rot.", "Der Tisch ist rot und der Stuhl ist schwarz.", "Der Tisch ist schwarz und der Stuhl ist grün.", "Die Tische sind schwarz und die Stühle sind rot."], answer:"Der Tisch ist schwarz und der Stuhl ist rot."},
+    {q:"Was wurde gesagt?", audio:"Le ombre sono troppo chiare.", it:"Le ombre sono troppo chiare.", options:["Die Schatten sind zu hell.", "Die Schatten sind zu dunkel.", "Der Schatten ist zu hell.", "Die Farben sind zu hell."], answer:"Die Schatten sind zu hell."},
+    {q:"Was wurde gesagt?", audio:"È un quadro antico, ma è falso.", it:"È un quadro antico, ma è falso.", options:["Es ist ein altes Bild, aber es ist gefälscht.", "Es ist ein modernes Bild, aber es ist gefälscht.", "Es ist ein altes Bild und es ist echt.", "Es sind alte Bilder, aber sie sind gefälscht."], answer:"Es ist ein altes Bild, aber es ist gefälscht."},
+    {q:"Was wurde gesagt?", audio:"Di che colore è? È blu scuro.", it:"Di che colore è? È blu scuro.", options:["Welche Farbe hat es? Es ist dunkelblau.", "Welche Farbe hat es? Es ist hellblau.", "Welche Farbe haben sie? Sie sind dunkelblau.", "Welche Farbe hat es? Es ist dunkelgrün."], answer:"Welche Farbe hat es? Es ist dunkelblau."},
+    {q:"Was wurde gesagt?", audio:"I colori sono molto belli, ma questa sedia è brutta.", it:"I colori sono molto belli, ma questa sedia è brutta.", options:["Die Farben sind sehr schön, aber dieser Stuhl ist hässlich.", "Die Farbe ist sehr schön, aber dieser Stuhl ist hässlich.", "Die Farben sind sehr schön, aber dieser Tisch ist hässlich.", "Die Farben sind hässlich, aber dieser Stuhl ist schön."], answer:"Die Farben sind sehr schön, aber dieser Stuhl ist hässlich."}
    ]},
   {id:"farben", type:"choice", title:"Übung 2 · Farben benennen", intro:"Wie heißt die Farbe auf Italienisch? Bei richtiger Antwort wird sie vorgelesen.",
    items:[
@@ -1209,13 +1228,16 @@ LESSONS[7]={
     {de:"Die Schatten sind zu hell.", words:["Le","ombre","sono","troppo","chiare."], answer:"Le ombre sono troppo chiare."},
     {de:"Dieses Bild ist gefälscht!", words:["Questo","quadro","è","falso!"], answer:"Questo quadro è falso!"}
    ]},
-  {id:"vf", type:"choice", fixed:true, title:"Übung 6 · Richtig oder falsch?", intro:"Lies den Text „Un quadro falso?“ und höre den Satz an. Stimmt er?",
+  {id:"vf", type:"choice", fixed:true, title:"Übung 6 · Richtig oder falsch?", intro:"Lies den Text „Un quadro falso?“ und höre den Satz an. Stimmt er, ist er falsch oder steht er nicht im Text?",
    items:[
-    {q:"Cosmo e Angelo sono in una galleria d'arte.", audio:"Cosmo e Angelo sono in una galleria d'arte.", options:["Richtig","Falsch"], answer:"Richtig", why:"So beginnt der Text."},
-    {q:"La sedia è verde.", audio:"La sedia è verde.", options:["Richtig","Falsch"], answer:"Falsch", why:"La sedia è rossa."},
-    {q:"Il tavolo è nero.", audio:"Il tavolo è nero.", options:["Richtig","Falsch"], answer:"Richtig", why:"Il tavolo è nero."},
-    {q:"Le ombre sono troppo scure.", audio:"Le ombre sono troppo scure.", options:["Richtig","Falsch"], answer:"Falsch", why:"Le ombre sono troppo chiare."},
-    {q:"Cosmo è sicuro: il quadro è falso.", audio:"Cosmo è sicuro: il quadro è falso.", options:["Richtig","Falsch"], answer:"Richtig", why:"Cosmo è sicuro: è falso!"}
+    {q:"Cosmo e Angelo sono in una galleria d'arte.", audio:"Cosmo e Angelo sono in una galleria d'arte.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"So beginnt der Text."},
+    {q:"La luce è scura.", audio:"La luce è scura.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"La luce è chiara."},
+    {q:"La sedia è verde.", audio:"La sedia è verde.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"La sedia è rossa."},
+    {q:"Il tavolo è nero.", audio:"Il tavolo è nero.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Il tavolo è nero."},
+    {q:"Il quadro è grande.", audio:"Il quadro è grande.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Die Größe des Bildes steht nicht im Text."},
+    {q:"Le ombre sono troppo scure.", audio:"Le ombre sono troppo scure.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Le ombre sono troppo chiare."},
+    {q:"Il pittore è italiano.", audio:"Il pittore è italiano.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Vom Maler steht nichts im Text."},
+    {q:"Cosmo è sicuro: il quadro è falso.", audio:"Cosmo è sicuro: il quadro è falso.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Cosmo è sicuro: è falso!"}
    ]}
  ],
  can:[
@@ -1307,13 +1329,13 @@ LESSONS[8]={
   ["quarto","qu = kw: „kwarto“"]
  ],
  exercises:[
-  {id:"hoeren", type:"choice", title:"Übung 1 · Uhrzeit hören", intro:"Drücke auf ▶ und wähle die Uhrzeit.",
+  {id:"hoeren", type:"choice", title:"Übung 1 · Hörverstehen", intro:"Drücke auf ▶ und wähle die richtige deutsche Bedeutung. Achte auf Person, Zahl und Zeit. Nach der Antwort siehst du den italienischen Satz.",
    items:[
-    {q:"Welche Uhrzeit hörst du?", audio:"Sono le otto.", options:["8:00","9:00","1:00"], answer:"8:00", why:"le otto = 8 Uhr"},
-    {q:"Welche Uhrzeit hörst du?", audio:"È l'una.", options:["1:00","11:00","2:00"], answer:"1:00", why:"È l'una = 1 Uhr"},
-    {q:"Welche Uhrzeit hörst du?", audio:"Sono le otto e un quarto.", options:["8:15","8:45","8:30"], answer:"8:15", why:"e un quarto = Viertel nach"},
-    {q:"Welche Uhrzeit hörst du?", audio:"Sono le nove meno un quarto.", options:["9:15","8:45","9:45"], answer:"8:45", why:"meno un quarto = Viertel vor"},
-    {q:"Um wie viel Uhr gehen sie?", audio:"Andiamo alle dieci.", options:["um 10 Uhr","um 2 Uhr","um 12 Uhr"], answer:"um 10 Uhr", why:"alle dieci = um zehn"}
+    {q:"Was wurde gesagt?", audio:"Sono le otto e mezza.", it:"Sono le otto e mezza.", options:["Es ist halb neun (8:30).", "Es ist Viertel nach acht (8:15).", "Es ist Viertel vor neun (8:45).", "Es ist halb acht (7:30)."], answer:"Es ist halb neun (8:30)."},
+    {q:"Was wurde gesagt?", audio:"Mi sveglio alle sei e un quarto.", it:"Mi sveglio alle sei e un quarto.", options:["Ich wache um Viertel nach sechs auf.", "Ich wache um Viertel vor sechs auf.", "Ich wache um Viertel nach sieben auf.", "Du wachst um Viertel nach sechs auf."], answer:"Ich wache um Viertel nach sechs auf."},
+    {q:"Was wurde gesagt?", audio:"Il lunedì Angelo lavora presto.", it:"Il lunedì Angelo lavora presto.", options:["Montags arbeitet Angelo früh.", "Montags arbeitet Angelo spät.", "Sonntags arbeitet Angelo früh.", "Montags arbeitet Cosmo früh."], answer:"Montags arbeitet Angelo früh."},
+    {q:"Was wurde gesagt?", audio:"Andiamo al Colosseo domenica pomeriggio.", it:"Andiamo al Colosseo domenica pomeriggio.", options:["Wir gehen am Sonntagnachmittag zum Kolosseum.", "Wir gehen am Sonntagmorgen zum Kolosseum.", "Wir gehen am Samstagnachmittag zum Kolosseum.", "Wir gehen am Sonntagabend zum Kolosseum."], answer:"Wir gehen am Sonntagnachmittag zum Kolosseum."},
+    {q:"Was wurde gesagt?", audio:"Alle nove Cosmo va al bar.", it:"Alle nove Cosmo va al bar.", options:["Um neun Uhr geht Cosmo in die Bar.", "Um neun Uhr geht Cosmo ins Museum.", "Um ein Uhr geht Cosmo in die Bar.", "Um neun Uhr gehen sie in die Bar."], answer:"Um neun Uhr geht Cosmo in die Bar."}
    ]},
   {id:"uhrzeit", type:"choice", title:"Übung 2 · Uhrzeit sagen", intro:"Wie sagt man die Uhrzeit? Bei richtiger Antwort wird der Satz vorgelesen.",
    items:[
@@ -1358,13 +1380,16 @@ LESSONS[8]={
     {de:"Wir gehen um zehn zum Kolosseum.", words:["Andiamo","al","Colosseo","alle","dieci."], answer:"Andiamo al Colosseo alle dieci."},
     {de:"Um wie viel Uhr wachst du auf?", words:["A","che","ora","ti","svegli?"], answer:"A che ora ti svegli?"}
    ]},
-  {id:"vf", type:"choice", fixed:true, title:"Übung 7 · Richtig oder falsch?", intro:"Lies den Text „Una giornata a Roma“ und höre den Satz an. Stimmt er?",
+  {id:"vf", type:"choice", fixed:true, title:"Übung 7 · Richtig oder falsch?", intro:"Lies den Text „Una giornata a Roma“ und höre den Satz an. Stimmt er, ist er falsch oder steht er nicht im Text?",
    items:[
-    {q:"Angelo si sveglia alle sei.", audio:"Angelo si sveglia alle sei.", options:["Richtig","Falsch"], answer:"Richtig", why:"So steht es im Text."},
-    {q:"Cosmo si sveglia alle sei.", audio:"Cosmo si sveglia alle sei.", options:["Richtig","Falsch"], answer:"Falsch", why:"Cosmo si sveglia alle dieci."},
-    {q:"Il sabato Cosmo dorme.", audio:"Il sabato Cosmo dorme.", options:["Richtig","Falsch"], answer:"Richtig", why:"Il sabato Cosmo dorme."},
-    {q:"Vanno al Colosseo il lunedì.", audio:"Vanno al Colosseo il lunedì.", options:["Richtig","Falsch"], answer:"Falsch", why:"Sie gehen am Sonntag (la domenica)."},
-    {q:"Vanno alle dieci.", audio:"Vanno alle dieci.", options:["Richtig","Falsch"], answer:"Richtig", why:"Vanno alle dieci."}
+    {q:"Angelo si sveglia alle sei.", audio:"Angelo si sveglia alle sei.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"So steht es im Text."},
+    {q:"La domenica vanno al Colosseo alle otto.", audio:"La domenica vanno al Colosseo alle otto.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Sie gehen alle dieci."},
+    {q:"Cosmo si sveglia alle sei.", audio:"Cosmo si sveglia alle sei.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Cosmo si sveglia alle dieci."},
+    {q:"Il sabato Cosmo dorme.", audio:"Il sabato Cosmo dorme.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Il sabato Cosmo dorme."},
+    {q:"Dopo il Colosseo vanno al bar.", audio:"Dopo il Colosseo vanno al bar.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Was danach passiert, steht nicht im Text."},
+    {q:"Vanno al Colosseo il lunedì.", audio:"Vanno al Colosseo il lunedì.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Sie gehen am Sonntag (la domenica)."},
+    {q:"Angelo mangia alle dodici.", audio:"Angelo mangia alle dodici.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Von Angelos Essenszeit steht nichts im Text."},
+    {q:"Vanno alle dieci.", audio:"Vanno alle dieci.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Vanno alle dieci."}
    ]}
  ],
  can:[
@@ -1447,13 +1472,13 @@ LESSONS[9]={
   ["forse","Betonung auf dem o: FÓR-se"]
  ],
  exercises:[
-  {id:"hoeren", type:"choice", title:"Übung 1 · Was hörst du?", intro:"Drücke auf ▶ und wähle, was du gehört hast.",
+  {id:"hoeren", type:"choice", title:"Übung 1 · Hörverstehen", intro:"Drücke auf ▶ und wähle die richtige deutsche Bedeutung. Achte auf Person, Zahl und Zeit. Nach der Antwort siehst du den italienischen Satz.",
    items:[
-    {q:"Was hörst du?", audio:"più serio di me", options:["più serio di me","meno serio di me","più calmo di me"], answer:"più serio di me", why:"più = mehr, -er"},
-    {q:"Was hörst du?", audio:"Mi piace l'arte.", options:["Non mi piace l'arte.","Mi piace l'arte.","Mi piacciono i quadri."], answer:"Mi piace l'arte.", why:"mi piace = ich mag"},
-    {q:"Was hörst du?", audio:"Ti piace il lavoro?", options:["Mi piace il lavoro.","Ti piacciono i film?","Ti piace il lavoro?"], answer:"Ti piace il lavoro?", why:"ti piace = magst du"},
-    {q:"Was hörst du?", audio:"Non mi piacciono i quadri moderni.", options:["Non mi piace il quadro moderno.","Non mi piacciono i quadri moderni.","Mi piacciono i quadri antichi."], answer:"Non mi piacciono i quadri moderni.", why:"Mehrzahl: piacciono"},
-    {q:"Was hörst du?", audio:"Siamo molto diversi!", options:["Siamo molto simpatici!","Siamo una squadra!","Siamo molto diversi!"], answer:"Siamo molto diversi!", why:"diversi = verschieden"}
+    {q:"Was wurde gesagt?", audio:"Cosmo è meno serio di Angelo.", it:"Cosmo è meno serio di Angelo.", options:["Cosmo ist weniger ernst als Angelo.", "Cosmo ist ernster als Angelo.", "Angelo ist weniger ernst als Cosmo.", "Cosmo ist so ernst wie Angelo."], answer:"Cosmo ist weniger ernst als Angelo."},
+    {q:"Was wurde gesagt?", audio:"Tu sei più alto di me.", it:"Tu sei più alto di me.", options:["Du bist größer als ich.", "Ich bin größer als du.", "Du bist kleiner als ich.", "Du bist so groß wie ich."], answer:"Du bist größer als ich."},
+    {q:"Was wurde gesagt?", audio:"Mi piacciono i film, ma non mi piace la musica.", it:"Mi piacciono i film, ma non mi piace la musica.", options:["Ich mag Filme, aber ich mag die Musik nicht.", "Ich mag den Film, aber ich mag die Musik nicht.", "Ich mag Filme nicht, aber ich mag die Musik.", "Du magst Filme, aber du magst die Musik nicht."], answer:"Ich mag Filme, aber ich mag die Musik nicht."},
+    {q:"Was wurde gesagt?", audio:"Ti piace il tuo lavoro? Sì, mi piace molto.", it:"Ti piace il tuo lavoro? Sì, mi piace molto.", options:["Gefällt dir deine Arbeit? Ja, sie gefällt mir sehr.", "Gefällt dir deine Arbeit? Nein, sie gefällt mir nicht.", "Gefallen dir deine Filme? Ja, sie gefallen mir sehr.", "Gefällt ihm seine Arbeit? Ja, sie gefällt ihm sehr."], answer:"Gefällt dir deine Arbeit? Ja, sie gefällt mir sehr."},
+    {q:"Was wurde gesagt?", audio:"Angelo è più lento, ma è molto paziente.", it:"Angelo è più lento, ma è molto paziente.", options:["Angelo ist langsamer, aber sehr geduldig.", "Angelo ist schneller, aber sehr geduldig.", "Angelo ist langsamer, aber sehr neugierig.", "Cosmo ist langsamer, aber sehr geduldig."], answer:"Angelo ist langsamer, aber sehr geduldig."}
    ]},
   {id:"vergleich", type:"choice", title:"Übung 2 · più, meno, come, di", intro:"Wähle das richtige Wort.",
    items:[
@@ -1489,13 +1514,16 @@ LESSONS[9]={
     {de:"Ich mag die Arbeit nicht.", words:["Non","mi","piace","il","lavoro."], answer:"Non mi piace il lavoro."},
     {de:"Gefällt dir deine Arbeit?", words:["Ti","piace","il","tuo","lavoro?"], answer:"Ti piace il tuo lavoro?"}
    ]},
-  {id:"vf", type:"choice", fixed:true, title:"Übung 6 · Richtig oder falsch?", intro:"Lies den Text „Due opposti“ und höre den Satz an. Stimmt er?",
+  {id:"vf", type:"choice", fixed:true, title:"Übung 6 · Richtig oder falsch?", intro:"Lies den Text „Due opposti“ und höre den Satz an. Stimmt er, ist er falsch oder steht er nicht im Text?",
    items:[
-    {q:"Angelo è più serio di Cosmo.", audio:"Angelo è più serio di Cosmo.", options:["Richtig","Falsch"], answer:"Richtig", why:"So steht es im Text."},
-    {q:"Cosmo è più ordinato di Angelo.", audio:"Cosmo è più ordinato di Angelo.", options:["Richtig","Falsch"], answer:"Falsch", why:"Cosmo è meno ordinato."},
-    {q:"Angelo è calmo e paziente.", audio:"Angelo è calmo e paziente.", options:["Richtig","Falsch"], answer:"Richtig", why:"Angelo è calmo e paziente."},
-    {q:"Cosmo è curioso e simpatico.", audio:"Cosmo è curioso e simpatico.", options:["Richtig","Falsch"], answer:"Richtig", why:"Cosmo è curioso e simpatico."},
-    {q:"Angelo e Cosmo non sono diversi.", audio:"Angelo e Cosmo non sono diversi.", options:["Richtig","Falsch"], answer:"Falsch", why:"Sono diversi, ma insieme sono una bella squadra."}
+    {q:"Angelo è più serio di Cosmo.", audio:"Angelo è più serio di Cosmo.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"So steht es im Text."},
+    {q:"Cosmo è calmo e paziente.", audio:"Cosmo è calmo e paziente.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Calmo e paziente è Angelo."},
+    {q:"Cosmo è più ordinato di Angelo.", audio:"Cosmo è più ordinato di Angelo.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Cosmo è meno ordinato."},
+    {q:"Angelo è calmo e paziente.", audio:"Angelo è calmo e paziente.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Angelo è calmo e paziente."},
+    {q:"Angelo ama la musica.", audio:"Angelo ama la musica.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Von Musik steht nichts im Text."},
+    {q:"Cosmo è curioso e simpatico.", audio:"Cosmo è curioso e simpatico.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Cosmo è curioso e simpatico."},
+    {q:"Cosmo è più alto di Angelo.", audio:"Cosmo è più alto di Angelo.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Die Größe der beiden steht nicht im Text."},
+    {q:"Angelo e Cosmo non sono diversi.", audio:"Angelo e Cosmo non sono diversi.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Sono diversi, ma insieme sono una bella squadra."}
    ]}
  ],
  can:[
@@ -1581,13 +1609,13 @@ LESSONS[10]={
   ["bravo","kurzes a, v wie w: „brawo“"]
  ],
  exercises:[
-  {id:"hoeren", type:"choice", title:"Übung 1 · Was hörst du?", intro:"Drücke auf ▶ und wähle, was du gehört hast.",
+  {id:"hoeren", type:"choice", title:"Übung 1 · Hörverstehen", intro:"Drücke auf ▶ und wähle die richtige deutsche Bedeutung. Achte auf Person, Zahl und Zeit. Nach der Antwort siehst du den italienischen Satz.",
    items:[
-    {q:"Was hörst du?", audio:"Ho parlato con la squadra.", options:["Hai parlato con la squadra.","Ho parlato con la squadra.","Ha parlato con la squadra."], answer:"Ho parlato con la squadra.", why:"ho parlato = ich habe gesprochen"},
-    {q:"Was hörst du?", audio:"Sono andato al museo.", options:["Sono andato al museo.","Sono andata al museo.","Sono stato al museo."], answer:"Sono andato al museo.", why:"andato (männlich)"},
-    {q:"Was hörst du?", audio:"Ho capito!", options:["Hai capito?","Ha capito.","Ho capito!"], answer:"Ho capito!", why:"ho capito = ich habe verstanden"},
-    {q:"Was hörst du?", audio:"Ieri ho lavorato.", options:["Domani lavoro.","Ieri ho lavorato.","Oggi lavoro."], answer:"Ieri ho lavorato.", why:"ieri = gestern"},
-    {q:"Was hörst du?", audio:"Il caso è finito.", options:["Il caso è finito.","Il caso è chiaro.","Il caso è grande."], answer:"Il caso è finito.", why:"finito = abgeschlossen"}
+    {q:"Was wurde gesagt?", audio:"Ieri Cosmo è andato al museo.", it:"Ieri Cosmo è andato al museo.", options:["Gestern ist Cosmo ins Museum gegangen.", "Morgen geht Cosmo ins Museum.", "Gestern ist Cosmo ins Café gegangen.", "Gestern ist Angelo ins Museum gegangen."], answer:"Gestern ist Cosmo ins Museum gegangen."},
+    {q:"Was wurde gesagt?", audio:"Angelo ha preso un cappuccino e ha pagato il conto.", it:"Angelo ha preso un cappuccino e ha pagato il conto.", options:["Angelo hat einen Cappuccino genommen und die Rechnung bezahlt.", "Angelo nimmt einen Cappuccino und bezahlt die Rechnung.", "Angelo hat einen Kaffee genommen und die Rechnung bezahlt.", "Cosmo hat einen Cappuccino genommen und die Rechnung bezahlt."], answer:"Angelo hat einen Cappuccino genommen und die Rechnung bezahlt."},
+    {q:"Was wurde gesagt?", audio:"Abbiamo mangiato al bar e poi siamo andati a casa.", it:"Abbiamo mangiato al bar e poi siamo andati a casa.", options:["Wir haben in der Bar gegessen und sind dann nach Hause gegangen.", "Wir essen in der Bar und gehen dann nach Hause.", "Ich habe in der Bar gegessen und bin dann nach Hause gegangen.", "Wir haben zu Hause gegessen und sind dann in die Bar gegangen."], answer:"Wir haben in der Bar gegessen und sind dann nach Hause gegangen."},
+    {q:"Was wurde gesagt?", audio:"Hai visto il quadro? Sì, ho visto le ombre.", it:"Hai visto il quadro? Sì, ho visto le ombre.", options:["Hast du das Bild gesehen? Ja, ich habe die Schatten gesehen.", "Hast du die Schatten gesehen? Ja, ich habe das Bild gesehen.", "Hast du das Bild gesehen? Nein, ich habe die Schatten nicht gesehen.", "Hat er das Bild gesehen? Ja, er hat die Schatten gesehen."], answer:"Hast du das Bild gesehen? Ja, ich habe die Schatten gesehen."},
+    {q:"Was wurde gesagt?", audio:"Il caso è finito e ora andiamo al bar.", it:"Il caso è finito e ora andiamo al bar.", options:["Der Fall ist abgeschlossen und jetzt gehen wir in die Bar.", "Der Fall ist nicht abgeschlossen und jetzt gehen wir in die Bar.", "Der Fall ist abgeschlossen und gestern sind wir in die Bar gegangen.", "Der Fall war abgeschlossen und jetzt gehen sie in die Bar."], answer:"Der Fall ist abgeschlossen und jetzt gehen wir in die Bar."}
    ]},
   {id:"partizip", type:"choice", title:"Übung 2 · Das Partizip", intro:"Wähle das richtige Partizip. Bei richtiger Antwort wird der Satz vorgelesen.",
    items:[
@@ -1617,13 +1645,16 @@ LESSONS[10]={
     {de:"Was hast du verstanden?", words:["Che","cosa","hai","capito?"], answer:"Che cosa hai capito?"},
     {de:"Der Fall ist abgeschlossen.", words:["Il","caso","è","finito."], answer:"Il caso è finito."}
    ]},
-  {id:"vf", type:"choice", fixed:true, title:"Übung 5 · Richtig oder falsch?", intro:"Lies den Text „Il caso è finito“ und höre den Satz an. Stimmt er?",
+  {id:"vf", type:"choice", fixed:true, title:"Übung 5 · Richtig oder falsch?", intro:"Lies den Text „Il caso è finito“ und höre den Satz an. Stimmt er, ist er falsch oder steht er nicht im Text?",
    items:[
-    {q:"Cosmo è andato al museo.", audio:"Cosmo è andato al museo.", options:["Richtig","Falsch"], answer:"Richtig", why:"Ieri Cosmo è andato al museo."},
-    {q:"Angelo ha preso un caffè.", audio:"Angelo ha preso un caffè.", options:["Richtig","Falsch"], answer:"Falsch", why:"Angelo ha preso un cappuccino."},
-    {q:"Angelo ha pagato il conto.", audio:"Angelo ha pagato il conto.", options:["Richtig","Falsch"], answer:"Richtig", why:"Angelo ha pagato il conto."},
-    {q:"Il caso non è finito.", audio:"Il caso non è finito.", options:["Richtig","Falsch"], answer:"Falsch", why:"Il caso è finito!"},
-    {q:"Cosmo ha capito una cosa.", audio:"Cosmo ha capito una cosa.", options:["Richtig","Falsch"], answer:"Richtig", why:"Ha visto un quadro e ha capito una cosa."}
+    {q:"Cosmo è andato al museo.", audio:"Cosmo è andato al museo.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Ieri Cosmo è andato al museo."},
+    {q:"Cosmo ha pagato il conto.", audio:"Cosmo ha pagato il conto.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Angelo ha pagato il conto."},
+    {q:"Angelo ha preso un caffè.", audio:"Angelo ha preso un caffè.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Angelo ha preso un cappuccino."},
+    {q:"Angelo ha pagato il conto.", audio:"Angelo ha pagato il conto.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Angelo ha pagato il conto."},
+    {q:"Angelo ha mangiato una pizza.", audio:"Angelo ha mangiato una pizza.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Von einer Pizza steht nichts im Text."},
+    {q:"Il caso non è finito.", audio:"Il caso non è finito.", options:["Richtig","Falsch","Nicht im Text"], answer:"Falsch", why:"Il caso è finito!"},
+    {q:"Cosmo ha parlato con il barista.", audio:"Cosmo ha parlato con il barista.", options:["Richtig","Falsch","Nicht im Text"], answer:"Nicht im Text", why:"Vom Barista steht nichts im Text."},
+    {q:"Cosmo ha capito una cosa.", audio:"Cosmo ha capito una cosa.", options:["Richtig","Falsch","Nicht im Text"], answer:"Richtig", why:"Ha visto un quadro e ha capito una cosa."}
    ]},
   {id:"test", type:"choice", title:"Übung 6 · Abschlusstest (Lektion 1 bis 9)", intro:"Gemischte Fragen zu allem, was du gelernt hast. Viel Erfolg!",
    items:[
@@ -1656,143 +1687,143 @@ const r=String.raw;
 const WRITE={
 1:{title:"Stell dich vor",intro:"Schreibe vier Sätze auf Italienisch. Name und Stadt darfst du frei wählen.",items:[
  {de:"Begrüße jemanden und sage deinen Namen.",model:"Ciao! Mi chiamo Anna.",
-  need:[[r`‹(ciao|buongiorno|buonasera|salve)›`,"Beginne mit einer Begrüßung, z. B. Ciao oder Buongiorno."],[r`‹mi\s+chiamo\s+\p{L}+`,"Dein Name: Mi chiamo + Name."]],
-  bad:[[r`‹(mi\s+chiama|mi\s+chiami|sono\s+chiamo|io\s+chiamo)›`,"„Ich heiße“ = mi chiamo."]]},
+  need:[[r`‹(ciao|buongiorno|buonasera|salve)›`,"Wortschatz: Am Anfang fehlt eine Begrüßung."],[r`‹mi\s+chiamo\s+\p{L}+`,"Grammatik: Hier fehlt dein Name mit dem passenden Ausdruck für „ich heiße“."]],
+  bad:[[r`‹(mi\s+chiama|mi\s+chiami|sono\s+chiamo|io\s+chiamo)›`,"Grammatik: Prüfe den Ausdruck für „ich heiße“. Passt die Verbform zu „ich“?"]]},
  {de:"Sage, woher du kommst (Stadt).",model:"Sono di Berlino.",
-  need:[[r`‹sono\s+di\s+\p{L}+`,"Herkunft: Sono di + Stadt."]],
-  bad:[[r`‹(sono|sei|è)\s+da›`,"Herkunft heißt „di“, nicht „da“: Sono di Berlino."],[r`‹(sei|è|siamo)\s+di›`,"Bei „ich“ heißt es sono: Sono di …"]]},
+  need:[[r`‹sono\s+di\s+\p{L}+`,"Grammatik: Hier fehlt die Herkunft: Verb „sein“ + Präposition + Stadt."]],
+  bad:[[r`‹(sono|sei|è)\s+da›`,"Grammatik: Prüfe die Präposition vor der Stadt."],[r`‹(sei|è|siamo)\s+di›`,"Grammatik: Prüfe die Form von „sein“. Passt sie zu „ich“?"]]},
  {de:"Sage, dass du kein Polizist bist.",model:"Non sono un poliziotto.",
-  need:[[r`‹non\s+sono›`,"Verneinung: non steht vor dem Verb: Non sono …"],[r`‹poliziott[oa]›`,"Polizist = poliziotto (Polizistin = poliziotta)."]],
-  bad:[[r`‹sono\s+non›`,"non steht vor dem Verb: Non sono …"],[r`‹no\s+sono›`,"„nicht“ heißt non, nicht no."]]},
+  need:[[r`‹non\s+sono›`,"Grammatik: Prüfe die Verneinung. Wo steht sie im Satz?"],[r`‹poliziott[oa]›`,"Wortschatz: Das Wort für den Beruf fehlt oder passt nicht."]],
+  bad:[[r`‹sono\s+non›`,"Grammatik: Prüfe die Stellung des Verneinungswortes."],[r`‹no\s+sono›`,"Wortschatz: Prüfe das Verneinungswort."]]},
  {de:"Frage Angelo (du-Form), ob er aus Rom ist.",model:"Sei di Roma?",q:true,
-  need:[[r`‹sei\s+di\s+roma›`,"Du-Form von essere: sei → Sei di Roma?"]],
-  bad:[[r`‹(sono|è)\s+di\s+roma›`,"Bei „du“ heißt es sei: Sei di Roma?"]]}
+  need:[[r`‹sei\s+di\s+roma›`,"Grammatik: Prüfe die Form von „sein“ für die du-Frage."]],
+  bad:[[r`‹(sono|è)\s+di\s+roma›`,"Grammatik: Prüfe die Person. Du sprichst Angelo an."]]}
 ]},
-2:{title:"Zahlen und Alter",intro:"Schreibe vier Sätze. Dein Alter darfst du frei wählen; Zahlen schreibst du in Worten.",items:[
- {de:"Sage dein Alter.",model:"Ho venticinque anni.",
-  need:[[r`‹ho›`,"Alter mit avere: Ho … anni."],[r`‹anni›|‹un\s+anno›`,"Das Wort für „Jahre“ ist anni."]],
-  bad:[[r`‹sono\s+(\p{L}+\s+)?anni›`,"Im Italienischen „hat“ man Jahre: Ho … anni (nicht sono)."],[r`(?<!\bun\s)‹anno›`,"Mehrzahl von anno ist anni: ho venti anni."]]},
+2:{title:"Zahlen und Alter",intro:"Schreibe vier Sätze. Zahlen schreibst du in Worten.",items:[
+ {de:"Sage, dass dein Alter 19 Jahre ist.",model:"Ho diciannove anni.",
+  need:[[r`‹ho›`,"Grammatik: Prüfe das Verb. Welches Verb nutzt man im Italienischen beim Alter?"],[r`‹diciannove›`,"Wortschatz: Prüfe die Zahl. Schreibe sie in Worten."],[r`‹anni›|‹un\s+anno›`,"Wortschatz: Prüfe das Wort für „Jahre“."]],
+  bad:[[r`‹sono\s+([\p{L}\d]+\s+)?anni›`,"Grammatik: Prüfe das Verb. Wird das Alter im Italienischen wie im Deutschen ausgedrückt?"],[r`(?<!\bun\s)‹anno›`,"Grammatik: Prüfe die Mehrzahl von „Jahr“."],[r`‹ho\s+(?!diciannove›)[\p{L}\d]+\s+anni›`,"Wortschatz: Prüfe die Zahl. Schreibe sie in Worten und achte auf die Schreibweise."]]},
  {de:"Frage jemanden (du-Form) nach dem Alter.",model:"Quanti anni hai?",q:true,
-  need:[[r`‹quanti\s+anni›`,"Die Frage heißt: Quanti anni …"],[r`‹hai›`,"Du-Form von avere: hai."]],
-  bad:[[r`‹(quanto|quante|quanta)\s+anni›`,"Es heißt quanti anni (männlich, Mehrzahl)."],[r`‹(sei|sono)\s+(quanti\s+)?anni›`,"Alter mit avere: Quanti anni hai?"]]},
+  need:[[r`‹quanti\s+anni›`,"Wortschatz: Prüfe die Frage nach dem Alter (Fragewort und Nomen)."],[r`‹hai›`,"Grammatik: Prüfe die Verbform für „du“."]],
+  bad:[[r`‹(quanto|quante|quanta)\s+anni›`,"Grammatik: Prüfe das Fragewort. Es muss zu „Jahre“ (Mehrzahl) passen."],[r`‹(sei|sono)\s+(quanti\s+)?anni›`,"Grammatik: Prüfe das Verb. Welches Verb gehört zum Alter?"]]},
  {de:"Schreibe die Zahlen von 1 bis 5 in Worten.",model:"Il numero è uno, due, tre, quattro, cinque.",
-  need:[[r`‹uno›.*‹due›.*‹tre›.*‹quattro›.*‹cinque›`,"Gesucht: uno, due, tre, quattro, cinque (in dieser Reihenfolge)."]],
-  bad:[[r`‹quatro›`,"quattro schreibt man mit zwei t."],[r`‹(tré|trè)›`,"tre schreibt man ohne Akzent."],[r`‹(cinqe|sinque|cinque[a-z])›`,"Richtig: cinque."]]},
+  need:[[r`‹uno›.*‹due›.*‹tre›.*‹quattro›.*‹cinque›`,"Wortschatz: Prüfe die Zahlen von 1 bis 5. Fehlt eine, oder stimmt die Reihenfolge nicht?"]],
+  bad:[[r`‹quatro›`,"Schreibweise: Prüfe die Doppelkonsonanten."],[r`‹(tré|trè)›`,"Schreibweise: Prüfe die Akzente. Braucht dieses Wort einen?"],[r`‹(cinqe|sinque|cinque[a-z])›`,"Schreibweise: Prüfe die Buchstaben des Wortes."]]},
  {de:"Sage, dass du kein Telefon hast.",model:"Non ho un telefono.",
-  need:[[r`‹non\s+ho›`,"Verneinung von avere: Non ho …"],[r`‹telefono›`,"Telefon = telefono."]],
-  bad:[[r`‹ho\s+non›`,"non steht vor dem Verb: Non ho …"],[r`‹non\s+sono\s+un\s+telefono›`,"„Haben“ = avere: Non ho un telefono."]]}
+  need:[[r`‹non\s+ho›`,"Grammatik: Prüfe die Verneinung von „haben“."],[r`‹telefono›`,"Wortschatz: Das Wort für „Telefon“ fehlt oder ist falsch."]],
+  bad:[[r`‹ho\s+non›`,"Grammatik: Prüfe die Stellung der Verneinung."],[r`‹non\s+sono\s+un\s+telefono›`,"Grammatik: Prüfe das Verb. Welches Verb passt zu „besitzen“?"]]}
 ]},
 3:{title:"Auf dem Bild",intro:"Beschreibe eine Szene mit vier Sätzen. Achte auf die Artikel und die Mehrzahl.",items:[
- {de:"Sage, dass da ein Spiegel ist (uno specchio).",model:"C'è uno specchio.",
-  need:[[r`‹c'è\s+uno\s+specchio›`,"Gesucht: C'è uno specchio. (vor s + Konsonant steht uno)"]],
-  bad:[[r`‹(un|il)\s+specchio›`,"Vor s + Konsonant: uno specchio (lo specchio)."],[r`‹ci\s+è›`,"„Es gibt“ = c'è."]]},
- {de:"Sage, dass da zwei Schlüssel sind (la chiave).",model:"Ci sono due chiavi.",
-  need:[[r`‹ci\s+sono\s+due\s+chiavi›`,"Mehrere Dinge: Ci sono due chiavi."]],
-  bad:[[r`‹due\s+chiave›`,"Mehrzahl von chiave: chiavi."],[r`‹c'è\s+due›`,"Bei mehreren Dingen: Ci sono …"]]},
- {de:"Sage, dass da die Uhren sind (l'orologio).",model:"Ci sono gli orologi.",
-  need:[[r`‹ci\s+sono\s+gli\s+orologi›`,"Gesucht: Ci sono gli orologi."]],
-  bad:[[r`‹(i|le)\s+orologi›`,"Vor Vokal (männlich, Mehrzahl): gli orologi."],[r`‹gli\s+orologio›`,"Mehrzahl von orologio: orologi."],[r`‹c'è\s+gli›`,"Bei mehreren Dingen: Ci sono …"]]},
+ {de:"Sage, dass da ein Spiegel ist.",model:"C'è uno specchio.",
+  need:[[r`‹c'è\s+uno\s+specchio›`,"Grammatik: Prüfe „es gibt“ und den Artikel. Passt er zum Anfangsbuchstaben des Nomens?"]],
+  bad:[[r`‹(un|il)\s+specchio›`,"Grammatik: Prüfe den Artikel vor dem Nomen."],[r`‹ci\s+è›`,"Wortschatz: Prüfe den Ausdruck für „es gibt“."]]},
+ {de:"Sage, dass da zwei Schlüssel sind.",model:"Ci sono due chiavi.",
+  need:[[r`‹ci\s+sono\s+due\s+chiavi›`,"Grammatik: Prüfe „es gibt“ bei mehreren Dingen und die Zahl."]],
+  bad:[[r`‹due\s+chiave›`,"Grammatik: Prüfe die Mehrzahl des Nomens."],[r`‹c'è\s+due›`,"Grammatik: Prüfe, ob „es gibt“ zu Einzahl oder Mehrzahl passt."]]},
+ {de:"Sage, dass da die Uhren sind.",model:"Ci sono gli orologi.",
+  need:[[r`‹ci\s+sono\s+gli\s+orologi›`,"Grammatik: Prüfe „es gibt“, den Artikel und die Mehrzahl."]],
+  bad:[[r`‹(i|le)\s+orologi›`,"Grammatik: Prüfe den Artikel. Beachte Mehrzahl und Anfangsbuchstabe."],[r`‹gli\s+orologio›`,"Grammatik: Prüfe die Mehrzahl des Nomens."],[r`‹c'è\s+gli›`,"Grammatik: Prüfe, ob „es gibt“ zu Einzahl oder Mehrzahl passt."]]},
  {de:"Frage: Was ist da?",model:"Che cosa c'è?",q:true,
-  need:[[r`‹(che\s+)?cosa\s+c'è›`,"Die Frage heißt: Che cosa c'è?"]],
-  bad:[[r`‹cosa\s+ci\s+è›`,"„Was gibt es?“ = Che cosa c'è?"],[r`‹che\s+cosa\s+ci\s+sono›`,"Bei einer Sache: c'è."]]}
+  need:[[r`‹(che\s+)?cosa\s+c'è›`,"Wortschatz: Prüfe die Frage „Was ist da?“."]],
+  bad:[[r`‹cosa\s+ci\s+è›`,"Wortschatz: Prüfe das Fragewort und den Ausdruck für „es gibt“."],[r`‹che\s+cosa\s+ci\s+sono›`,"Grammatik: Prüfe, ob „es gibt“ zu Einzahl oder Mehrzahl passt."]]}
 ]},
 4:{title:"Meine Familie",intro:"Schreibe vier Sätze über Familie. Namen darfst du frei wählen.",items:[
  {de:"Stelle deine Mutter vor und sage, wie sie heißt.",model:"Mia madre si chiama Rosa.",
-  need:[[r`‹mia\s+madre›`,"Verwandte in der Einzahl stehen ohne Artikel: mia madre."],[r`‹si\s+chiama\s+\p{L}+`,"Name: si chiama + Name."]],
-  bad:[[r`‹la\s+mia\s+madre›`,"Bei Verwandten in der Einzahl kein Artikel: mia madre."],[r`‹mio\s+madre›`,"madre ist weiblich: mia madre."],[r`‹(mi\s+chiama|si\s+chiamo)›`,"„Sie heißt“ = si chiama."]]},
+  need:[[r`‹mia\s+madre›`,"Grammatik: Prüfe das Possessivwort und ob bei Verwandten ein Artikel stehen muss."],[r`‹si\s+chiama\s+\p{L}+`,"Grammatik: Hier fehlt der Name mit dem Ausdruck für „sie heißt“."]],
+  bad:[[r`‹la\s+mia\s+madre›`,"Grammatik: Prüfe, ob bei Verwandten in der Einzahl ein Artikel stehen muss."],[r`‹mio\s+madre›`,"Grammatik: Prüfe die Endung des Possessivwortes. Passt sie zum Geschlecht des Nomens?"],[r`‹(mi\s+chiama|si\s+chiamo)›`,"Grammatik: Prüfe die Verbform. Es geht um eine dritte Person."]]},
  {de:"Sage, wie viele Geschwister du hast (oder keine).",model:"Ho due fratelli.",
-  need:[[r`‹ho›`,"Mit avere: Ho … fratelli / Non ho …"],[r`‹(fratell\p{L}+|sorell\p{L}+|fratello|sorella)›`,"Bruder = fratello, Schwester = sorella."]],
-  bad:[[r`‹(due|tre|quattro)\s+(fratello|sorella)›`,"Mehrzahl: fratelli / sorelle."],[r`‹sono\s+(due|tre|un)\s`,"„Haben“ = avere: Ho due fratelli."]]},
+  need:[[r`‹ho›`,"Grammatik: Prüfe das Verb. Welches Verb nutzt man für „haben“?"],[r`‹(fratell\p{L}+|sorell\p{L}+|fratello|sorella)›`,"Wortschatz: Prüfe das Wort für Bruder / Schwester."]],
+  bad:[[r`‹(due|tre|quattro)\s+(fratello|sorella)›`,"Grammatik: Prüfe die Mehrzahl des Nomens."],[r`‹sono\s+(due|tre|un)\s`,"Grammatik: Prüfe das Verb. Wird bei „haben“ wirklich „sein“ gebraucht?"]]},
  {de:"Beschreibe deine Oma: Sie ist klein.",model:"Mia nonna è piccola.",
-  need:[[r`‹mia\s+nonna›`,"nonna ist weiblich: mia nonna."],[r`‹è\s+piccol[oa]›`,"klein = piccolo/piccola."]],
-  bad:[[r`‹mio\s+nonna›`,"nonna ist weiblich: mia nonna."],[r`‹la\s+mia\s+nonna›`,"Bei Verwandten in der Einzahl kein Artikel."],[r`‹nonna\s+è\s+piccolo›`,"nonna ist weiblich: piccola."]]},
+  need:[[r`‹mia\s+nonna›`,"Grammatik: Prüfe die Endung des Possessivwortes. Passt sie zum Geschlecht des Nomens?"],[r`‹è\s+piccol[oa]›`,"Wortschatz: Prüfe das Adjektiv für „klein“ (Endung beachten)."]],
+  bad:[[r`‹mio\s+nonna›`,"Grammatik: Prüfe die Endung des Possessivwortes. Passt sie zum Geschlecht des Nomens?"],[r`‹la\s+mia\s+nonna›`,"Grammatik: Prüfe, ob bei Verwandten in der Einzahl ein Artikel stehen muss."],[r`‹nonna\s+è\s+piccolo›`,"Grammatik: Prüfe die Endung des Adjektivs. Passt sie zum Nomen?"]]},
  {de:"Sage, dass du Hunger hast.",model:"Ho fame.",
-  need:[[r`‹ho\s+fame›`,"Hunger hat man: Ho fame."]],
-  bad:[[r`‹sono\s+fame›`,"Im Italienischen „hat“ man Hunger: Ho fame."],[r`‹ho\s+la\s+fame›`,"Ohne Artikel: Ho fame."]]}
+  need:[[r`‹ho\s+fame›`,"Grammatik: Prüfe das Verb. Welches Verb gehört zu „Hunger“?"]],
+  bad:[[r`‹sono\s+fame›`,"Grammatik: Prüfe das Verb. Welches Verb gehört zu „Hunger“?"],[r`‹ho\s+la\s+fame›`,"Grammatik: Prüfe, ob hier ein Artikel stehen muss."]]}
 ]},
 5:{title:"Wo ist was?",intro:"Schreibe vier Sätze über Wohnen und Orte. Orte darfst du frei wählen.",items:[
  {de:"Sage, in welcher Stadt du wohnst.",model:"Abito a Berlino.",
-  need:[[r`‹abito\s+a\s+\p{L}+`,"Bei Städten: Abito a + Stadt."]],
-  bad:[[r`‹(abitare|abita|abiti|abitiamo|abitano|abitate)›`,"Bei „ich“ endet das Verb auf -o: abito."],[r`‹abito\s+in\s+(roma|berlino|monaco|vienna|milano|napoli|torino|firenze|amburgo|colonia|lipsia|dresda)›`,"Bei Städten steht a: Abito a Berlino."]]},
- {de:"Sage, wo du arbeitest (in + Ort), z. B. in questura.",model:"Lavoro in questura.",
-  need:[[r`‹lavoro\s+(in|a)\s+\p{L}+`,"Arbeiten: Lavoro in + Ort."]],
-  bad:[[r`‹(lavora|lavori|lavorare|lavorano)›`,"Bei „ich“ heißt es lavoro."],[r`‹lavoro\s+a\s+(questura|cucina|ufficio|salotto|bagno)›`,"Bei Räumen und Gebäuden steht in: in questura, in cucina."]]},
+  need:[[r`‹abito\s+a\s+\p{L}+`,"Grammatik: Prüfe die Präposition vor der Stadt."]],
+  bad:[[r`‹(abitare|abita|abiti|abitiamo|abitano|abitate)›`,"Grammatik: Prüfe die Verbendung für „ich“."],[r`‹abito\s+in\s+(roma|berlino|monaco|vienna|milano|napoli|torino|firenze|amburgo|colonia|lipsia|dresda)›`,"Grammatik: Prüfe die Präposition vor der Stadt."]]},
+ {de:"Sage, wo du arbeitest (den Ort darfst du frei wählen).",model:"Lavoro in questura.",
+  need:[[r`‹lavoro\s+(in|a)\s+\p{L}+`,"Grammatik: Prüfe die Präposition vor dem Ort."]],
+  bad:[[r`‹(lavora|lavori|lavorare|lavorano)›`,"Grammatik: Prüfe die Verbendung für „ich“."],[r`‹lavoro\s+a\s+(questura|cucina|ufficio|salotto|bagno)›`,"Grammatik: Prüfe die Präposition. Ist es ein Raum oder eine Stadt?"]]},
  {de:"Sage, dass das Bad rechts ist.",model:"Il bagno è a destra.",
-  need:[[r`‹bagno›`,"Bad = il bagno."],[r`‹a\s+destra›`,"rechts = a destra."]],
-  bad:[[r`‹(in|su)\s+destra›`,"rechts = a destra."],[r`‹a\s+destro›`,"destra endet auf -a: a destra."],[r`‹la\s+bagno›`,"bagno ist männlich: il bagno."]]},
+  need:[[r`‹bagno›`,"Wortschatz: Prüfe das Wort für „Bad“."],[r`‹a\s+destra›`,"Wortschatz: Prüfe den Ausdruck für „rechts“."]],
+  bad:[[r`‹(in|su)\s+destra›`,"Wortschatz: Prüfe den Ausdruck für „rechts“."],[r`‹a\s+destro›`,"Grammatik: Prüfe die Endung des Wortes."],[r`‹la\s+bagno›`,"Grammatik: Prüfe den Artikel. Passt er zum Geschlecht?"]]},
  {de:"Sage, dass das Wohnzimmer nah bei der Küche ist.",model:"Il salotto è vicino alla cucina.",
-  need:[[r`‹salotto›`,"Wohnzimmer = il salotto."],[r`‹vicino\s+alla\s+cucina›`,"vicino a + la = vicino alla cucina."]],
-  bad:[[r`‹vicino\s+a\s+la›`,"a + la = alla."],[r`‹vicino\s+(la|il)\s+cucina›`,"Nach vicino steht a + Artikel: vicino alla cucina."],[r`‹vicino\s+al\s+cucina›`,"cucina ist weiblich: alla cucina."]]}
+  need:[[r`‹salotto›`,"Wortschatz: Prüfe das Wort für „Wohnzimmer“."],[r`‹vicino\s+alla\s+cucina›`,"Grammatik: Prüfe die Ortsangabe: Präposition und Artikel verschmelzen."]],
+  bad:[[r`‹vicino\s+a\s+la›`,"Grammatik: Prüfe die Verschmelzung von Präposition und Artikel."],[r`‹vicino\s+(la|il)\s+cucina›`,"Grammatik: Prüfe, ob nach diesem Ausdruck eine Präposition steht."],[r`‹vicino\s+al\s+cucina›`,"Grammatik: Prüfe den Artikel. Passt er zum Geschlecht des Nomens?"]]}
 ]},
 6:{title:"Im Café",intro:"Schreibe vier Sätze für eine Café-Szene.",items:[
  {de:"Bestelle höflich einen Kaffee.",model:"Vorrei un caffè, per favore.",
-  need:[[r`‹vorrei›`,"Höflich bestellen: Vorrei …"],[r`‹un\s+caffè›`,"Gesucht: un caffè (mit Akzent)."],[r`‹per\s+favore›`,"Vergiss „per favore“ nicht."]],
-  bad:[[r`‹voglio›`,"„Voglio“ (ich will) klingt unhöflich: Vorrei …"],[r`‹caffe›`,"caffè schreibt man mit Akzent: è."],[r`‹caffé›`,"Der Akzent geht nach links: caffè."],[r`‹uno\s+caffè›`,"männlich vor Konsonant: un caffè."]]},
- {de:"Sage, was du nimmst (prendere).",model:"Prendo un cornetto.",
-  need:[[r`‹prendo›`,"Bei „ich“ heißt es prendo."]],
-  bad:[[r`‹(prende|prendi|prendere|prendono|prendete)›`,"Bei „ich“ endet das Verb auf -o: prendo."],[r`‹prendio›`,"Richtig: prendo."]]},
- {de:"Du bist Kellner und fragst einen fremden Herrn (Lei), was er nimmt.",model:"Che cosa prende, signore?",q:true,
-  need:[[r`‹che\s+cosa\s+prende›`,"Höflichkeitsform: Che cosa prende?"]],
-  bad:[[r`‹prendi›`,"prendi ist die du-Form. Fremde siezt man: prende."],[r`‹prendo›`,"Du fragst den Gast, also nicht prendo."]]},
+  need:[[r`‹vorrei›`,"Wortschatz: Prüfe, wie man höflich bestellt."],[r`‹un\s+caffè›`,"Wortschatz: Prüfe Artikel und Wort für „Kaffee“. Beachte den Akzent."],[r`‹per\s+favore›`,"Wortschatz: Es fehlt eine Höflichkeitsformel."]],
+  bad:[[r`‹voglio›`,"Wortschatz: Prüfe die Höflichkeit. Dieses Verb klingt zu direkt."],[r`‹caffe›`,"Schreibweise: Prüfe die Akzente."],[r`‹caffé›`,"Schreibweise: Prüfe die Richtung des Akzents."],[r`‹uno\s+caffè›`,"Grammatik: Prüfe den Artikel. Passt er zum Nomen?"]]},
+ {de:"Sage, was du nimmst.",model:"Prendo un cornetto.",
+  need:[[r`‹prendo›`,"Grammatik: Prüfe die Verbendung für „ich“."]],
+  bad:[[r`‹(prende|prendi|prendere|prendono|prendete)›`,"Grammatik: Prüfe die Verbendung für „ich“."],[r`‹prendio›`,"Schreibweise: Prüfe die Buchstaben des Verbs."]]},
+ {de:"Du bist Kellner und fragst einen fremden Herrn höflich, was er nimmt.",model:"Che cosa prende, signore?",q:true,
+  need:[[r`‹che\s+cosa\s+prende›`,"Grammatik: Prüfe die Höflichkeitsform. Du sprichst einen Fremden an."]],
+  bad:[[r`‹prendi›`,"Grammatik: Prüfe die Anredeform. Fremde sprichst du anders an als Freunde."],[r`‹prendo›`,"Grammatik: Prüfe die Person. Wen sprichst du an?"]]},
  {de:"Sage, dass der Kaffee vier Euro kostet.",model:"Sono quattro euro.",
-  need:[[r`‹quattro\s+euro›`,"Gesucht: quattro euro."]],
-  bad:[[r`‹quatro›`,"quattro schreibt man mit zwei t."],[r`‹quattro\s+(euros|euri)›`,"euro bleibt in der Mehrzahl unverändert."]]}
+  need:[[r`‹quattro\s+euro›`,"Wortschatz: Prüfe Zahl und Währung."]],
+  bad:[[r`‹quatro›`,"Schreibweise: Prüfe die Doppelkonsonanten."],[r`‹quattro\s+(euros|euri)›`,"Grammatik: Prüfe, ob das Wort für die Währung in der Mehrzahl eine Endung braucht."]]}
 ]},
 7:{title:"Ein Bild beschreiben",intro:"Beschreibe ein Gemälde mit vier Sätzen. Achte darauf, dass das Adjektiv zum Nomen passt.",items:[
  {de:"Der Tisch ist schwarz.",model:"Il tavolo è nero.",
-  need:[[r`‹il\s+tavolo\s+è\s+nero›`,"tavolo ist männlich: Il tavolo è nero."]],
-  bad:[[r`‹(nera|neri|nere)›`,"tavolo ist männlich, Einzahl: nero."],[r`‹la\s+tavolo›`,"tavolo ist männlich: il tavolo."]]},
- {de:"Der Stuhl (la sedia) ist rot.",model:"La sedia è rossa.",
-  need:[[r`‹la\s+sedia\s+è\s+rossa›`,"sedia ist weiblich: La sedia è rossa."]],
-  bad:[[r`‹sedia\s+è\s+(rosso|rossi|rosse)›`,"sedia ist weiblich, Einzahl: rossa."],[r`‹il\s+sedia›`,"sedia ist weiblich: la sedia."]]},
- {de:"Die Schatten (le ombre) sind zu dunkel.",model:"Le ombre sono troppo scure.",
-  need:[[r`‹le\s+ombre›`,"Mehrzahl von l'ombra: le ombre."],[r`‹sono\s+troppo\s+scure›`,"Gesucht: sono troppo scure (weiblich, Mehrzahl)."]],
-  bad:[[r`‹ombre\s+è›`,"Mehrzahl: sono."],[r`‹(scuro|scura|scuri)›`,"ombre ist weiblich, Mehrzahl: scure."]]},
+  need:[[r`‹il\s+tavolo\s+è\s+nero›`,"Grammatik: Prüfe Artikel, Verb und Farbe. Passen sie zum Nomen?"]],
+  bad:[[r`‹(nera|neri|nere)›`,"Grammatik: Prüfe die Endung des Adjektivs. Passt sie zum Nomen?"],[r`‹la\s+tavolo›`,"Grammatik: Prüfe den Artikel."]]},
+ {de:"Der Stuhl ist rot.",model:"La sedia è rossa.",
+  need:[[r`‹la\s+sedia\s+è\s+rossa›`,"Grammatik: Prüfe Artikel, Verb und Farbe. Passen sie zum Nomen?"]],
+  bad:[[r`‹sedia\s+è\s+(rosso|rossi|rosse)›`,"Grammatik: Prüfe die Endung des Adjektivs. Passt sie zum Nomen?"],[r`‹il\s+sedia›`,"Grammatik: Prüfe den Artikel."]]},
+ {de:"Die Schatten sind zu dunkel.",model:"Le ombre sono troppo scure.",
+  need:[[r`‹le\s+ombre›`,"Grammatik: Prüfe Artikel und Mehrzahl des Nomens."],[r`‹sono\s+troppo\s+scure›`,"Grammatik: Prüfe Verb, Steigerungswort und Adjektivendung (Geschlecht und Zahl)."]],
+  bad:[[r`‹ombre\s+è›`,"Grammatik: Prüfe die Verbform. Einzahl oder Mehrzahl?"],[r`‹(scuro|scura|scuri)›`,"Grammatik: Prüfe die Endung des Adjektivs. Passt sie zum Nomen?"]]},
  {de:"Frage: Welche Farbe hat es?",model:"Di che colore è?",q:true,
-  need:[[r`‹(di\s+)?che\s+colore\s+è›`,"Die Frage heißt: Di che colore è?"]],
-  bad:[[r`‹colore\s+e›`,"„ist“ schreibt man mit Akzent: è."],[r`‹di\s+che\s+colori›`,"Einzahl: colore."]]}
+  need:[[r`‹(di\s+)?che\s+colore\s+è›`,"Wortschatz: Prüfe die Frage nach der Farbe."]],
+  bad:[[r`‹colore\s+e›`,"Schreibweise: Prüfe die Akzente."],[r`‹di\s+che\s+colori›`,"Grammatik: Prüfe Einzahl und Mehrzahl."]]}
 ]},
 8:{title:"Mein Tag",intro:"Schreibe vier Sätze über Uhrzeit und Tagesablauf.",items:[
  {de:"Sage, dass du um sieben Uhr aufwachst.",model:"Mi sveglio alle sette.",
-  need:[[r`‹mi\s+sveglio›`,"Reflexiv, ich-Form: mi sveglio."],[r`‹alle\s+sette›`,"um sieben = alle sette."]],
-  bad:[[r`‹mi\s+(svegli|sveglia)›`,"Bei „ich“: mi sveglio."],[r`‹sveglio\s+mi›`,"mi steht vor dem Verb: mi sveglio."],[r`‹(a\s+le|alla|le)\s+sette›`,"a + le = alle: alle sette."]]},
+  need:[[r`‹mi\s+sveglio›`,"Grammatik: Prüfe das Reflexivverb. Passen Pronomen und Verbform zu „ich“?"],[r`‹alle\s+sette›`,"Wortschatz: Prüfe die Uhrzeit (Zahl) und die Präposition davor."]],
+  bad:[[r`‹mi\s+(svegli|sveglia)›`,"Grammatik: Prüfe die Verbendung für „ich“."],[r`‹sveglio\s+mi›`,"Grammatik: Prüfe die Stellung des Pronomens."],[r`‹(a\s+le|alla|le)\s+sette›`,"Grammatik: Prüfe die Präposition vor der Uhrzeit."]]},
  {de:"Sage: Es ist Viertel nach acht.",model:"Sono le otto e un quarto.",
-  need:[[r`‹sono\s+le\s+otto\s+e\s+un\s+quarto›`,"Gesucht: Sono le otto e un quarto."]],
-  bad:[[r`‹è\s+le\s+otto›`,"Ab zwei Uhr: Sono le …"],[r`‹otto\s+e\s+quarto›`,"Es heißt e un quarto."],[r`‹sono\s+l'otto›`,"Sono le otto."]]},
+  need:[[r`‹sono\s+le\s+otto\s+e\s+un\s+quarto›`,"Grammatik: Prüfe die Uhrzeit. Verb, Zahl und Minutenangabe müssen stimmen."]],
+  bad:[[r`‹è\s+le\s+otto›`,"Grammatik: Prüfe das Verb bei der Uhrzeit. Einzahl oder Mehrzahl?"],[r`‹otto\s+e\s+quarto›`,"Wortschatz: Prüfe die Minutenangabe."],[r`‹sono\s+l'otto›`,"Grammatik: Prüfe Verb und Artikel bei der Uhrzeit."]]},
  {de:"Sage, dass du samstags schläfst.",model:"Il sabato dormo.",
-  need:[[r`‹il\s+sabato›`,"„samstags“ = il sabato (mit Artikel)."],[r`‹dormo›`,"Bei „ich“: dormo."]],
-  bad:[[r`‹(dorme|dormi|dormire)›`,"Bei „ich“ heißt es dormo."],[r`‹(nel|in)\s+sabato›`,"il sabato (ohne in/nel)."]]},
+  need:[[r`‹il\s+sabato›`,"Grammatik: Prüfe, wie man „immer samstags“ ausdrückt. Steht ein Artikel?"],[r`‹dormo›`,"Grammatik: Prüfe die Verbendung für „ich“."]],
+  bad:[[r`‹(dorme|dormi|dormire)›`,"Grammatik: Prüfe die Verbendung für „ich“."],[r`‹(nel|in)\s+sabato›`,"Grammatik: Prüfe, ob hier eine Präposition stehen muss."]]},
  {de:"Schlage vor: Wir gehen um zehn Uhr zum Kolosseum.",model:"Andiamo al Colosseo alle dieci.",
-  need:[[r`‹andiamo›`,"wir gehen = andiamo."],[r`‹al\s+colosseo›`,"a + il = al: al Colosseo."],[r`‹alle\s+dieci›`,"um zehn = alle dieci."]],
-  bad:[[r`‹a\s+il\s+colosseo›`,"a + il = al."],[r`‹alla\s+colosseo›`,"Colosseo ist männlich: al Colosseo."],[r`‹(a\s+le|alla|le)\s+dieci›`,"a + le = alle: alle dieci."],[r`‹(andiano|andamo|andate)›`,"noi → andiamo."]]}
+  need:[[r`‹andiamo›`,"Grammatik: Prüfe das Verb für „wir“."],[r`‹al\s+colosseo›`,"Grammatik: Prüfe die Verschmelzung von Präposition und Artikel."],[r`‹alle\s+dieci›`,"Wortschatz: Prüfe die Uhrzeit (Zahl) und die Präposition."]],
+  bad:[[r`‹a\s+il\s+colosseo›`,"Grammatik: Prüfe die Verschmelzung von Präposition und Artikel."],[r`‹alla\s+colosseo›`,"Grammatik: Prüfe das Geschlecht des Nomens bei der Verschmelzung."],[r`‹(a\s+le|alla|le)\s+dieci›`,"Grammatik: Prüfe die Präposition vor der Uhrzeit."],[r`‹(andiano|andamo|andate)›`,"Grammatik: Prüfe das Verb für „wir“."]]}
 ]},
 9:{title:"Vergleichen und Meinung",intro:"Schreibe vier Sätze über Vergleiche und Vorlieben.",items:[
  {de:"Angelo ist ernster als Cosmo.",model:"Angelo è più serio di Cosmo.",
-  need:[[r`‹più\s+serio\s+di\s+cosmo›`,"Gesucht: più serio di Cosmo."]],
-  bad:[[r`‹più\s+serio\s+(che|da)›`,"Vergleich mit di: più serio di Cosmo."],[r`‹piu›`,"più schreibt man mit Akzent."]]},
+  need:[[r`‹più\s+serio\s+di\s+cosmo›`,"Grammatik: Prüfe den Vergleich. Steigerung, Adjektiv und Vergleichswort müssen stimmen."]],
+  bad:[[r`‹più\s+serio\s+(che|da)›`,"Grammatik: Prüfe das Vergleichswort."],[r`‹piu›`,"Schreibweise: Prüfe die Akzente."]]},
  {de:"Cosmo ist weniger ordentlich als Angelo.",model:"Cosmo è meno ordinato di Angelo.",
-  need:[[r`‹meno\s+ordinato\s+di\s+angelo›`,"Gesucht: meno ordinato di Angelo."]],
-  bad:[[r`‹meno\s+ordinato\s+(che|da)›`,"Vergleich mit di: meno ordinato di Angelo."],[r`‹meno\s+ordinata›`,"Cosmo ist männlich: ordinato."]]},
+  need:[[r`‹meno\s+ordinato\s+di\s+angelo›`,"Grammatik: Prüfe den Vergleich. Steigerung, Adjektiv und Vergleichswort müssen stimmen."]],
+  bad:[[r`‹meno\s+ordinato\s+(che|da)›`,"Grammatik: Prüfe das Vergleichswort."],[r`‹meno\s+ordinata›`,"Grammatik: Prüfe die Endung des Adjektivs. Passt sie zur Person?"]]},
  {de:"Sage zu Angelo: Du bist größer als ich.",model:"Tu sei più alto di me.",
-  need:[[r`‹sei\s+più\s+alto\s+di\s+me›`,"Gesucht: sei più alto di me."]],
-  bad:[[r`‹di\s+io›`,"Nach di steht me: di me."],[r`‹di\s+mi›`,"Nach di steht me: di me."],[r`‹(sono|è)\s+più›`,"Bei „du“: sei."]]},
+  need:[[r`‹sei\s+più\s+alto\s+di\s+me›`,"Grammatik: Prüfe Verb, Vergleich und Pronomen."]],
+  bad:[[r`‹di\s+io›`,"Grammatik: Prüfe das Pronomen nach der Präposition."],[r`‹di\s+mi›`,"Grammatik: Prüfe das Pronomen nach der Präposition."],[r`‹(sono|è)\s+più›`,"Grammatik: Prüfe die Verbform. Wen sprichst du an?"]]},
  {de:"Sage, dass dir alte Bilder gefallen.",model:"Mi piacciono i quadri antichi.",
-  need:[[r`‹mi\s+piacciono›`,"Mehrzahl: mi piacciono."],[r`‹quadri\s+antichi›`,"alte Bilder = quadri antichi."]],
-  bad:[[r`‹mi\s+piace\s+(i|gli|le)\s`,"Mehrzahl: mi piacciono."],[r`‹quadri\s+(antico|antica|antiche)›`,"quadri ist männlich, Mehrzahl: antichi."],[r`‹mi\s+piaciono›`,"piacciono mit zwei c."]]}
+  need:[[r`‹mi\s+piacciono›`,"Grammatik: Prüfe das Verb. Passt es zu Einzahl oder Mehrzahl?"],[r`‹quadri\s+antichi›`,"Wortschatz: Prüfe Nomen und Adjektiv für „alte Bilder“."]],
+  bad:[[r`‹mi\s+piace\s+(i|gli|le)\s`,"Grammatik: Prüfe das Verb. Passt es zu Einzahl oder Mehrzahl?"],[r`‹quadri\s+(antico|antica|antiche)›`,"Grammatik: Prüfe die Endung des Adjektivs (Geschlecht und Zahl)."],[r`‹mi\s+piaciono›`,"Schreibweise: Prüfe die Doppelkonsonanten."]]}
 ]},
 10:{title:"Was ist gestern passiert?",intro:"Erzähle in vier Sätzen, was gestern passiert ist (passato prossimo). Du bist männlich oder weiblich: andato/andata geht beides.",items:[
  {de:"Gestern bin ich ins Museum gegangen.",model:"Ieri sono andato al museo.",
-  need:[[r`‹sono\s+(andato|andata)›`,"andare bildet das passato prossimo mit essere: sono andato/andata."],[r`‹al\s+museo›`,"ins Museum = al museo."]],
-  bad:[[r`‹ho\s+(andato|andata)›`,"andare braucht essere: sono andato."],[r`‹sono\s+andare›`,"Partizip: andato."],[r`‹a\s+il\s+museo›`,"a + il = al."]]},
+  need:[[r`‹sono\s+(andato|andata)›`,"Grammatik: Prüfe die Vergangenheit. Welches Hilfsverb und welches Partizip passen?"],[r`‹al\s+museo›`,"Grammatik: Prüfe die Ortsangabe (Präposition und Artikel)."]],
+  bad:[[r`‹ho\s+(andato|andata)›`,"Grammatik: Prüfe das Hilfsverb. Passt es zum Verb?"],[r`‹sono\s+andare›`,"Grammatik: Prüfe das Partizip."],[r`‹a\s+il\s+museo›`,"Grammatik: Prüfe die Verschmelzung von Präposition und Artikel."]]},
  {de:"Gestern habe ich einen Kaffee genommen.",model:"Ieri ho preso un caffè.",
-  need:[[r`‹ho\s+preso›`,"Partizip von prendere: preso → ho preso."]],
-  bad:[[r`‹ho\s+(prendato|prenduto|prendito|prendo)›`,"prendere hat das unregelmäßige Partizip preso."],[r`‹sono\s+preso›`,"prendere braucht avere: ho preso."],[r`‹caffe›`,"caffè mit Akzent."]]},
+  need:[[r`‹ho\s+preso›`,"Grammatik: Prüfe Hilfsverb und Partizip."]],
+  bad:[[r`‹ho\s+(prendato|prenduto|prendito|prendo)›`,"Grammatik: Prüfe das Partizip. Es ist unregelmäßig."],[r`‹sono\s+preso›`,"Grammatik: Prüfe das Hilfsverb. Passt es zum Verb?"],[r`‹caffe›`,"Schreibweise: Prüfe die Akzente."]]},
  {de:"Sage, dass du ein Bild gesehen hast.",model:"Ho visto un quadro.",
-  need:[[r`‹ho\s+visto›`,"Partizip von vedere: visto → ho visto."]],
-  bad:[[r`‹ho\s+(vedato|vedito|vedo)›`,"vedere hat das unregelmäßige Partizip visto."],[r`‹sono\s+visto›`,"vedere braucht avere: ho visto."]]},
+  need:[[r`‹ho\s+visto›`,"Grammatik: Prüfe Hilfsverb und Partizip."]],
+  bad:[[r`‹ho\s+(vedato|vedito|vedo)›`,"Grammatik: Prüfe das Partizip. Es ist unregelmäßig."],[r`‹sono\s+visto›`,"Grammatik: Prüfe das Hilfsverb. Passt es zum Verb?"]]},
  {de:"Sage, dass Angelo die Rechnung bezahlt hat.",model:"Angelo ha pagato il conto.",
-  need:[[r`‹ha\s+pagato›`,"pagare → pagato, mit avere: ha pagato."],[r`‹conto›`,"Rechnung = il conto."]],
-  bad:[[r`‹ha\s+(pagito|pagado|paguto)›`,"Partizip von pagare: pagato."],[r`‹è\s+pagato›`,"pagare braucht avere: ha pagato."]]}
+  need:[[r`‹ha\s+pagato›`,"Grammatik: Prüfe Hilfsverb und Partizip."],[r`‹conto›`,"Wortschatz: Das Wort für „Rechnung“ fehlt oder ist falsch."]],
+  bad:[[r`‹ha\s+(pagito|pagado|paguto)›`,"Grammatik: Prüfe das Partizip."],[r`‹è\s+pagato›`,"Grammatik: Prüfe das Hilfsverb. Passt es zum Verb?"]]}
 ]}
 };
 
@@ -1801,10 +1832,6 @@ function checkWrite(raw,it){
   const mk=s=>new RegExp(s.replace(/‹/g,"(?<![\\p{L}])").replace(/›/g,"(?![\\p{L}])"),'giu');
   const errs=[], spans=[];
   if(!t){return {t,errs:[{msg:'Hier fehlt noch ein Satz.'}],spans,empty:true};}
-  const m0=t.match(/^\p{L}+/u);
-  if(m0 && m0[0][0]!==m0[0][0].toUpperCase()){spans.push([0,m0[0].length]);errs.push({txt:m0[0],msg:'Am Satzanfang schreibt man groß.'});}
-  if(it.q){ if(!/\?\s*$/.test(t)) errs.push({msg:'Eine Frage endet mit einem Fragezeichen (?).'}); }
-  else if(!/[.!?]\s*$/.test(t)) errs.push({msg:'Am Satzende fehlt ein Satzzeichen (. oder !).'});
   for(const [src,msg] of it.bad){
     const re=mk(src); let m;
     while((m=re.exec(t))){ if(!m[0]){re.lastIndex++;continue;} spans.push([m.index,m.index+m[0].length]); errs.push({txt:m[0],msg}); }
@@ -1822,7 +1849,7 @@ function mountWrite(host,n){
   const W=WRITE[n]; if(!W){host.innerHTML='';return;}
   const saved=(state.write&&state.write[n])||[];
   host.innerHTML=`<h2>Schreib selbst: ${esc(W.title)}</h2>
-   <p class="muted">${esc(W.intro)} Ich unterstreiche Fehler und erkläre sie. Du verbesserst, danach zeige ich dir eine Beispiellösung. Geprüft werden die Regeln dieser Lektion; ein Lehrer-Blick ersetzt das nicht.</p>
+   <p class="muted">${esc(W.intro)} Ich unterstreiche Fehler und erkläre sie. Du verbesserst, danach zeige ich dir eine Beispiellösung. Geprüft werden die Regeln dieser Lektion. Einen Lehrerblick ersetzt das nicht.</p>
    ${W.items.map((it,i)=>`<div class="wr" data-i="${i}"><label>${i+1}. ${esc(it.de)}</label>
      <input class="wi" maxlength="140" autocomplete="off" spellcheck="false" aria-label="Satz ${i+1}" value="${esc(saved[i]||'')}">
      <div class="mk" hidden></div><ul class="why" hidden></ul><div class="mod" hidden></div></div>`).join('')}
@@ -1882,6 +1909,14 @@ function mountWrite(host,n){
     save1();
   };
 }
+
+/* Reihenfolge der Übungen: Das Hörverstehen steht direkt vor dem Lesetext mit der Richtig/Falsch-Übung;
+   die Nummern in den Titeln werden automatisch vergeben. */
+Object.values(LESSONS).forEach(L=>{
+  const ex=L.exercises, hi=ex.findIndex(e=>/hoeren$/.test(e.id)), vi=ex.findIndex(e=>e.id==='vf');
+  if(hi>-1&&vi>-1){const [h]=ex.splice(hi,1); ex.splice(ex.findIndex(e=>e.id==='vf'),0,h);}
+  ex.forEach((e,i)=>{e.title=e.title.replace(/^Übung \d+/,'Übung '+(i+1));});
+});
 
 /* ---------------- Hilfsfunktionen ---------------- */
 const $=(s,r=document)=>r.querySelector(s);
@@ -2102,7 +2137,7 @@ function choiceItem(it,ex,onDone){
       if(o===it.answer){
         done=true; b.classList.add('ok');
         $$('.opt',opts).forEach(x=>x.disabled=true);
-        fb.className='fb ok'; fb.textContent='✓ '+(it.why||'Richtig!');
+        fb.className='fb ok'; fb.textContent=it.it?'✓ Richtig! Italienisch: '+it.it:'✓ '+(it.why||'Richtig!');
         if(slot){slot.textContent=o; sayNow(it.q.replace('___',o).replace(/\s*\(.*?\)\s*$/,''));}
         else if(it.say){sayNow(it.say);}
         onDone(tries===1);
@@ -2201,13 +2236,12 @@ function renderLesson(n){
       <div class="serif">${esc(L.subtitle)}</div>
       <ul class="goals">${L.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
       <div class="muted" style="margin-top:8px" id="prog"></div>
-      <nav class="subnav">${[['szene','Szene'],['wortschatz','Wortschatz'],...(L.grids||[]).map(g=>[g.id,g.title.split(' ')[0]==='Zahlen'?'Zahlen':g.title.replace(/^Das italienische /,'')]),['grammatik','Grammatik'],['text','Lesetext'],['aussprache','Aussprache'],['uebungen','Übungen'],['selbst','Schreiben']].map(([id,l])=>`<a href="#${id}" data-anchor>${esc(l)}</a>`).join('')}</nav>
+      <nav class="subnav">${[['szene','Szene'],['wortschatz','Wortschatz'],...(L.grids||[]).map(g=>[g.id,g.title.split(' ')[0]==='Zahlen'?'Zahlen':g.title.replace(/^Das italienische /,'')]),['grammatik','Grammatik'],['aussprache','Aussprache'],['uebungen','Übungen'],['text','Lesetext'],['selbst','Schreiben']].map(([id,l])=>`<a href="#${id}" data-anchor>${esc(l)}</a>`).join('')}</nav>
     </section>
     ${dialogHtml(L.dialog,`<details class="where"><summary>📍 Schauplatz: <b>${esc(PLACES.find(p=>p.id===meta.place).it)}</b> · Karte öffnen</summary><div id="lmap"></div></details>`)}
     ${vocabHtml(L.vocab)}
     ${gridsHtml(L.grids)}
     ${grammarHtml(L.grammar)}
-    ${textHtml(L.text)}
     ${pronHtml(L.pron)}
     <section class="card" id="uebungen"><h2>Übungen</h2><div id="exhost"></div></section>
     <section class="card try" id="selbst"></section>
@@ -2220,7 +2254,9 @@ function renderLesson(n){
 
   mountMap($('#lmap'),{highlight:meta.place});
   const exhost=$('#exhost');
-  L.exercises.forEach(ex=>{const h=document.createElement('div');h.className='ex';exhost.appendChild(h);mountExercise(h,ex,n);});
+  L.exercises.forEach(ex=>{
+    if(ex.id==='vf'){const rb=document.createElement('div');rb.className='readblock';rb.innerHTML=textHtml(L.text);exhost.appendChild(rb);}
+    const h=document.createElement('div');h.className='ex';exhost.appendChild(h);mountExercise(h,ex,n);});
   updateProg(n);
 
   $('#playAll').onclick=async()=>{
