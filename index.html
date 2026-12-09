@@ -208,6 +208,9 @@ u.err{text-decoration:underline wavy var(--bad);text-underline-offset:4px;text-d
 .try .mod span{font-weight:700}
 .try .wbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .btn.sm{padding:2px 8px}
+.try .wb{margin-top:22px;padding-top:12px;border-top:1px dashed var(--line)}
+.try textarea.wt{width:100%;font:inherit;font-size:1.05rem;padding:8px 10px;border:1px solid #cdbf9f;border-radius:8px}
+.try .req{margin:6px 0 10px;padding-left:20px;color:var(--ink2);font-size:.93rem}
 
 .can label{display:block;margin:4px 0}
 .pager{display:flex;justify-content:space-between;gap:10px;margin:24px 0 40px}
@@ -1827,6 +1830,7 @@ const WRITE={
 ]}
 };
 
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length];}
 function checkWrite(raw,it){
   const t=raw.trim().replace(/[’‘`´]/g,"'");
   const mk=s=>new RegExp(s.replace(/‹/g,"(?<![\\p{L}])").replace(/›/g,"(?![\\p{L}])"),'giu');
@@ -1837,6 +1841,26 @@ function checkWrite(raw,it){
     while((m=re.exec(t))){ if(!m[0]){re.lastIndex++;continue;} spans.push([m.index,m.index+m[0].length]); errs.push({txt:m[0],msg}); }
   }
   if(!spans.length || errs.every(e=>!e.txt)) for(const [src,msg] of it.need){ if(!mk(src).test(t)) errs.push({msg}); }
+  if(errs.length && !spans.length){
+    // Wortvergleich mit der Beispiellösung: unbekannte Wörter unterstreichen (Eigennamen mit Großbuchstaben bleiben unmarkiert)
+    const wr=/[\p{L}']+|\d+/gu, norm=w=>w.toLowerCase();
+    const mw=(it.model.match(wr)||[]).map(norm), mset=new Set(mw);
+    const needMsg=(errs.find(e=>!e.txt)||{}).msg||'Prüfe dieses Wort.';
+    const add=[]; let m,k=0;
+    while((m=wr.exec(t))){
+      const w=m[0]; k++;
+      if(mset.has(norm(w))) continue;
+      if(k>1 && /^\p{Lu}/u.test(w)) continue;
+      let msg;
+      if(w.length<=3) msg=needMsg;
+      else msg=mw.some(x=>lev(x,norm(w))<=2)?'Schreibweise: Prüfe die Buchstaben (Akzente, Doppelkonsonanten, stumme Buchstaben).':'Wortschatz: Prüfe dieses Wort. Passt es zur Aufgabe?';
+      add.push({txt:w,msg,span:[m.index,m.index+w.length]});
+    }
+    if(add.length){
+      for(const x of add){spans.push(x.span);errs.push({txt:x.txt,msg:x.msg});}
+      errs.splice(0,errs.length,...errs.filter(e=>e.txt));
+    }
+  }
   return {t,errs,spans};
 }
 function markHtml(t,spans,whole){
@@ -1845,10 +1869,62 @@ function markHtml(t,spans,whole){
   for(const [a,b] of s){ if(a<pos) continue; out+=esc(t.slice(pos,a))+`<u class="err">${esc(t.slice(a,b))}</u>`; pos=b; }
   return out+esc(t.slice(pos));
 }
+
+/* ---------------- Schreib selbst, Teil B: längerer Text, Korrektur durch Claude (Kopierknopf) ---------------- */
+const WRITE2={
+1:{task:"Stelle dich und einen Freund oder eine Freundin vor (6 bis 8 Sätze).",req:["Begrüßung und dein Name","Woher du kommst","Was du bist oder nicht bist (mindestens ein Satz mit „non“)","Name, Herkunft und Eigenschaft einer anderen Person (mindestens ein Adjektiv)","Eine Frage an die andere Person (du-Form)"]},
+2:{task:"Schreibe eine Karteikarte über dich oder eine erfundene Person (6 bis 8 Sätze).",req:["Vorname und Nachname","Alter (in Worten)","Telefonnummer (Ziffern in Worten)","Was die Person hat oder nicht hat (mit „avere“)","Eine Frage nach dem Alter oder der Nummer"]},
+3:{task:"Beschreibe ein Zimmer, einen Ort oder ein Bild: Was gibt es dort? (6 bis 8 Sätze)",req:["Mindestens 5 verschiedene Dinge mit bestimmtem oder unbestimmtem Artikel","Mindestens ein Satz mit „c'è“ und einer mit „ci sono“","Mindestens ein Nomen in der Mehrzahl","Eine Frage mit „che cosa“ oder „dov'è“"]},
+4:{task:"Erzähle über deine Familie oder eine erfundene Familie (6 bis 8 Sätze).",req:["Wie viele Geschwister, Eltern, Großeltern","Mindestens drei Familienmitglieder mit mio/mia, tuo/tua oder suo/sua","Namen mit „si chiama“","Mindestens zwei Adjektive (z. B. piccolo, forte), richtig angepasst"]},
+5:{task:"Beschreibe deine Wohnung oder dein Zimmer und was du dort tust (6 bis 8 Sätze).",req:["Wo du wohnst (Stadt)","Mindestens drei Räume oder Möbel","Mindestens zwei Ortsangaben (z. B. rechts, links, vor, hinter, nah bei)","Mindestens zwei Tätigkeiten mit Verben auf -are (z. B. lavorare, mangiare)"]},
+6:{task:"Schreibe einen kurzen Dialog im Café zwischen Gast und Kellner (6 bis 8 Zeilen).",req:["Höfliche Bestellung mit „vorrei“","Der Kellner siezt den Gast","Mindestens zwei Getränke oder Speisen","Frage nach dem Preis und Antwort mit Zahl","Mindestens ein Verb auf -ere (z. B. prendere)"]},
+7:{task:"Beschreibe ein Gemälde oder einen Raum mit Farben (6 bis 8 Sätze).",req:["Mindestens vier Farben","Mindestens drei Nomen mit passenden Adjektiven (Geschlecht und Zahl beachten)","Mindestens ein Gegensatz (z. B. chiaro/scuro, antico/moderno)","Eine Frage nach der Farbe"]},
+8:{task:"Beschreibe einen typischen Tag in deinem Leben (6 bis 8 Sätze).",req:["Mindestens drei Uhrzeiten","Mindestens ein Wochentag oder eine Tageszeit","Mindestens ein reflexives Verb (z. B. svegliarsi)","Mindestens ein Satz mit „andare“ und einem Ort (a + Artikel)"]},
+9:{task:"Vergleiche dich mit einer anderen Person und schreibe, was dir gefällt oder nicht (6 bis 8 Sätze).",req:["Mindestens zwei Vergleiche mit „più … di“ oder „meno … di“","Mindestens ein Satz mit „come“","Mindestens ein Satz mit „mi piace“ und einer mit „mi piacciono“","Mindestens eine Verneinung („non mi piace …“)"]},
+10:{task:"Erzähle, was du gestern gemacht hast (6 bis 8 Sätze).",req:["Mindestens drei Sätze im passato prossimo mit „avere“","Mindestens ein Satz mit „essere“ (z. B. sono andato/andata)","Zeitwörter wie ieri, poi, prima","Mindestens ein verneinter Satz"]}
+};
+function mountWrite2(host,n){
+  const W=WRITE2[n], L=LESSONS[n]; if(!W||!L){host.innerHTML='';return;}
+  state.write2=state.write2||{};
+  host.innerHTML=`<h3>B · Freier Text mit Claude-Korrektur</h3>
+   <p class="muted">Hier schreibst du frei. Die Seite kann einen freien Text nicht sicher korrigieren, deshalb übernimmt das Claude: Du kopierst deinen Text samt Aufgabe in einen Chat mit Claude, bekommst die Fehler markiert und erklärt, verbesserst selbst und erhältst am Ende die richtige Fassung.</p>
+   <p><b>Aufgabe:</b> ${esc(W.task)}</p>
+   <ul class="req">${W.req.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+   <textarea class="wt" rows="8" maxlength="1500" spellcheck="false" aria-label="Dein Text auf Italienisch" placeholder="Schreibe hier auf Italienisch …">${esc(state.write2[n]||'')}</textarea>
+   <div class="wbar"><button class="btn primary" id="w2Copy">📋 Text für Claude kopieren</button> <a class="btn" style="text-decoration:none" href="https://claude.ai/new" target="_blank" rel="noopener">Claude öffnen ↗</a></div>
+   <div class="fb" id="w2Fb" role="status"></div>`;
+  const ta=$('.wt',host), fb=$('#w2Fb',host);
+  ta.addEventListener('input',()=>{state.write2[n]=ta.value;save();});
+  $('#w2Copy',host).onclick=async()=>{
+    const txt=ta.value.trim();
+    if(!txt){fb.className='fb bad';fb.textContent='Schreibe zuerst deinen Text.';return;}
+    const prompt=`Du bist mein freundlicher Italienischlehrer. Ich bin Anfänger (A1) und lerne mit einem Kurs.
+Lektion ${n}: ${L.title} (${L.subtitle}). Grammatik dieser Lektion: ${L.grammar.title.replace(/^Grammatik:\s*/,'')}.
+
+Aufgabe: ${W.task}
+Vorgaben:
+${W.req.map(r=>'- '+r).join('\n')}
+
+Mein Text:
+${txt}
+
+Bitte korrigiere so:
+1. Gib meinen Text zuerst mit markierten Fehlern zurück (falsche Stellen in **doppelten Sternchen**), noch ohne die Lösung.
+2. Erkläre jeden Fehler kurz auf Deutsch als Hinweis (Grammatik, Wortschatz oder Schreibweise), ohne die richtige Form zu verraten. Prüfe auch, ob ich die Vorgaben erfüllt habe.
+3. Warte, bis ich meine verbesserte Version schicke. Danach gib mir die vollständig richtige Fassung und sag kurz, was gut war.
+Groß- und Kleinschreibung und Satzzeichen musst du nicht bewerten.`;
+    let ok=false;
+    try{await navigator.clipboard.writeText(prompt);ok=true;}catch(e){
+      try{const x=document.createElement('textarea');x.value=prompt;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();ok=document.execCommand('copy');x.remove();}catch(e2){}
+    }
+    fb.className=ok?'fb ok':'fb bad';
+    fb.textContent=ok?'✓ Kopiert. Öffne Claude und füge den Text dort ein.':'Kopieren hat nicht geklappt. Markiere den Text im Feld und kopiere ihn von Hand.';
+  };
+}
 function mountWrite(host,n){
   const W=WRITE[n]; if(!W){host.innerHTML='';return;}
   const saved=(state.write&&state.write[n])||[];
-  host.innerHTML=`<h2>Schreib selbst: ${esc(W.title)}</h2>
+  host.innerHTML=`<h2>Schreib selbst</h2><h3>A · Übersetzen: ${esc(W.title)}</h3>
    <p class="muted">${esc(W.intro)} Ich unterstreiche Fehler und erkläre sie. Du verbesserst, danach zeige ich dir eine Beispiellösung. Geprüft werden die Regeln dieser Lektion. Einen Lehrerblick ersetzt das nicht.</p>
    ${W.items.map((it,i)=>`<div class="wr" data-i="${i}"><label>${i+1}. ${esc(it.de)}</label>
      <input class="wi" maxlength="140" autocomplete="off" spellcheck="false" aria-label="Satz ${i+1}" value="${esc(saved[i]||'')}">
@@ -1903,6 +1979,7 @@ function mountWrite(host,n){
       showModel();
     }
   };
+  const wb=document.createElement('div'); wb.className='wb'; host.appendChild(wb); mountWrite2(wb,n);
   $('#wReset',host).onclick=()=>{
     stopSpeech(); stage=0; btn.disabled=false; btn.textContent='Prüfen'; fb.textContent=''; fb.className='fb';
     rows.forEach(r=>{$('.wi',r).value='';$('.mk',r).hidden=true;$('.why',r).hidden=true;$('.mod',r).hidden=true;});
@@ -1931,7 +2008,7 @@ const store={
   get(){try{return JSON.parse(localStorage.getItem('itChiaro.v1'))||{};}catch(e){return {};}},
   set(o){try{localStorage.setItem('itChiaro.v1',JSON.stringify(o));}catch(e){}}
 };
-let state=Object.assign({settings:{slow:false,de:true,voice:''},scores:{},can:{},write:{}},store.get());
+let state=Object.assign({settings:{slow:false,de:true,voice:''},scores:{},can:{},write:{},write2:{}},store.get());
 state.settings=Object.assign({slow:false,de:true,voice:''},state.settings||{});
 state.srs=state.srs||{};
 state.srsCfg=Object.assign({newPerDay:10,scope:'all',dir:'mixed'},state.srsCfg||{});
