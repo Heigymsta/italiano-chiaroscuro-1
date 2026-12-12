@@ -64,6 +64,20 @@ button{font:inherit;cursor:pointer}
 .lcard.live{border-color:var(--wine);box-shadow:0 0 0 2px rgba(123,34,48,.12)}
 .lcard .g{font-size:.86rem;color:var(--ink2)}
 .lcard .go{margin-top:auto;padding-top:8px}
+.plan-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:16px 0 8px}
+.plan-head h2{margin:0}
+a.lcard{text-decoration:none;color:inherit}
+a.lcard:hover{border-color:var(--wine)}
+.lcard .d{font-size:.92rem;line-height:1.3}
+.lcard .pbar{height:6px;border-radius:3px;background:#eadfca;margin-top:auto;overflow:hidden}
+.lcard .pbar i{display:block;height:100%;background:var(--wine)}
+.lcard .pt{font-size:.78rem;color:var(--ink2)}
+.lcard .tag.soon{margin-top:auto;align-self:flex-start}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.quick .btn{text-decoration:none;display:inline-block}
+details.about{margin-top:16px}
+details.about summary{cursor:pointer}
+
 
 /* Lektion */
 .lhead h1{margin:.2rem 0;font-size:1.9rem}
@@ -216,8 +230,17 @@ u.err{text-decoration:underline wavy var(--bad);text-underline-offset:4px;text-d
 .pager{display:flex;justify-content:space-between;gap:10px;margin:24px 0 40px}
 footer{color:var(--ink2);font-size:.82rem;text-align:center;padding:20px 16px 40px}
 @media (max-width:560px){
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero .half{padding:14px 16px;justify-content:center !important}
+  .hero{min-height:0}
+  .hero .half{padding:12px 10px;font-size:clamp(1.8rem,9vw,2.6rem)}
+  .hero-sub{padding:6px 12px 10px;font-size:.9rem}
+  .plan{grid-template-columns:1fr 1fr;gap:8px}
+  .lcard{padding:10px;gap:2px}
+  .lcard{position:relative}
+  .lcard .n{position:absolute;top:8px;right:10px;font-size:1rem}
+  .lcard .t{font-size:.98rem;line-height:1.2;padding-right:22px;min-height:1.2em}
+  .lcard .pt{display:none}
+  .lcard .d{font-size:.84rem}
+  .lcard .more{display:none}
 }
 </style>
 </head>
@@ -2116,47 +2139,49 @@ function updateProg(n){
 const app=$('#app');
 
 function renderOverview(){
+  let fertig=0;
   const cards=COURSE.map(c=>{
     const live=!!LESSONS[c.n];
     let prog='';
-    if(live){const [d,t]=doneCount(c.n);prog=` · ${d}/${t} Übungen`;}
-    return `<div class="lcard ${live?'live':''}">
-      <div class="n">${String(c.n).padStart(2,'0')}</div>
+    if(live){
+      const [d,tt]=doneCount(c.n); if(d===tt) fertig++;
+      prog=`<div class="pbar" aria-hidden="true"><i style="width:${tt?Math.round(100*d/tt):0}%"></i></div><div class="pt">${d===tt?'✓ ':''}${d}/${tt} Übungen</div>`;
+    }
+    const inner=`<div class="n">${String(c.n).padStart(2,'0')}</div>
       <div class="t serif">${esc(c.it)}</div>
-      <div>${esc(c.de)}</div>
-      <div class="g">${esc(c.grammar)}</div>
-      <div class="g"><i>${esc(c.scene)}</i></div>
-      <div class="go">${live?`<a class="btn primary" style="text-decoration:none;display:inline-block" href="#/lesson/${c.n}">Starten</a><span class="muted">${prog}</span>`:`<span class="tag soon">folgt</span>`}</div>
-    </div>`;}).join('');
+      <div class="d">${esc(c.de)}</div>
+      <div class="g more">${esc(c.grammar)}</div>
+      <div class="g more"><i>${esc(c.scene)}</i></div>
+      ${live?prog:'<span class="tag soon">folgt</span>'}`;
+    return live?`<a class="lcard live" href="#/lesson/${c.n}" aria-label="Lektion ${c.n}: ${esc(c.it)}">${inner}</a>`:`<div class="lcard">${inner}</div>`;
+  }).join('');
   app.innerHTML=`
   <header>
     <div class="hero"><div class="half chiaro">Chiaro</div><div class="half scuro">scuro</div></div>
-    <div class="hero-sub"><b>Italiano con ChiaroScuro</b> · Einsteigerkurs Italienisch (A1) mit Sprachausgabe</div>
+    <div class="hero-sub"><b>Italiano con ChiaroScuro</b> · Einsteigerkurs Italienisch (A1)</div>
   </header>
   <div class="wrap">
-    <section class="card">
-      <h2>Willkommen!</h2>
-      <p>Du lernst Italienisch anhand zweier ungleicher Ermittler aus der Netflix-Serie <i>ChiaroScuro</i>: <b>Angelo Tiberi</b>, ernster Inspektor der Squadra Mobile in Rom, und <b>Cosmo Speranza</b>, eleganter Kunstberater, der Fälschungen schon an kleinsten Details erkennt. Die Texte sind einfach gehalten, jeder Satz lässt sich anklicken und wird vorgelesen.</p>
-      <div class="tip"><b>So funktioniert es:</b> Klicke auf jede italienische Zeile oder jedes Wort mit ▶, um es zu hören. Mit „🐢 Langsam“ oben sprichst du das Tempo herunter, mit „DE“ blendest du die Übersetzung ein oder aus.</div>
-      <p class="muted"><b>Zum Namen:</b> „Chiaroscuro“ heißt wörtlich <i>hell-dunkel</i> (<i>chiaro</i> = hell, <i>scuro</i> = dunkel) und ist eine Maltechnik, bekannt von Caravaggio. In der Serie wird der Kunstberater „Cosmo“ geschrieben.</p>
+    <section id="plan">
+      <div class="plan-head"><h2>Lektionen</h2><span class="muted">${fertig} von ${COURSE.length} abgeschlossen</span></div>
+      <div class="plan">${cards}</div>
+      <p class="quick"><a class="btn primary" href="#/review">Vokabeln üben</a> <a class="btn" href="#karte" data-anchor>🗺 Karte von Rom</a></p>
+      <p class="muted" id="ovDue" style="margin:-6px 0 14px"></p>
     </section>
     <section class="card" id="karte">
       <h2>La mappa: Roma</h2>
       <p class="muted">Jede Lektion spielt an einem Ort in Rom. Klicke auf einen Ort, um ihn zu hören, einen Beispielsatz zu lesen und die passenden Lektionen zu sehen. Oder teste dein Hörverstehen im Hörspiel.</p>
       <div id="omap"></div>
     </section>
-    <section class="card">
-      <h2>Vokabeltrainer</h2>
-      <p>Karteikarten mit Wiederholung in wachsenden Abständen: Alle Wörter aus den fertigen Lektionen landen automatisch im Trainer, damit sie dauerhaft hängen bleiben.</p>
-      <p><a class="btn primary" style="text-decoration:none;display:inline-block" href="#/review">Vokabeln üben</a> <span class="muted" id="ovDue"></span></p>
-    </section>
-    <section>
-      <h2 style="margin-top:24px">Kursplan</h2>
-      <p class="muted">Zehn Lektionen, jede mit Szene, Wortschatz, einer Grammatikstruktur und Übungen. Die fertigen Lektionen sind verlinkt, die weiteren folgen.</p>
-      <div class="plan">${cards}</div>
-    </section>
+    <details class="card about">
+      <summary><b>Über den Kurs</b> und so funktioniert es</summary>
+      <p>Du lernst Italienisch anhand zweier ungleicher Ermittler aus der Netflix-Serie <i>ChiaroScuro</i>: <b>Angelo Tiberi</b>, ernster Inspektor der Squadra Mobile in Rom, und <b>Cosmo Speranza</b>, eleganter Kunstberater, der Fälschungen schon an kleinsten Details erkennt. Die Texte sind einfach gehalten, jeder Satz lässt sich anklicken und wird vorgelesen.</p>
+      <div class="tip"><b>So funktioniert es:</b> Klicke auf jede italienische Zeile oder jedes Wort mit ▶, um es zu hören. Mit „🐢 Langsam“ oben sprichst du das Tempo herunter, mit „DE“ blendest du die Übersetzung ein oder aus.</div>
+      <p class="muted"><b>Zum Namen:</b> „Chiaroscuro“ heißt wörtlich <i>hell-dunkel</i> (<i>chiaro</i> = hell, <i>scuro</i> = dunkel) und ist eine Maltechnik, bekannt von Caravaggio. In der Serie wird der Kunstberater „Cosmo“ geschrieben.</p>
+    </details>
   </div>`;
+  $$('[data-anchor]').forEach(a=>a.onclick=e=>{e.preventDefault();const x=$(a.getAttribute('href'));if(x)x.scrollIntoView({behavior:'smooth',block:'start'});});
   mountMap($('#omap'),{game:true});
+  updateBadge();
   window.scrollTo(0,0);
 }
 
