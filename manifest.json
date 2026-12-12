@@ -1,9 +1,9 @@
 {
   "name": "Italiano con ChiaroScuro",
   "short_name": "ChiaroScuro",
-  "description": "Einsteigerkurs Italienisch (A1) mit Sprachausgabe, Übungen und Vokabeltrainer",
+  "description": "Italienischkurse A1 und A2 mit Sprachausgabe, Übungen und Vokabeltrainer",
   "lang": "de",
-  "start_url": "./index.html",
+  "start_url": "./start.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

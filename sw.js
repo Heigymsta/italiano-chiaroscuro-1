@@ -1,8 +1,8 @@
 /* Service Worker für Italiano con ChiaroScuro.
    Bei jedem Update des Kurses die Zahl in VERSION erhöhen, damit der alte Cache verworfen wird. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'chiaroscuro-' + VERSION;
-const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const FILES = ['./', './index.html', './start.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
